@@ -1,0 +1,17 @@
+data_config: configs/data.yaml
+rag_config: configs/rag.yaml
+verifier_config: configs/verifier.yaml
+data_artifacts: data/processed
+phase_artifacts: reports/detection
+model_registry: models/registry.json
+database: data/processed/runtime/weather.sqlite3
+audit_jsonl: data/processed/runtime/audit.jsonl
+timezone: Asia/Kolkata
+schedule_hour: 6
+schedule_minute: 0
+history_days: 35
+open_meteo:
+  enabled: false
+  url: https://api.open-meteo.com/v1/forecast
+  timeout_seconds: 8
+  past_days: 35

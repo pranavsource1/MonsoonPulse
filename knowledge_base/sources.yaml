@@ -1,0 +1,142 @@
+# Entries are format examples. Register each reviewed excerpt set separately.
+sources:
+  - doc_id: template_agromet
+    title: IMD district bulletin template
+    publisher: Placeholder
+    licence_note: No source material in this template.
+    file: documents/TEMPLATE_agromet.md
+    status: template
+    personas: [farmer]
+    regions: [karnataka, kerala]
+    topics: [rainfall, farm weather, rice]
+    guidance_sections: [Reviewed guidance]
+
+  - doc_id: template_crops
+    title: Crop calendar template
+    publisher: Placeholder
+    licence_note: No source material in this template.
+    file: documents/TEMPLATE_crop_calendar.md
+    status: template
+    personas: [farmer, student_researcher]
+    regions: [karnataka, kerala]
+    topics: [rice, ragi, maize, coconut, coffee, rubber, pepper]
+    guidance_sections: [Reviewed guidance]
+
+  - doc_id: template_floods
+    title: Flood guidance template
+    publisher: Placeholder
+    licence_note: No source material in this template.
+    file: documents/TEMPLATE_flood_guidance.md
+    status: template
+    personas: [municipal_officer, student_researcher]
+    regions: [india]
+    topics: [flood, heavy rainfall, district response]
+    guidance_sections: [Reviewed guidance]
+
+  - doc_id: template_reservoir
+    title: Reservoir operations reference template
+    publisher: Placeholder
+    licence_note: No source material in this template.
+    file: documents/TEMPLATE_reservoir.md
+    status: template
+    personas: [reservoir_operator, student_researcher]
+    regions: [india]
+    topics: [reservoir, catchment rainfall, inflow, dam]
+    guidance_sections: [Reviewed guidance]
+
+  - doc_id: imd_agromet_advisories
+    title: IMD Agromet Advisory Bulletins — Monsoon Rainfall & Field Drainage
+    publisher: India Meteorological Department (IMD) Agrimet Division
+    url: https://imdagrimet.gov.in/
+    accessed_on: "2026-12-08"
+    licence_note: Public Indian government agrometeorological advisory guidelines.
+    file: documents/imd_agromet_advisories.md
+    status: verified
+    personas: [farmer, student_researcher]
+    regions: [india, karnataka, kerala]
+    topics: [rainfall, agromet, drainage, rice, ragi, maize, spraying, irrigation]
+    guidance_sections:
+      - Pre-rain farm operations
+      - Field drainage management
+      - Crop-stage rainfall precautions
+
+  - doc_id: crop_calendar_ka_kl
+    title: State Agricultural University Crop Calendars — Karnataka & Kerala
+    publisher: Kerala Agricultural University (KAU) & University of Agricultural Sciences (UAS) Bangalore
+    url: https://www.kau.in/document-subject/package-practices
+    accessed_on: "2026-12-08"
+    licence_note: Public State Agricultural University Package of Practices recommendations.
+    file: documents/crop_calendar_ka_kl.md
+    status: verified
+    personas: [farmer, student_researcher]
+    regions: [karnataka, kerala]
+    topics: [rice, ragi, maize, coconut, pepper, kharif, drainage, fertilizer]
+    guidance_sections:
+      - Kerala paddy, coconut, and black pepper practices
+      - Karnataka kharif ragi (finger millet) practices
+      - Karnataka kharif maize practices
+
+  - doc_id: ksdma_ndma_flood_sop
+    title: KSDMA Orange Book & NDMA Flood Preparedness — Municipal & Public SOPs
+    publisher: Kerala State Disaster Management Authority (KSDMA) & National Disaster Management Authority (NDMA)
+    url: https://sdma.kerala.gov.in/wp-content/uploads/2020/06/Orange-Book-of-Disaster-Management-1-2020.pdf
+    accessed_on: "2026-12-08"
+    licence_note: Official public Government of Kerala / NDMA disaster management SOP (Sections 7.1, 7.2, 7.6, and NDMA Dos & Donts).
+    file: documents/ksdma_ndma_flood_sop.md
+    status: verified
+    personas: [municipal_officer, farmer, student_researcher]
+    regions: [kerala, karnataka, india]
+    topics: [flood, heavy rainfall, landslide, evacuation, relief camp, district response, sachet]
+    guidance_sections:
+      - Rainfall and flood alert thresholds
+      - Landslide trigger and ghat-road safety
+      - Emergency Operations Centre coordination
+      - Community flood dos and donts
+
+  - doc_id: ksdma_cwc_reservoir_ops
+    title: KSDMA Dam Management & CWC Reservoir Operation Guidelines
+    publisher: Kerala State Disaster Management Authority (KSDMA) & Central Water Commission (CWC)
+    url: https://sdma.kerala.gov.in/dam-management/
+    accessed_on: "2026-12-08"
+    licence_note: Official public Government of Kerala / Central Water Commission dam safety & rule-curve guidelines.
+    file: documents/ksdma_cwc_reservoir_ops.md
+    status: verified
+    personas: [reservoir_operator, municipal_officer, student_researcher]
+    regions: [kerala, karnataka, india]
+    topics: [reservoir, dam, rule curve, spillway, flood cushion, eap, catchment rainfall, inflow]
+    guidance_sections:
+      - Rule curves and monsoon flood cushion
+      - Spillway gate operation protocols
+      - Emergency Action Plans and downstream alerts
+
+  - doc_id: bengaluru_ksndmc_bbmp_flood_sop
+    title: Bengaluru Urban Flood Preparedness — KSNDMC, BBMP & NDMA SOPs
+    publisher: Karnataka State Natural Disaster Monitoring Centre (KSNDMC) & Bruhat Bengaluru Mahanagara Palike (BBMP)
+    url: https://www.ksndmc.org/
+    accessed_on: "2026-12-08"
+    licence_note: Public Karnataka State Natural Disaster Monitoring Centre, BBMP, and NDMA urban flood guidelines.
+    file: documents/bengaluru_ksndmc_bbmp_flood_sop.md
+    status: verified
+    personas: [municipal_officer, farmer, student_researcher]
+    regions: [karnataka/bengaluru_urban, karnataka/bengaluru_rural, karnataka]
+    topics: [urban flood, bengaluru, rajakaluve, stormwater drain, megha sandesha, varuna mitra, bbmp, ksndmc]
+    guidance_sections:
+      - KSNDMC rainfall telemetry and Megha Sandesha alerts
+      - BBMP control rooms and rapid response teams
+      - Rajakaluve stormwater drain maintenance and buffers
+
+  - doc_id: bengaluru_gkvk_eastern_dry_zone_agromet
+    title: UAS GKVK Bengaluru Agromet Advisories — Eastern Dry Zone
+    publisher: University of Agricultural Sciences (UAS) GKVK Bengaluru — AMFU GKMS
+    url: https://www.uasbangalore.edu.in/
+    accessed_on: "2026-12-08"
+    licence_note: Public Gramin Krishi Mausam Sewa (GKMS) agromet advisories for Karnataka Eastern Dry Zone.
+    file: documents/bengaluru_gkvk_eastern_dry_zone_agromet.md
+    status: verified
+    personas: [farmer, student_researcher]
+    regions: [karnataka/bengaluru_urban, karnataka/bengaluru_rural, karnataka/ramanagara, karnataka/kolar, karnataka/chikkaballapura, karnataka]
+    topics: [bengaluru, eastern dry zone, ragi, maize, redgram, harvest, storage, agromet]
+    guidance_sections:
+      - Eastern Dry Zone weather and crop scheduling
+      - Ragi and maize harvest and storage advisories
+      - Redgram (pigeonpea) pest management

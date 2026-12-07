@@ -1,0 +1,31 @@
+# Name aliases only. Changes to district extent require a different boundary file.
+states:
+  Orissa: Odisha
+  Uttaranchal: Uttarakhand
+  Pondicherry: Puducherry
+  Telengana: Telangana
+districts:
+  Karnataka:
+    Bangalore: Bengaluru Urban
+    Bangalore Urban: Bengaluru Urban
+    Bangalore Rural: Bengaluru Rural
+    Belgaum: Belagavi
+    Bellary: Ballari
+    Bijapur: Vijayapura
+    Chikmagalur: Chikkamagaluru
+    Gulbarga: Kalaburagi
+    Mysore: Mysuru
+    Shimoga: Shivamogga
+    Tumkur: Tumakuru
+  Kerala:
+    Alleppey: Alappuzha
+    Calicut: Kozhikode
+    Cannanore: Kannur
+    Kasargod: Kasaragod
+    Palghat: Palakkad
+    Quilon: Kollam
+    Trichur: Thrissur
+    Trivandrum: Thiruvananthapuram
+boundary_notes:
+  - Historical district polygons are retained as supplied. Name aliases never split them.
+  - New districts such as Vijayanagara require a boundary edition that includes them.

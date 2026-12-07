@@ -1,0 +1,36 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	orchestrator(orchestrator)
+	data(data)
+	detection(detection)
+	prediction(prediction)
+	decision(decision)
+	verifier(verifier)
+	fallback(fallback)
+	audit(audit)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> orchestrator;
+	data --> detection;
+	decision --> verifier;
+	detection -.-> decision;
+	detection -.-> prediction;
+	fallback --> audit;
+	orchestrator -.-> data;
+	orchestrator -.-> verifier;
+	prediction --> decision;
+	verifier -.-> audit;
+	verifier -.-> data;
+	verifier -.-> decision;
+	verifier -.-> detection;
+	verifier -.-> fallback;
+	verifier -.-> prediction;
+	audit --> __end__;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc
+

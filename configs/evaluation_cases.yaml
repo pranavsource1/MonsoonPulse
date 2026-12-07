@@ -1,0 +1,26 @@
+# IMD confirms each event date. The Wayanad issue day precedes the documented episode.
+cases:
+  - id: kerala-onset-2024
+    event: Kerala monsoon onset
+    event_date: 2024-05-30
+    issue_date: 2024-05-30
+    region: kerala/wayanad
+    persona: farmer
+    source: https://mausam.imd.gov.in/Forecast/marquee_data/Special%20Press%20Release.pdf#page=3
+    question: "For a farmer in Wayanad, what was the Kerala monsoon phase on 2024-05-30 and what was the rainfall outlook for 2024-05-31?"
+  - id: kerala-onset-2025
+    event: Kerala monsoon onset
+    event_date: 2025-05-24
+    issue_date: 2025-05-24
+    region: kerala/wayanad
+    persona: farmer
+    source: https://mausam.imd.gov.in/Forecast/marquee_data/Special%20Press%20Release.pdf#page=3
+    question: "For a farmer in Wayanad, what was the Kerala monsoon phase on 2025-05-24 and what was the rainfall outlook for 2025-05-25?"
+  - id: wayanad-heavy-rain-2024
+    event: Wayanad heavy-rain episode
+    event_date: 2024-07-30
+    issue_date: 2024-07-28
+    region: kerala/wayanad
+    persona: municipal_officer
+    source: https://mausam.imd.gov.in/imd_latest/monsoonreport2024.pdf#page=121
+    question: "Using 2024-07-28 as the issue day, what rainfall and heavy-rain risk should a municipal officer expect in Wayanad on 2024-07-30?"

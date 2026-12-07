@@ -1,0 +1,9 @@
+root: knowledge_base
+index: data/processed/knowledge_base/vectors.npz
+cache: data/raw/embeddings
+model_id: sentence-transformers/all-MiniLM-L6-v2
+model_revision: c9745ed1d9f207416be6d2e6f8de32d1f16199bf
+max_chunk_chars: 800
+top_k: 5
+min_similarity: 0.35
+max_recommendations: 3

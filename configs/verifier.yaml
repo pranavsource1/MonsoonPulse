@@ -1,0 +1,15 @@
+heavy_probability: 0.20
+alert_leads: 3
+dry_high_mm: 2.5
+strong_disagreement: 0.60
+stale_after_hours: 36
+provisional_after_hours: 24
+max_interval_ratio: 4.0
+interval_floor_mm: 2.5
+nominal_coverage: 0.80
+weights:
+  freshness: 0.25
+  skill: 0.25
+  interval_calibration: 0.20
+  phase_agreement: 0.20
+  retrieval: 0.10

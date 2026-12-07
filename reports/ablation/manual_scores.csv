@@ -1,0 +1,10 @@
+case_id,variant,actionability,rationale
+kerala-onset-2024,full_agentic_pipeline,,
+kerala-onset-2024,standalone_predictor,,
+kerala-onset-2024,single_prompt_llm,,
+kerala-onset-2025,full_agentic_pipeline,,
+kerala-onset-2025,standalone_predictor,,
+kerala-onset-2025,single_prompt_llm,,
+wayanad-heavy-rain-2024,full_agentic_pipeline,,
+wayanad-heavy-rain-2024,standalone_predictor,,
+wayanad-heavy-rain-2024,single_prompt_llm,,

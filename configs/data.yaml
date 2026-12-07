@@ -1,0 +1,40 @@
+paths:
+  raw: data/raw
+  processed: data/processed
+  reports: reports/data_quality
+  boundaries: data/reference/districts.geojson
+  district_names: configs/district_names.yaml
+
+# Latest complete year confirmed through the IMD Pune rainfall download endpoint.
+study:
+  start_year: 2000
+  end_year: 2025
+  train_end_year: 2018
+  validation_end_year: 2021
+  pilot_states: [Karnataka, Kerala]
+
+boundaries:
+  state_property: ST_NM
+  district_property: DISTRICT
+
+quality:
+  min_grid_fraction: 0.5
+  max_short_gap_days: 2
+  suspect_rain_mm: 1000.0
+  dry_day_mm: 2.5
+
+imd:
+  include_temperature: true
+  download_timeout_seconds: 90
+  coordinate_aliases:
+    time: [TIME, date, Date]
+    lat: [LATITUDE, latitude, LAT, Y]
+    lon: [LONGITUDE, longitude, LON, X]
+  variable_aliases:
+    rain: [rain, rainfall, rf, pr]
+    tmax: [tmax, maxtemp, tmx]
+    tmin: [tmin, mintemp, tmn]
+  fill_values:
+    rain: [-999.0, -9999.0]
+    tmax: [99.9, -999.0, -9999.0]
+    tmin: [99.9, -999.0, -9999.0]

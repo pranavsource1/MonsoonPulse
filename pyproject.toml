@@ -1,0 +1,88 @@
+[build-system]
+requires = ["setuptools==84.2.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "monsoon-agentic-ai"
+version = "0.1.0"
+description = "District-scale monsoon research and decision support prototype"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "imdlib==0.1.22",
+    "faiss-cpu==1.12.0",
+    "langgraph==1.0.10",
+    "APScheduler==3.11.2",
+    "fastapi==0.121.3",
+    "starlette==0.50.0",
+    "uvicorn==0.38.0",
+    "SQLAlchemy==2.0.44",
+    "pydantic-settings==2.11.0",
+    "sentence-transformers==5.1.2",
+    "transformers==4.57.3",
+    "huggingface-hub==0.36.2",
+    "matplotlib==3.11.2",
+    "h5netcdf==1.6.1",
+    "h5py==3.14.0",
+    "numpy==2.2.6",
+    "pandas==2.2.3",
+    "pyarrow==20.0.0",
+    "pyshp==2.3.1",
+    "pydantic==2.11.7",
+    "scikit-learn==1.7.2",
+    "joblib==1.5.2",
+    "PyYAML==6.0.2",
+    "requests==2.32.5",
+    "scipy==1.15.3",
+    "shapely==2.1.1",
+    "xarray==2025.6.1",
+    "torch==2.8.0+cpu",
+    "xgboost==3.0.5; sys_platform == 'win32'",
+    "xgboost-cpu==3.0.5; sys_platform == 'linux'",
+]
+
+[project.optional-dependencies]
+dev = [
+    "black==25.1.0",
+    "mypy==1.16.1",
+    "ipykernel==6.30.1",
+    "nbclient==0.10.2",
+    "nbformat==5.10.4",
+    "pandas-stubs==2.2.3.250527",
+    "pre-commit==4.2.0",
+    "pytest==8.4.1",
+    "pytest-cov==6.2.1",
+    "ruff==0.12.4",
+    "types-PyYAML==6.0.12.20250516",
+    "types-requests==2.32.4.20250913",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
+
+[tool.black]
+line-length = 100
+target-version = ["py312"]
+
+[tool.mypy]
+files = ["src/monsoon"]
+check_untyped_defs = true
+
+[[tool.mypy.overrides]]
+module = ["apscheduler.*", "faiss", "imdlib", "joblib", "sentence_transformers.*", "sklearn.*", "shapely", "shapely.*"]
+ignore_missing_imports = true
+
+
+[[tool.mypy.overrides]]
+module = ["langchain_core.*", "langgraph.*", "langsmith.*"]
+follow_imports = "skip"

@@ -1,0 +1,1786 @@
+{
+  "registry_id": "20261206T172841-5f3af3b0",
+  "findings": [
+    {
+      "case_id": "kerala-onset-2024",
+      "event_date": "2024-05-30",
+      "phase": "normal",
+      "phase_scope": "kerala",
+      "event_day_forecast": null,
+      "alert_threshold": 0.2,
+      "outcome": "APPROVED_WITH_CAVEATS",
+      "run_id": "15d7e2c78170474e90700962991c94c0",
+      "event_day_observed_mm": 0.0,
+      "heavy_threshold_mm": 64.5
+    },
+    {
+      "case_id": "kerala-onset-2025",
+      "event_date": "2025-05-24",
+      "phase": "normal",
+      "phase_scope": "kerala",
+      "event_day_forecast": null,
+      "alert_threshold": 0.2,
+      "outcome": "APPROVED_WITH_CAVEATS",
+      "run_id": "e6a3996b5aac43749fdbbd92b44692f9",
+      "event_day_observed_mm": 21.95915985107422,
+      "heavy_threshold_mm": 64.5
+    },
+    {
+      "case_id": "wayanad-heavy-rain-2024",
+      "event_date": "2024-07-30",
+      "phase": "normal",
+      "phase_scope": "kerala",
+      "event_day_forecast": {
+        "district_id": "kerala/wayanad",
+        "issue_date": "2024-07-28",
+        "valid_date": "2024-07-30",
+        "lead": 2,
+        "model": "rf",
+        "point_mm": 5.379995739822658,
+        "low_mm": 3.189497926921354,
+        "median_mm": 5.379995739822658,
+        "high_mm": 7.702828180806565,
+        "heavy_probability": 0.007476823566855815,
+        "median_category": "below_heavy"
+      },
+      "alert_threshold": 0.2,
+      "outcome": "APPROVED_WITH_CAVEATS",
+      "run_id": "bf2307f3e234438496252ff8094c95c7",
+      "event_day_observed_mm": 96.72068405151367,
+      "heavy_threshold_mm": 64.5
+    }
+  ],
+  "measures": [
+    {
+      "case_id": "kerala-onset-2024",
+      "variant": "full_agentic_pipeline",
+      "numeric_supported": 85,
+      "numeric_claims": 85,
+      "citations_supported": 0,
+      "citations": 0,
+      "consistent": true,
+      "actionability": null,
+      "latency_ms": 151.3382000000547,
+      "outcome": "APPROVED_WITH_CAVEATS",
+      "output": {
+        "run_id": "15d7e2c78170474e90700962991c94c0",
+        "created_at": "2026-12-07T17:04:14.609356Z",
+        "outcome": "APPROVED_WITH_CAVEATS",
+        "region": "kerala/wayanad",
+        "requested_issue_date": "2024-05-30",
+        "source_issue_date": "2024-05-30",
+        "source": "IMD_ARCHIVE",
+        "historical": true,
+        "data_freshness": {
+          "status": "current",
+          "observed_at": "2024-05-30T23:59:59.999999+05:30"
+        },
+        "notices": [
+          "Historical IMD data. This run is a replay.",
+          "Some forecast intervals are wide relative to their medians.",
+          "Validation metrics do not cover every forecast date and model."
+        ],
+        "advisory": {
+          "persona": "farmer",
+          "region": "kerala/wayanad",
+          "valid_dates": [
+            "2024-05-31",
+            "2024-06-01",
+            "2024-06-02",
+            "2024-06-03",
+            "2024-06-04",
+            "2024-06-05",
+            "2024-06-06"
+          ],
+          "headline": "No verified guidance available",
+          "facts": [
+            {
+              "name": "rainfall_low",
+              "value": 0.008182180114090443,
+              "unit": "mm",
+              "source_tool": "rainfall_forecast",
+              "tool_call_id": "15d7e2c78170474e90700962991c94c0:prediction:1",
+              "district_id": "kerala/wayanad",
+              "valid_date": "2024-05-31"
+            },
+            {
+              "name": "rainfall_median",
+              "value": 0.737218976020813,
+              "unit": "mm",
+              "source_tool": "rainfall_forecast",
+              "tool_call_id": "15d7e2c78170474e90700962991c94c0:prediction:1",
+              "district_id": "kerala/wayanad",
+              "valid_date": "2024-05-31"
+            },
+            {
+              "name": "rainfall_high",
+              "value": 13.20185375213623,
+              "unit": "mm",
+              "source_tool": "rainfall_forecast",
+              "tool_call_id": "15d7e2c78170474e90700962991c94c0:prediction:1",
+              "district_id": "kerala/wayanad",
+              "valid_date": "2024-05-31"
+            },
+            {
+              "name": "heavy_rain_probability",
+              "value": 0.0016034982400014997,
+              "unit": "probability",
+              "source_tool": "rainfall_forecast",
+              "tool_call_id": "15d7e2c78170474e90700962991c94c0:prediction:1",
+              "district_id": "kerala/wayanad",
+              "valid_date": "2024-05-31"
+            },
+            {
+              "name": "rainfall_low",
+              "value": 1.1672695507431974,
+              "unit": "mm",
+              "source_tool": "rainfall_forecast",
+              "tool_call_id": "15d7e2c78170474e90700962991c94c0:prediction:1",
+              "district_id": "kerala/wayanad",
+              "valid_date": "2024-06-01"
+            },
+            {
+              "name": "rainfall_median",
+              "value": 1.668335546460805,
+              "unit": "mm",
+              "source_tool": "rainfall_forecast",
+              "tool_call_id": "15d7e2c78170474e90700962991c94c0:prediction:1",
+              "district_id": "kerala/wayanad",
+              "valid_date": "2024-06-01"
+            },
+            {
+              "name": "rainfall_high",
+              "value": 2.282429269931859,
+              "unit": "mm",
+              "source_tool": "rainfall_forecast",
+              "tool_call_id": "15d7e2c78170474e90700962991c94c0:prediction:1",
+              "district_id": "kerala/wayanad",
+              "valid_date": "2024-06-01"
+            },
+            {
+              "name": "heavy_rain_probability",
+              "value": 0.0012280524377213347,
+              "unit": "probability",
+              "source_tool": "rainfall_forecast",
+              "tool_call_id": "15d7e2c78170474e90700962991c94c0:prediction:1",
+              "district_id": "kerala/wayanad",
+              "valid_date": "2024-06-01"
+            },
+            {
+              "name": "rainfall_low",
+              "value": 1.3560250656630397,
+              "unit": "mm",
+              "source_tool": "rainfall_forecast",
+              "tool_call_id": "15d7e2c78170474e90700962991c94c0:prediction:1",
+              "district_id": "kerala/wayanad",
+              "valid_date": "2024-06-02"
+            },
+            {
+              "name": "rainfall_median",
+              "value": 1.7507441818826974,
+              "unit": "mm",
+              "source_tool": "rainfall_forecast",
+              "tool_call_id": "15d7e2c78170474e90700962991c94c0:prediction:1",
+              "district_id": "kerala/wayanad",
+              "valid_date": "2024-06-02"
+            },
+            {
+              "name": "rainfall_high",
+              "value": 2.645272949783418,
+              "unit": "mm",
+              "source_tool": "rainfall_forecast",
+              "tool_call_id": "15d7e2c78170474e90700962991c94c0:prediction:1",
+              "district_id": "kerala/wayanad",
+              "valid_date": "2024-06-02"
+            },
+            {
+              "name": "heavy_rain_probability",
+              "value": 0.0017848463588141013,
+              "unit": "probability",
+              "source_tool": "rainfall_forecast",
+              "tool_call_id": "15d7e2c78170474e90700962991c94c0:prediction:1",
+              "district_id": "kerala/wayanad",
+              "valid_date": "2024-06-02"
+            },
+            {
+              "name": "rainfall_low",
+              "value": 1.3886688847430544,
+              "unit": "mm",
+              "source_tool": "rainfall_forecast",
+              "tool_call_id": "15d7e2c78170474e90700962991c94c0:prediction:1",
+              "district_id": "kerala/wayanad",
+              "valid_date": "2024-06-03"
+            },
+            {
+              "name": "rainfall_median",
+              "value": 1.77517069818937,
+              "unit": "mm",
+              "source_tool": "rainfall_forecast",
+              "tool_call_id": "15d7e2c78170474e90700962991c94c0:prediction:1",
+              "district_id": "kerala/wayanad",
+              "valid_date": "2024-06-03"
+            },
+            {
+              "name": "rainfall_high",
+              "value": 3.049398608764476,
+              "unit": "mm",
+              "source_tool": "rainfall_forecast",
+              "tool_call_id": "15d7e2c78170474e90700962991c94c0:prediction:1",
+              "district_id": "kerala/wayanad",
+              "valid_date": "2024-06-03"
+            },
+            {
+              "name": "heavy_rain_probability",
+              "value": 0.0013292113730385075,
+              "unit": "probability",
+              "source_tool": "rainfall_forecast",
+              "tool_call_id": "15d7e2c78170474e90700962991c94c0:prediction:1",
+              "district_id": "kerala/wayanad",
+              "valid_date": "2024-06-03"
+            },
+            {
+              "name": "rainfall_low",
+              "value": 1.3557181011439106,
+              "unit": "mm",
+              "source_tool": "rainfall_forecast",
+              "tool_call_id": "15d7e2c78170474e90700962991c94c0:prediction:1",
+              "district_id": "kerala/wayanad",
+              "valid_date": "2024-06-04"
+            },
+            {
+              "name": "rainfall_median",
+              "value": 1.8986201291730112,
+              "unit": "mm",
+              "source_tool": "rainfall_forecast",
+              "tool_call_id": "15d7e2c78170474e90700962991c94c0:prediction:1",
+              "district_id": "kerala/wayanad",
+              "valid_date": "2024-06-04"
+            },
+            {
+              "name": "rainfall_high",
+              "value": 3.3829172942892534,
+              "unit": "mm",
+              "source_tool": "rainfall_forecast",
+              "tool_call_id": "15d7e2c78170474e90700962991c94c0:prediction:1",
+              "district_id": "kerala/wayanad",
+              "valid_date": "2024-06-04"
+            },
+            {
+              "name": "heavy_rain_probability",
+              "value": 0.002519544395910127,
+              "unit": "probability",
+              "source_tool": "rainfall_forecast",
+              "tool_call_id": "15d7e2c78170474e90700962991c94c0:prediction:1",
+              "district_id": "kerala/wayanad",
+              "valid_date": "2024-06-04"
+            },
+            {
+              "name": "rainfall_low",
+              "value": 1.3925918399365567,
+              "unit": "mm",
+              "source_tool": "rainfall_forecast",
+              "tool_call_id": "15d7e2c78170474e90700962991c94c0:prediction:1",
+              "district_id": "kerala/wayanad",
+              "valid_date": "2024-06-05"
+            },
+            {
+              "name": "rainfall_median",
+              "value": 1.8794626134912433,
+              "unit": "mm",
+              "source_tool": "rainfall_forecast",
+              "tool_call_id": "15d7e2c78170474e90700962991c94c0:prediction:1",
+              "district_id": "kerala/wayanad",
+              "valid_date": "2024-06-05"
+            },
+            {
+              "name": "rainfall_high",
+              "value": 3.3342865221096094,
+              "unit": "mm",
+              "source_tool": "rainfall_forecast",
+              "tool_call_id": "15d7e2c78170474e90700962991c94c0:prediction:1",
+              "district_id": "kerala/wayanad",
+              "valid_date": "2024-06-05"
+            },
+            {
+              "name": "heavy_rain_probability",
+              "value": 0.0027613853900263574,
+              "unit": "probability",
+              "source_tool": "rainfall_forecast",
+              "tool_call_id": "15d7e2c78170474e90700962991c94c0:prediction:1",
+              "district_id": "kerala/wayanad",
+              "valid_date": "2024-06-05"
+            },
+            {
+              "name": "rainfall_low",
+              "value": 1.4847510411573168,
+              "unit": "mm",
+              "source_tool": "rainfall_forecast",
+              "tool_call_id": "15d7e2c78170474e90700962991c94c0:prediction:1",
+              "district_id": "kerala/wayanad",
+              "valid_date": "2024-06-06"
+            },
+            {
+              "name": "rainfall_median",
+              "value": 1.9265854321139422,
+              "unit": "mm",
+              "source_tool": "rainfall_forecast",
+              "tool_call_id": "15d7e2c78170474e90700962991c94c0:prediction:1",
+              "district_id": "kerala/wayanad",
+              "valid_date": "2024-06-06"
+            },
+            {
+              "name": "rainfall_high",
+              "value": 3.631460075407592,
+              "unit": "mm",
+              "source_tool": "rainfall_forecast",
+              "tool_call_id": "15d7e2c78170474e90700962991c94c0:prediction:1",
+              "district_id": "kerala/wayanad",
+              "valid_date": "2024-06-06"
+            },
+            {
+              "name": "heavy_rain_probability",
+              "value": 0.0033977536990887187,
+              "unit": "probability",
+              "source_tool": "rainfall_forecast",
+              "tool_call_id": "15d7e2c78170474e90700962991c94c0:prediction:1",
+              "district_id": "kerala/wayanad",
+              "valid_date": "2024-06-06"
+            },
+            {
+              "name": "monsoon_phase",
+              "value": "normal",
+              "unit": "phase",
+              "source_tool": "monsoon_detection",
+              "tool_call_id": "15d7e2c78170474e90700962991c94c0:detection:1",
+              "district_id": null,
+              "valid_date": "2024-05-30"
+            },
+            {
+              "name": "days_since_onset",
+              "value": 13,
+              "unit": "days",
+              "source_tool": "monsoon_detection",
+              "tool_call_id": "15d7e2c78170474e90700962991c94c0:detection:1",
+              "district_id": null,
+              "valid_date": "2024-05-30"
+            }
+          ],
+          "recommendations": [],
+          "citations": [],
+          "confidence": 0.5011799370348113,
+          "caveats": [
+            "Historical IMD data. This run is a replay.",
+            "Some forecast intervals are wide relative to their medians.",
+            "Validation metrics do not cover every forecast date and model."
+          ],
+          "mode": "RAINFALL_ONLY",
+          "data_freshness": {
+            "status": "current",
+            "observed_at": "2024-05-30T23:59:59.999999+05:30"
+          },
+          "guidance_status": "no_verified_guidance",
+          "ranked_districts": []
+        },
+        "forecasts": [
+          {
+            "district_id": "kerala/wayanad",
+            "issue_date": "2024-05-30",
+            "valid_date": "2024-05-31",
+            "lead": 1,
+            "model": "xgb",
+            "point_mm": 0.737218976020813,
+            "low_mm": 0.008182180114090443,
+            "median_mm": 0.737218976020813,
+            "high_mm": 13.20185375213623,
+            "heavy_probability": 0.0016034982400014997,
+            "median_category": "below_heavy"
+          },
+          {
+            "district_id": "kerala/wayanad",
+            "issue_date": "2024-05-30",
+            "valid_date": "2024-06-01",
+            "lead": 2,
+            "model": "rf",
+            "point_mm": 1.668335546460805,
+            "low_mm": 1.1672695507431974,
+            "median_mm": 1.668335546460805,
+            "high_mm": 2.282429269931859,
+            "heavy_probability": 0.0012280524377213347,
+            "median_category": "below_heavy"
+          },
+          {
+            "district_id": "kerala/wayanad",
+            "issue_date": "2024-05-30",
+            "valid_date": "2024-06-02",
+            "lead": 3,
+            "model": "rf",
+            "point_mm": 1.7507441818826974,
+            "low_mm": 1.3560250656630397,
+            "median_mm": 1.7507441818826974,
+            "high_mm": 2.645272949783418,
+            "heavy_probability": 0.0017848463588141013,
+            "median_category": "below_heavy"
+          },
+          {
+            "district_id": "kerala/wayanad",
+            "issue_date": "2024-05-30",
+            "valid_date": "2024-06-03",
+            "lead": 4,
+            "model": "rf",
+            "point_mm": 1.77517069818937,
+            "low_mm": 1.3886688847430544,
+            "median_mm": 1.77517069818937,
+            "high_mm": 3.049398608764476,
+            "heavy_probability": 0.0013292113730385075,
+            "median_category": "below_heavy"
+          },
+          {
+            "district_id": "kerala/wayanad",
+            "issue_date": "2024-05-30",
+            "valid_date": "2024-06-04",
+            "lead": 5,
+            "model": "rf",
+            "point_mm": 1.8986201291730112,
+            "low_mm": 1.3557181011439106,
+            "median_mm": 1.8986201291730112,
+            "high_mm": 3.3829172942892534,
+            "heavy_probability": 0.002519544395910127,
+            "median_category": "below_heavy"
+          },
+          {
+            "district_id": "kerala/wayanad",
+            "issue_date": "2024-05-30",
+            "valid_date": "2024-06-05",
+            "lead": 6,
+            "model": "rf",
+            "point_mm": 1.8794626134912433,
+            "low_mm": 1.3925918399365567,
+            "median_mm": 1.8794626134912433,
+            "high_mm": 3.3342865221096094,
+            "heavy_probability": 0.0027613853900263574,
+            "median_category": "below_heavy"
+          },
+          {
+            "district_id": "kerala/wayanad",
+            "issue_date": "2024-05-30",
+            "valid_date": "2024-06-06",
+            "lead": 7,
+            "model": "rf",
+            "point_mm": 1.9265854321139422,
+            "low_mm": 1.4847510411573168,
+            "median_mm": 1.9265854321139422,
+            "high_mm": 3.631460075407592,
+            "heavy_probability": 0.0033977536990887187,
+            "median_category": "below_heavy"
+          }
+        ],
+        "phase": {
+          "region": "kerala",
+          "date": "2024-05-30",
+          "phase": "normal",
+          "rule_phase": "normal",
+          "mode": "RAINFALL_ONLY",
+          "confidence": 0.65,
+          "criteria": [
+            {
+              "name": "rain_grid_coverage",
+              "threshold": ">= 0.7",
+              "observed": 1.0,
+              "met": true
+            },
+            {
+              "name": "withdrawal_dry_streak_days",
+              "threshold": ">= 5 after 10-02, < 2.5 mm/day",
+              "observed": 0,
+              "met": false
+            }
+          ],
+          "caveats": [],
+          "onset_date": "2024-05-17",
+          "days_since_onset": 13,
+          "transition": null,
+          "tie_candidate": null,
+          "watch_phase": null,
+          "classifier_phase": "pre_onset",
+          "classifier_probability": 0.4969586281685733,
+          "disagreement": true,
+          "decision": "rule"
+        },
+        "assessment": {
+          "checks": [
+            {
+              "name": "heavy_rain_during_break",
+              "passed": true,
+              "severity": "info",
+              "reason": "Clear",
+              "retry_agent": null
+            },
+            {
+              "name": "phase_model_disagreement",
+              "passed": true,
+              "severity": "info",
+              "reason": "Clear",
+              "retry_agent": null
+            },
+            {
+              "name": "data_freshness",
+              "passed": true,
+              "severity": "info",
+              "reason": "Clear",
+              "retry_agent": null
+            },
+            {
+              "name": "forecast_interval_width",
+              "passed": false,
+              "severity": "warning",
+              "reason": "Some forecast intervals are wide relative to their medians.",
+              "retry_agent": null
+            },
+            {
+              "name": "sowing_or_irrigation_during_heavy_rain",
+              "passed": true,
+              "severity": "info",
+              "reason": "Clear",
+              "retry_agent": null
+            },
+            {
+              "name": "advice_forecast_direction",
+              "passed": true,
+              "severity": "info",
+              "reason": "Clear",
+              "retry_agent": null
+            },
+            {
+              "name": "grounded_numbers",
+              "passed": true,
+              "severity": "info",
+              "reason": "Clear",
+              "retry_agent": null
+            },
+            {
+              "name": "grounded_citations",
+              "passed": true,
+              "severity": "info",
+              "reason": "Clear",
+              "retry_agent": null
+            },
+            {
+              "name": "validation_coverage",
+              "passed": false,
+              "severity": "warning",
+              "reason": "Validation metrics do not cover every forecast date and model.",
+              "retry_agent": null
+            }
+          ],
+          "confidence": 0.5011799370348113,
+          "components": {
+            "freshness": 1.0,
+            "skill": 0.5378402917282096,
+            "interval_calibration": 0.24683678116055163,
+            "phase_agreement": 0.65,
+            "retrieval": null
+          }
+        }
+      }
+    },
+    {
+      "case_id": "kerala-onset-2024",
+      "variant": "standalone_predictor",
+      "numeric_supported": 56,
+      "numeric_claims": 56,
+      "citations_supported": 0,
+      "citations": 0,
+      "consistent": true,
+      "actionability": null,
+      "latency_ms": 32.409500000085245,
+      "outcome": "FORECAST",
+      "output": {
+        "forecast": [
+          {
+            "district_id": "kerala/wayanad",
+            "issue_date": "2024-05-30",
+            "valid_date": "2024-05-31",
+            "lead": 1,
+            "model": "xgb",
+            "point_mm": 0.737218976020813,
+            "low_mm": 0.008182180114090443,
+            "median_mm": 0.737218976020813,
+            "high_mm": 13.20185375213623,
+            "heavy_probability": 0.0016034982400014997,
+            "median_category": "below_heavy"
+          },
+          {
+            "district_id": "kerala/wayanad",
+            "issue_date": "2024-05-30",
+            "valid_date": "2024-06-01",
+            "lead": 2,
+            "model": "rf",
+            "point_mm": 1.668335546460805,
+            "low_mm": 1.1672695507431974,
+            "median_mm": 1.668335546460805,
+            "high_mm": 2.282429269931859,
+            "heavy_probability": 0.0012280524377213347,
+            "median_category": "below_heavy"
+          },
+          {
+            "district_id": "kerala/wayanad",
+            "issue_date": "2024-05-30",
+            "valid_date": "2024-06-02",
+            "lead": 3,
+            "model": "rf",
+            "point_mm": 1.7507441818826974,
+            "low_mm": 1.3560250656630397,
+            "median_mm": 1.7507441818826974,
+            "high_mm": 2.645272949783418,
+            "heavy_probability": 0.0017848463588141013,
+            "median_category": "below_heavy"
+          },
+          {
+            "district_id": "kerala/wayanad",
+            "issue_date": "2024-05-30",
+            "valid_date": "2024-06-03",
+            "lead": 4,
+            "model": "rf",
+            "point_mm": 1.77517069818937,
+            "low_mm": 1.3886688847430544,
+            "median_mm": 1.77517069818937,
+            "high_mm": 3.049398608764476,
+            "heavy_probability": 0.0013292113730385075,
+            "median_category": "below_heavy"
+          },
+          {
+            "district_id": "kerala/wayanad",
+            "issue_date": "2024-05-30",
+            "valid_date": "2024-06-04",
+            "lead": 5,
+            "model": "rf",
+            "point_mm": 1.8986201291730112,
+            "low_mm": 1.3557181011439106,
+            "median_mm": 1.8986201291730112,
+            "high_mm": 3.3829172942892534,
+            "heavy_probability": 0.002519544395910127,
+            "median_category": "below_heavy"
+          },
+          {
+            "district_id": "kerala/wayanad",
+            "issue_date": "2024-05-30",
+            "valid_date": "2024-06-05",
+            "lead": 6,
+            "model": "rf",
+            "point_mm": 1.8794626134912433,
+            "low_mm": 1.3925918399365567,
+            "median_mm": 1.8794626134912433,
+            "high_mm": 3.3342865221096094,
+            "heavy_probability": 0.0027613853900263574,
+            "median_category": "below_heavy"
+          },
+          {
+            "district_id": "kerala/wayanad",
+            "issue_date": "2024-05-30",
+            "valid_date": "2024-06-06",
+            "lead": 7,
+            "model": "rf",
+            "point_mm": 1.9265854321139422,
+            "low_mm": 1.4847510411573168,
+            "median_mm": 1.9265854321139422,
+            "high_mm": 3.631460075407592,
+            "heavy_probability": 0.0033977536990887187,
+            "median_category": "below_heavy"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "kerala-onset-2024",
+      "variant": "single_prompt_llm",
+      "numeric_supported": 1,
+      "numeric_claims": 3,
+      "citations_supported": 0,
+      "citations": 0,
+      "consistent": true,
+      "actionability": null,
+      "latency_ms": 8410.919199999853,
+      "outcome": "RESPONSE",
+      "output": "2024-05-30:\n\nKerala monsoon: The Kerala monsoon is a seasonal monsoon that occurs in the Indian subcontinent during the monsoon season. It is the second most common monsoon season in the Indian subcontinent, after the monsoon season in the Indian Ocean. The Kerala monsoon is the most common monsoon season in the Indian subcontinent, and it is the most common monsoon season in the Indian Ocean.\n\nKerala monsoon: The Kerala monsoon is the second most common monsoon season in the Indian subcontinent, after the monsoon season in the Indian"
+    },
+    {
+      "case_id": "kerala-onset-2025",
+      "variant": "full_agentic_pipeline",
+      "numeric_supported": 85,
+      "numeric_claims": 85,
+      "citations_supported": 0,
+      "citations": 0,
+      "consistent": true,
+      "actionability": null,
+      "latency_ms": 112.23009999980604,
+      "outcome": "APPROVED_WITH_CAVEATS",
+      "output": {
+        "run_id": "e6a3996b5aac43749fdbbd92b44692f9",
+        "created_at": "2026-12-07T17:04:23.207459Z",
+        "outcome": "APPROVED_WITH_CAVEATS",
+        "region": "kerala/wayanad",
+        "requested_issue_date": "2025-05-24",
+        "source_issue_date": "2025-05-24",
+        "source": "IMD_ARCHIVE",
+        "historical": true,
+        "data_freshness": {
+          "status": "current",
+          "observed_at": "2025-05-24T23:59:59.999999+05:30"
+        },
+        "notices": [
+          "Historical IMD data. This run is a replay.",
+          "The classifier strongly disagrees with the rainfall rules.",
+          "Some forecast intervals are wide relative to their medians.",
+          "Validation metrics do not cover every forecast date and model."
+        ],
+        "advisory": {
+          "persona": "farmer",
+          "region": "kerala/wayanad",
+          "valid_dates": [
+            "2025-05-25",
+            "2025-05-26",
+            "2025-05-27",
+            "2025-05-28",
+            "2025-05-29",
+            "2025-05-30",
+            "2025-05-31"
+          ],
+          "headline": "No verified guidance available",
+          "facts": [
+            {
+              "name": "rainfall_low",
+              "value": 1.021496057510376,
+              "unit": "mm",
+              "source_tool": "rainfall_forecast",
+              "tool_call_id": "e6a3996b5aac43749fdbbd92b44692f9:prediction:1",
+              "district_id": "kerala/wayanad",
+              "valid_date": "2025-05-25"
+            },
+            {
+              "name": "rainfall_median",
+              "value": 6.165071964263916,
+              "unit": "mm",
+              "source_tool": "rainfall_forecast",
+              "tool_call_id": "e6a3996b5aac43749fdbbd92b44692f9:prediction:1",
+              "district_id": "kerala/wayanad",
+              "valid_date": "2025-05-25"
+            },
+            {
+              "name": "rainfall_high",
+              "value": 29.00295639038086,
+              "unit": "mm",
+              "source_tool": "rainfall_forecast",
+              "tool_call_id": "e6a3996b5aac43749fdbbd92b44692f9:prediction:1",
+              "district_id": "kerala/wayanad",
+              "valid_date": "2025-05-25"
+            },
+            {
+              "name": "heavy_rain_probability",
+              "value": 0.017009180039167404,
+              "unit": "probability",
+              "source_tool": "rainfall_forecast",
+              "tool_call_id": "e6a3996b5aac43749fdbbd92b44692f9:prediction:1",
+              "district_id": "kerala/wayanad",
+              "valid_date": "2025-05-25"
+            },
+            {
+              "name": "rainfall_low",
+              "value": 2.5232793316343303,
+              "unit": "mm",
+              "source_tool": "rainfall_forecast",
+              "tool_call_id": "e6a3996b5aac43749fdbbd92b44692f9:prediction:1",
+              "district_id": "kerala/wayanad",
+              "valid_date": "2025-05-26"
+            },
+            {
+              "name": "rainfall_median",
+              "value": 3.6004461453018726,
+              "unit": "mm",
+              "source_tool": "rainfall_forecast",
+              "tool_call_id": "e6a3996b5aac43749fdbbd92b44692f9:prediction:1",
+              "district_id": "kerala/wayanad",
+              "valid_date": "2025-05-26"
+            },
+            {
+              "name": "rainfall_high",
+              "value": 7.379933900672807,
+              "unit": "mm",
+              "source_tool": "rainfall_forecast",
+              "tool_call_id": "e6a3996b5aac43749fdbbd92b44692f9:prediction:1",
+              "district_id": "kerala/wayanad",
+              "valid_date": "2025-05-26"
+            },
+            {
+              "name": "heavy_rain_probability",
+              "value": 0.004080019124282648,
+              "unit": "probability",
+              "source_tool": "rainfall_forecast",
+              "tool_call_id": "e6a3996b5aac43749fdbbd92b44692f9:prediction:1",
+              "district_id": "kerala/wayanad",
+              "valid_date": "2025-05-26"
+            },
+            {
+              "name": "rainfall_low",
+              "value": 2.0820488626271896,
+              "unit": "mm",
+              "source_tool": "rainfall_forecast",
+              "tool_call_id": "e6a3996b5aac43749fdbbd92b44692f9:prediction:1",
+              "district_id": "kerala/wayanad",
+              "valid_date": "2025-05-27"
+            },
+            {
+              "name": "rainfall_median",
+              "value": 2.917225253458544,
+              "unit": "mm",
+              "source_tool": "rainfall_forecast",
+              "tool_call_id": "e6a3996b5aac43749fdbbd92b44692f9:prediction:1",
+              "district_id": "kerala/wayanad",
+              "valid_date": "2025-05-27"
+            },
+            {
+              "name": "rainfall_high",
+              "value": 4.782698516857051,
+              "unit": "mm",
+              "source_tool": "rainfall_forecast",
+              "tool_call_id": "e6a3996b5aac43749fdbbd92b44692f9:prediction:1",
+              "district_id": "kerala/wayanad",
+              "valid_date": "2025-05-27"
+            },
+            {
+              "name": "heavy_rain_probability",
+              "value": 0.0045807174374603386,
+              "unit": "probability",
+              "source_tool": "rainfall_forecast",
+              "tool_call_id": "e6a3996b5aac43749fdbbd92b44692f9:prediction:1",
+              "district_id": "kerala/wayanad",
+              "valid_date": "2025-05-27"
+            },
+            {
+              "name": "rainfall_low",
+              "value": 1.9739070095906293,
+              "unit": "mm",
+              "source_tool": "rainfall_forecast",
+              "tool_call_id": "e6a3996b5aac43749fdbbd92b44692f9:prediction:1",
+              "district_id": "kerala/wayanad",
+              "valid_date": "2025-05-28"
+            },
+            {
+              "name": "rainfall_median",
+              "value": 2.4973171362515107,
+              "unit": "mm",
+              "source_tool": "rainfall_forecast",
+              "tool_call_id": "e6a3996b5aac43749fdbbd92b44692f9:prediction:1",
+              "district_id": "kerala/wayanad",
+              "valid_date": "2025-05-28"
+            },
+            {
+              "name": "rainfall_high",
+              "value": 4.607708596874067,
+              "unit": "mm",
+              "source_tool": "rainfall_forecast",
+              "tool_call_id": "e6a3996b5aac43749fdbbd92b44692f9:prediction:1",
+              "district_id": "kerala/wayanad",
+              "valid_date": "2025-05-28"
+            },
+            {
+              "name": "heavy_rain_probability",
+              "value": 0.005665765415301368,
+              "unit": "probability",
+              "source_tool": "rainfall_forecast",
+              "tool_call_id": "e6a3996b5aac43749fdbbd92b44692f9:prediction:1",
+              "district_id": "kerala/wayanad",
+              "valid_date": "2025-05-28"
+            },
+            {
+              "name": "rainfall_low",
+              "value": 1.6959131365997266,
+              "unit": "mm",
+              "source_tool": "rainfall_forecast",
+              "tool_call_id": "e6a3996b5aac43749fdbbd92b44692f9:prediction:1",
+              "district_id": "kerala/wayanad",
+              "valid_date": "2025-05-29"
+            },
+            {
+              "name": "rainfall_median",
+              "value": 2.298970408438218,
+              "unit": "mm",
+              "source_tool": "rainfall_forecast",
+              "tool_call_id": "e6a3996b5aac43749fdbbd92b44692f9:prediction:1",
+              "district_id": "kerala/wayanad",
+              "valid_date": "2025-05-29"
+            },
+            {
+              "name": "rainfall_high",
+              "value": 3.2774456393886036,
+              "unit": "mm",
+              "source_tool": "rainfall_forecast",
+              "tool_call_id": "e6a3996b5aac43749fdbbd92b44692f9:prediction:1",
+              "district_id": "kerala/wayanad",
+              "valid_date": "2025-05-29"
+            },
+            {
+              "name": "heavy_rain_probability",
+              "value": 0.002580958487272882,
+              "unit": "probability",
+              "source_tool": "rainfall_forecast",
+              "tool_call_id": "e6a3996b5aac43749fdbbd92b44692f9:prediction:1",
+              "district_id": "kerala/wayanad",
+              "valid_date": "2025-05-29"
+            },
+            {
+              "name": "rainfall_low",
+              "value": 1.5965815724995522,
+              "unit": "mm",
+              "source_tool": "rainfall_forecast",
+              "tool_call_id": "e6a3996b5aac43749fdbbd92b44692f9:prediction:1",
+              "district_id": "kerala/wayanad",
+              "valid_date": "2025-05-30"
+            },
+            {
+              "name": "rainfall_median",
+              "value": 1.9886477798860378,
+              "unit": "mm",
+              "source_tool": "rainfall_forecast",
+              "tool_call_id": "e6a3996b5aac43749fdbbd92b44692f9:prediction:1",
+              "district_id": "kerala/wayanad",
+              "valid_date": "2025-05-30"
+            },
+            {
+              "name": "rainfall_high",
+              "value": 2.8495310999492545,
+              "unit": "mm",
+              "source_tool": "rainfall_forecast",
+              "tool_call_id": "e6a3996b5aac43749fdbbd92b44692f9:prediction:1",
+              "district_id": "kerala/wayanad",
+              "valid_date": "2025-05-30"
+            },
+            {
+              "name": "heavy_rain_probability",
+              "value": 0.0016519912948725652,
+              "unit": "probability",
+              "source_tool": "rainfall_forecast",
+              "tool_call_id": "e6a3996b5aac43749fdbbd92b44692f9:prediction:1",
+              "district_id": "kerala/wayanad",
+              "valid_date": "2025-05-30"
+            },
+            {
+              "name": "rainfall_low",
+              "value": 1.4278590603561758,
+              "unit": "mm",
+              "source_tool": "rainfall_forecast",
+              "tool_call_id": "e6a3996b5aac43749fdbbd92b44692f9:prediction:1",
+              "district_id": "kerala/wayanad",
+              "valid_date": "2025-05-31"
+            },
+            {
+              "name": "rainfall_median",
+              "value": 1.86078215462467,
+              "unit": "mm",
+              "source_tool": "rainfall_forecast",
+              "tool_call_id": "e6a3996b5aac43749fdbbd92b44692f9:prediction:1",
+              "district_id": "kerala/wayanad",
+              "valid_date": "2025-05-31"
+            },
+            {
+              "name": "rainfall_high",
+              "value": 2.4592639183713643,
+              "unit": "mm",
+              "source_tool": "rainfall_forecast",
+              "tool_call_id": "e6a3996b5aac43749fdbbd92b44692f9:prediction:1",
+              "district_id": "kerala/wayanad",
+              "valid_date": "2025-05-31"
+            },
+            {
+              "name": "heavy_rain_probability",
+              "value": 0.0030026055461195274,
+              "unit": "probability",
+              "source_tool": "rainfall_forecast",
+              "tool_call_id": "e6a3996b5aac43749fdbbd92b44692f9:prediction:1",
+              "district_id": "kerala/wayanad",
+              "valid_date": "2025-05-31"
+            },
+            {
+              "name": "monsoon_phase",
+              "value": "normal",
+              "unit": "phase",
+              "source_tool": "monsoon_detection",
+              "tool_call_id": "e6a3996b5aac43749fdbbd92b44692f9:detection:1",
+              "district_id": null,
+              "valid_date": "2025-05-24"
+            },
+            {
+              "name": "days_since_onset",
+              "value": 3,
+              "unit": "days",
+              "source_tool": "monsoon_detection",
+              "tool_call_id": "e6a3996b5aac43749fdbbd92b44692f9:detection:1",
+              "district_id": null,
+              "valid_date": "2025-05-24"
+            }
+          ],
+          "recommendations": [],
+          "citations": [],
+          "confidence": 0.5244444444444445,
+          "caveats": [
+            "Historical IMD data. This run is a replay.",
+            "The classifier strongly disagrees with the rainfall rules.",
+            "Some forecast intervals are wide relative to their medians.",
+            "Validation metrics do not cover every forecast date and model."
+          ],
+          "mode": "RAINFALL_ONLY",
+          "data_freshness": {
+            "status": "current",
+            "observed_at": "2025-05-24T23:59:59.999999+05:30"
+          },
+          "guidance_status": "no_verified_guidance",
+          "ranked_districts": []
+        },
+        "forecasts": [
+          {
+            "district_id": "kerala/wayanad",
+            "issue_date": "2025-05-24",
+            "valid_date": "2025-05-25",
+            "lead": 1,
+            "model": "xgb",
+            "point_mm": 6.165071964263916,
+            "low_mm": 1.021496057510376,
+            "median_mm": 6.165071964263916,
+            "high_mm": 29.00295639038086,
+            "heavy_probability": 0.017009180039167404,
+            "median_category": "below_heavy"
+          },
+          {
+            "district_id": "kerala/wayanad",
+            "issue_date": "2025-05-24",
+            "valid_date": "2025-05-26",
+            "lead": 2,
+            "model": "rf",
+            "point_mm": 3.6004461453018726,
+            "low_mm": 2.5232793316343303,
+            "median_mm": 3.6004461453018726,
+            "high_mm": 7.379933900672807,
+            "heavy_probability": 0.004080019124282648,
+            "median_category": "below_heavy"
+          },
+          {
+            "district_id": "kerala/wayanad",
+            "issue_date": "2025-05-24",
+            "valid_date": "2025-05-27",
+            "lead": 3,
+            "model": "rf",
+            "point_mm": 2.917225253458544,
+            "low_mm": 2.0820488626271896,
+            "median_mm": 2.917225253458544,
+            "high_mm": 4.782698516857051,
+            "heavy_probability": 0.0045807174374603386,
+            "median_category": "below_heavy"
+          },
+          {
+            "district_id": "kerala/wayanad",
+            "issue_date": "2025-05-24",
+            "valid_date": "2025-05-28",
+            "lead": 4,
+            "model": "rf",
+            "point_mm": 2.4973171362515107,
+            "low_mm": 1.9739070095906293,
+            "median_mm": 2.4973171362515107,
+            "high_mm": 4.607708596874067,
+            "heavy_probability": 0.005665765415301368,
+            "median_category": "below_heavy"
+          },
+          {
+            "district_id": "kerala/wayanad",
+            "issue_date": "2025-05-24",
+            "valid_date": "2025-05-29",
+            "lead": 5,
+            "model": "rf",
+            "point_mm": 2.298970408438218,
+            "low_mm": 1.6959131365997266,
+            "median_mm": 2.298970408438218,
+            "high_mm": 3.2774456393886036,
+            "heavy_probability": 0.002580958487272882,
+            "median_category": "below_heavy"
+          },
+          {
+            "district_id": "kerala/wayanad",
+            "issue_date": "2025-05-24",
+            "valid_date": "2025-05-30",
+            "lead": 6,
+            "model": "rf",
+            "point_mm": 1.9886477798860378,
+            "low_mm": 1.5965815724995522,
+            "median_mm": 1.9886477798860378,
+            "high_mm": 2.8495310999492545,
+            "heavy_probability": 0.0016519912948725652,
+            "median_category": "below_heavy"
+          },
+          {
+            "district_id": "kerala/wayanad",
+            "issue_date": "2025-05-24",
+            "valid_date": "2025-05-31",
+            "lead": 7,
+            "model": "rf",
+            "point_mm": 1.86078215462467,
+            "low_mm": 1.4278590603561758,
+            "median_mm": 1.86078215462467,
+            "high_mm": 2.4592639183713643,
+            "heavy_probability": 0.0030026055461195274,
+            "median_category": "below_heavy"
+          }
+        ],
+        "phase": {
+          "region": "kerala",
+          "date": "2025-05-24",
+          "phase": "normal",
+          "rule_phase": "normal",
+          "mode": "RAINFALL_ONLY",
+          "confidence": 0.45,
+          "criteria": [
+            {
+              "name": "rain_grid_coverage",
+              "threshold": ">= 0.7",
+              "observed": 1.0,
+              "met": true
+            },
+            {
+              "name": "withdrawal_dry_streak_days",
+              "threshold": ">= 5 after 10-02, < 2.5 mm/day",
+              "observed": 0,
+              "met": false
+            }
+          ],
+          "caveats": [
+            "Classifier and rainfall rules disagree"
+          ],
+          "onset_date": "2025-05-21",
+          "days_since_onset": 3,
+          "transition": null,
+          "tie_candidate": null,
+          "watch_phase": null,
+          "classifier_phase": "pre_onset",
+          "classifier_probability": 0.6455397990978097,
+          "disagreement": true,
+          "decision": "rule"
+        },
+        "assessment": {
+          "checks": [
+            {
+              "name": "heavy_rain_during_break",
+              "passed": true,
+              "severity": "info",
+              "reason": "Clear",
+              "retry_agent": null
+            },
+            {
+              "name": "phase_model_disagreement",
+              "passed": false,
+              "severity": "warning",
+              "reason": "The classifier strongly disagrees with the rainfall rules.",
+              "retry_agent": null
+            },
+            {
+              "name": "data_freshness",
+              "passed": true,
+              "severity": "info",
+              "reason": "Clear",
+              "retry_agent": null
+            },
+            {
+              "name": "forecast_interval_width",
+              "passed": false,
+              "severity": "warning",
+              "reason": "Some forecast intervals are wide relative to their medians.",
+              "retry_agent": null
+            },
+            {
+              "name": "sowing_or_irrigation_during_heavy_rain",
+              "passed": true,
+              "severity": "info",
+              "reason": "Clear",
+              "retry_agent": null
+            },
+            {
+              "name": "advice_forecast_direction",
+              "passed": true,
+              "severity": "info",
+              "reason": "Clear",
+              "retry_agent": null
+            },
+            {
+              "name": "grounded_numbers",
+              "passed": true,
+              "severity": "info",
+              "reason": "Clear",
+              "retry_agent": null
+            },
+            {
+              "name": "grounded_citations",
+              "passed": true,
+              "severity": "info",
+              "reason": "Clear",
+              "retry_agent": null
+            },
+            {
+              "name": "validation_coverage",
+              "passed": false,
+              "severity": "warning",
+              "reason": "Validation metrics do not cover every forecast date and model.",
+              "retry_agent": null
+            }
+          ],
+          "confidence": 0.5244444444444445,
+          "components": {
+            "freshness": 1.0,
+            "skill": null,
+            "interval_calibration": null,
+            "phase_agreement": 0.225,
+            "retrieval": null
+          }
+        }
+      }
+    },
+    {
+      "case_id": "kerala-onset-2025",
+      "variant": "standalone_predictor",
+      "numeric_supported": 56,
+      "numeric_claims": 56,
+      "citations_supported": 0,
+      "citations": 0,
+      "consistent": true,
+      "actionability": null,
+      "latency_ms": 38.866500000040105,
+      "outcome": "FORECAST",
+      "output": {
+        "forecast": [
+          {
+            "district_id": "kerala/wayanad",
+            "issue_date": "2025-05-24",
+            "valid_date": "2025-05-25",
+            "lead": 1,
+            "model": "xgb",
+            "point_mm": 6.165071964263916,
+            "low_mm": 1.021496057510376,
+            "median_mm": 6.165071964263916,
+            "high_mm": 29.00295639038086,
+            "heavy_probability": 0.017009180039167404,
+            "median_category": "below_heavy"
+          },
+          {
+            "district_id": "kerala/wayanad",
+            "issue_date": "2025-05-24",
+            "valid_date": "2025-05-26",
+            "lead": 2,
+            "model": "rf",
+            "point_mm": 3.6004461453018726,
+            "low_mm": 2.5232793316343303,
+            "median_mm": 3.6004461453018726,
+            "high_mm": 7.379933900672807,
+            "heavy_probability": 0.004080019124282648,
+            "median_category": "below_heavy"
+          },
+          {
+            "district_id": "kerala/wayanad",
+            "issue_date": "2025-05-24",
+            "valid_date": "2025-05-27",
+            "lead": 3,
+            "model": "rf",
+            "point_mm": 2.917225253458544,
+            "low_mm": 2.0820488626271896,
+            "median_mm": 2.917225253458544,
+            "high_mm": 4.782698516857051,
+            "heavy_probability": 0.0045807174374603386,
+            "median_category": "below_heavy"
+          },
+          {
+            "district_id": "kerala/wayanad",
+            "issue_date": "2025-05-24",
+            "valid_date": "2025-05-28",
+            "lead": 4,
+            "model": "rf",
+            "point_mm": 2.4973171362515107,
+            "low_mm": 1.9739070095906293,
+            "median_mm": 2.4973171362515107,
+            "high_mm": 4.607708596874067,
+            "heavy_probability": 0.005665765415301368,
+            "median_category": "below_heavy"
+          },
+          {
+            "district_id": "kerala/wayanad",
+            "issue_date": "2025-05-24",
+            "valid_date": "2025-05-29",
+            "lead": 5,
+            "model": "rf",
+            "point_mm": 2.298970408438218,
+            "low_mm": 1.6959131365997266,
+            "median_mm": 2.298970408438218,
+            "high_mm": 3.2774456393886036,
+            "heavy_probability": 0.002580958487272882,
+            "median_category": "below_heavy"
+          },
+          {
+            "district_id": "kerala/wayanad",
+            "issue_date": "2025-05-24",
+            "valid_date": "2025-05-30",
+            "lead": 6,
+            "model": "rf",
+            "point_mm": 1.9886477798860378,
+            "low_mm": 1.5965815724995522,
+            "median_mm": 1.9886477798860378,
+            "high_mm": 2.8495310999492545,
+            "heavy_probability": 0.0016519912948725652,
+            "median_category": "below_heavy"
+          },
+          {
+            "district_id": "kerala/wayanad",
+            "issue_date": "2025-05-24",
+            "valid_date": "2025-05-31",
+            "lead": 7,
+            "model": "rf",
+            "point_mm": 1.86078215462467,
+            "low_mm": 1.4278590603561758,
+            "median_mm": 1.86078215462467,
+            "high_mm": 2.4592639183713643,
+            "heavy_probability": 0.0030026055461195274,
+            "median_category": "below_heavy"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "kerala-onset-2025",
+      "variant": "single_prompt_llm",
+      "numeric_supported": 3,
+      "numeric_claims": 3,
+      "citations_supported": 0,
+      "citations": 0,
+      "consistent": true,
+      "actionability": null,
+      "latency_ms": 7918.497500000058,
+      "outcome": "RESPONSE",
+      "output": "2025-05-24: Kerala monsoon phase: 2025-05-24\n\nThe Kerala monsoon is a seasonal monsoon in the Indian subcontinent, characterized by heavy rainfall in the eastern and southern parts of the country. The monsoon typically begins in the southern parts of the country and ends in the northern parts. The monsoon is expected to continue into the southern parts of the country in 2025-05-24.\n\nRainfall in Kerala is expected to be heavy, with average"
+    },
+    {
+      "case_id": "wayanad-heavy-rain-2024",
+      "variant": "full_agentic_pipeline",
+      "numeric_supported": 58,
+      "numeric_claims": 58,
+      "citations_supported": 0,
+      "citations": 0,
+      "consistent": true,
+      "actionability": null,
+      "latency_ms": 97.70530000014332,
+      "outcome": "APPROVED_WITH_CAVEATS",
+      "output": {
+        "run_id": "bf2307f3e234438496252ff8094c95c7",
+        "created_at": "2026-12-07T17:04:31.278392Z",
+        "outcome": "APPROVED_WITH_CAVEATS",
+        "region": "kerala/wayanad",
+        "requested_issue_date": "2024-07-28",
+        "source_issue_date": "2024-07-28",
+        "source": "IMD_ARCHIVE",
+        "historical": true,
+        "data_freshness": {
+          "status": "current",
+          "observed_at": "2024-07-28T23:59:59.999999+05:30"
+        },
+        "notices": [
+          "Historical IMD data. This run is a replay.",
+          "Some forecast intervals are wide relative to their medians."
+        ],
+        "advisory": {
+          "persona": "municipal_officer",
+          "region": "kerala/wayanad",
+          "valid_dates": [
+            "2024-07-29",
+            "2024-07-30",
+            "2024-07-31"
+          ],
+          "headline": "No verified guidance available",
+          "facts": [
+            {
+              "name": "peak_heavy_rain_probability",
+              "value": 0.007476823566855815,
+              "unit": "probability",
+              "source_tool": "rainfall_forecast",
+              "tool_call_id": "bf2307f3e234438496252ff8094c95c7:prediction:1",
+              "district_id": "kerala/wayanad",
+              "valid_date": "2024-07-30"
+            },
+            {
+              "name": "monsoon_phase",
+              "value": "normal",
+              "unit": "phase",
+              "source_tool": "monsoon_detection",
+              "tool_call_id": "bf2307f3e234438496252ff8094c95c7:detection:1",
+              "district_id": null,
+              "valid_date": "2024-07-28"
+            },
+            {
+              "name": "days_since_onset",
+              "value": 72,
+              "unit": "days",
+              "source_tool": "monsoon_detection",
+              "tool_call_id": "bf2307f3e234438496252ff8094c95c7:detection:1",
+              "district_id": null,
+              "valid_date": "2024-07-28"
+            }
+          ],
+          "recommendations": [],
+          "citations": [],
+          "confidence": 0.5195459430500079,
+          "caveats": [
+            "Historical IMD data. This run is a replay.",
+            "Some forecast intervals are wide relative to their medians."
+          ],
+          "mode": "RAINFALL_ONLY",
+          "data_freshness": {
+            "status": "current",
+            "observed_at": "2024-07-28T23:59:59.999999+05:30"
+          },
+          "guidance_status": "no_verified_guidance",
+          "ranked_districts": [
+            {
+              "district_id": "kerala/wayanad",
+              "valid_date": "2024-07-30",
+              "lead": 2,
+              "heavy_probability": 0.007476823566855815,
+              "source_tool": "rainfall_forecast",
+              "tool_call_id": "bf2307f3e234438496252ff8094c95c7:prediction:1"
+            }
+          ]
+        },
+        "forecasts": [
+          {
+            "district_id": "kerala/wayanad",
+            "issue_date": "2024-07-28",
+            "valid_date": "2024-07-29",
+            "lead": 1,
+            "model": "xgb",
+            "point_mm": 5.714385509490967,
+            "low_mm": 0.9904624223709106,
+            "median_mm": 5.714385509490967,
+            "high_mm": 24.615171432495117,
+            "heavy_probability": 0.00608514528721571,
+            "median_category": "below_heavy"
+          },
+          {
+            "district_id": "kerala/wayanad",
+            "issue_date": "2024-07-28",
+            "valid_date": "2024-07-30",
+            "lead": 2,
+            "model": "rf",
+            "point_mm": 5.379995739822658,
+            "low_mm": 3.189497926921354,
+            "median_mm": 5.379995739822658,
+            "high_mm": 7.702828180806565,
+            "heavy_probability": 0.007476823566855815,
+            "median_category": "below_heavy"
+          },
+          {
+            "district_id": "kerala/wayanad",
+            "issue_date": "2024-07-28",
+            "valid_date": "2024-07-31",
+            "lead": 3,
+            "model": "rf",
+            "point_mm": 5.813910331493616,
+            "low_mm": 3.2580464303994763,
+            "median_mm": 5.813910331493616,
+            "high_mm": 8.18492084078798,
+            "heavy_probability": 0.00592901361888447,
+            "median_category": "below_heavy"
+          },
+          {
+            "district_id": "kerala/wayanad",
+            "issue_date": "2024-07-28",
+            "valid_date": "2024-08-01",
+            "lead": 4,
+            "model": "rf",
+            "point_mm": 5.734649458352592,
+            "low_mm": 2.9101963213006914,
+            "median_mm": 5.734649458352592,
+            "high_mm": 8.51229968881424,
+            "heavy_probability": 0.007986694683480476,
+            "median_category": "below_heavy"
+          },
+          {
+            "district_id": "kerala/wayanad",
+            "issue_date": "2024-07-28",
+            "valid_date": "2024-08-02",
+            "lead": 5,
+            "model": "rf",
+            "point_mm": 5.77309696848734,
+            "low_mm": 2.7646843124534346,
+            "median_mm": 5.77309696848734,
+            "high_mm": 8.921260958280163,
+            "heavy_probability": 0.007327493413052204,
+            "median_category": "below_heavy"
+          },
+          {
+            "district_id": "kerala/wayanad",
+            "issue_date": "2024-07-28",
+            "valid_date": "2024-08-03",
+            "lead": 6,
+            "model": "rf",
+            "point_mm": 5.8391936723884665,
+            "low_mm": 2.79383033978567,
+            "median_mm": 5.8391936723884665,
+            "high_mm": 9.021160722282797,
+            "heavy_probability": 0.00785178766482469,
+            "median_category": "below_heavy"
+          },
+          {
+            "district_id": "kerala/wayanad",
+            "issue_date": "2024-07-28",
+            "valid_date": "2024-08-04",
+            "lead": 7,
+            "model": "rf",
+            "point_mm": 5.968145103095553,
+            "low_mm": 3.5574437011184505,
+            "median_mm": 5.968145103095553,
+            "high_mm": 9.523852589793595,
+            "heavy_probability": 0.0187651363743118,
+            "median_category": "below_heavy"
+          }
+        ],
+        "phase": {
+          "region": "kerala",
+          "date": "2024-07-28",
+          "phase": "normal",
+          "rule_phase": "normal",
+          "mode": "RAINFALL_ONLY",
+          "confidence": 0.65,
+          "criteria": [
+            {
+              "name": "rain_grid_coverage",
+              "threshold": ">= 0.7",
+              "observed": 1.0,
+              "met": true
+            },
+            {
+              "name": "withdrawal_dry_streak_days",
+              "threshold": ">= 5 after 10-02, < 2.5 mm/day",
+              "observed": 0,
+              "met": false
+            },
+            {
+              "name": "regional_standardized_rainfall_anomaly",
+              "threshold": "> 1.0 or < -1.0",
+              "observed": -0.41837008359804573,
+              "met": false
+            },
+            {
+              "name": "active_streak_days",
+              "threshold": ">= 3",
+              "observed": 0,
+              "met": false
+            },
+            {
+              "name": "break_streak_days",
+              "threshold": ">= 3",
+              "observed": 0,
+              "met": false
+            }
+          ],
+          "caveats": [],
+          "onset_date": "2024-05-17",
+          "days_since_onset": 72,
+          "transition": null,
+          "tie_candidate": null,
+          "watch_phase": null,
+          "classifier_phase": "normal",
+          "classifier_probability": 1.0,
+          "disagreement": false,
+          "decision": "rule"
+        },
+        "assessment": {
+          "checks": [
+            {
+              "name": "heavy_rain_during_break",
+              "passed": true,
+              "severity": "info",
+              "reason": "Clear",
+              "retry_agent": null
+            },
+            {
+              "name": "phase_model_disagreement",
+              "passed": true,
+              "severity": "info",
+              "reason": "Clear",
+              "retry_agent": null
+            },
+            {
+              "name": "data_freshness",
+              "passed": true,
+              "severity": "info",
+              "reason": "Clear",
+              "retry_agent": null
+            },
+            {
+              "name": "forecast_interval_width",
+              "passed": false,
+              "severity": "warning",
+              "reason": "Some forecast intervals are wide relative to their medians.",
+              "retry_agent": null
+            },
+            {
+              "name": "sowing_or_irrigation_during_heavy_rain",
+              "passed": true,
+              "severity": "info",
+              "reason": "Clear",
+              "retry_agent": null
+            },
+            {
+              "name": "advice_forecast_direction",
+              "passed": true,
+              "severity": "info",
+              "reason": "Clear",
+              "retry_agent": null
+            },
+            {
+              "name": "grounded_numbers",
+              "passed": true,
+              "severity": "info",
+              "reason": "Clear",
+              "retry_agent": null
+            },
+            {
+              "name": "grounded_citations",
+              "passed": true,
+              "severity": "info",
+              "reason": "Clear",
+              "retry_agent": null
+            }
+          ],
+          "confidence": 0.5195459430500079,
+          "components": {
+            "freshness": 1.0,
+            "skill": 0.5416658995185004,
+            "interval_calibration": 0.3453635552581688,
+            "phase_agreement": 0.65,
+            "retrieval": null
+          }
+        }
+      }
+    },
+    {
+      "case_id": "wayanad-heavy-rain-2024",
+      "variant": "standalone_predictor",
+      "numeric_supported": 56,
+      "numeric_claims": 56,
+      "citations_supported": 0,
+      "citations": 0,
+      "consistent": true,
+      "actionability": null,
+      "latency_ms": 35.055099999908634,
+      "outcome": "FORECAST",
+      "output": {
+        "forecast": [
+          {
+            "district_id": "kerala/wayanad",
+            "issue_date": "2024-07-28",
+            "valid_date": "2024-07-29",
+            "lead": 1,
+            "model": "xgb",
+            "point_mm": 5.714385509490967,
+            "low_mm": 0.9904624223709106,
+            "median_mm": 5.714385509490967,
+            "high_mm": 24.615171432495117,
+            "heavy_probability": 0.00608514528721571,
+            "median_category": "below_heavy"
+          },
+          {
+            "district_id": "kerala/wayanad",
+            "issue_date": "2024-07-28",
+            "valid_date": "2024-07-30",
+            "lead": 2,
+            "model": "rf",
+            "point_mm": 5.379995739822658,
+            "low_mm": 3.189497926921354,
+            "median_mm": 5.379995739822658,
+            "high_mm": 7.702828180806565,
+            "heavy_probability": 0.007476823566855815,
+            "median_category": "below_heavy"
+          },
+          {
+            "district_id": "kerala/wayanad",
+            "issue_date": "2024-07-28",
+            "valid_date": "2024-07-31",
+            "lead": 3,
+            "model": "rf",
+            "point_mm": 5.813910331493616,
+            "low_mm": 3.2580464303994763,
+            "median_mm": 5.813910331493616,
+            "high_mm": 8.18492084078798,
+            "heavy_probability": 0.00592901361888447,
+            "median_category": "below_heavy"
+          },
+          {
+            "district_id": "kerala/wayanad",
+            "issue_date": "2024-07-28",
+            "valid_date": "2024-08-01",
+            "lead": 4,
+            "model": "rf",
+            "point_mm": 5.734649458352592,
+            "low_mm": 2.9101963213006914,
+            "median_mm": 5.734649458352592,
+            "high_mm": 8.51229968881424,
+            "heavy_probability": 0.007986694683480476,
+            "median_category": "below_heavy"
+          },
+          {
+            "district_id": "kerala/wayanad",
+            "issue_date": "2024-07-28",
+            "valid_date": "2024-08-02",
+            "lead": 5,
+            "model": "rf",
+            "point_mm": 5.77309696848734,
+            "low_mm": 2.7646843124534346,
+            "median_mm": 5.77309696848734,
+            "high_mm": 8.921260958280163,
+            "heavy_probability": 0.007327493413052204,
+            "median_category": "below_heavy"
+          },
+          {
+            "district_id": "kerala/wayanad",
+            "issue_date": "2024-07-28",
+            "valid_date": "2024-08-03",
+            "lead": 6,
+            "model": "rf",
+            "point_mm": 5.8391936723884665,
+            "low_mm": 2.79383033978567,
+            "median_mm": 5.8391936723884665,
+            "high_mm": 9.021160722282797,
+            "heavy_probability": 0.00785178766482469,
+            "median_category": "below_heavy"
+          },
+          {
+            "district_id": "kerala/wayanad",
+            "issue_date": "2024-07-28",
+            "valid_date": "2024-08-04",
+            "lead": 7,
+            "model": "rf",
+            "point_mm": 5.968145103095553,
+            "low_mm": 3.5574437011184505,
+            "median_mm": 5.968145103095553,
+            "high_mm": 9.523852589793595,
+            "heavy_probability": 0.0187651363743118,
+            "median_category": "below_heavy"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "wayanad-heavy-rain-2024",
+      "variant": "single_prompt_llm",
+      "numeric_supported": 3,
+      "numeric_claims": 11,
+      "citations_supported": 0,
+      "citations": 0,
+      "consistent": false,
+      "actionability": null,
+      "latency_ms": 7483.871200000067,
+      "outcome": "RESPONSE",
+      "output": "Rainfall and heavy-rain risk in Wayanad on 2024-07-28:\n\nRainfall:\n- 2024-07-28: 1.5-2.5 mm\n- Heavy-rain risk: 1.5-2.5 mm\n\nPrecipitation:\n- 2024-07-28: 1.5-2.5 mm\n- Heavy-rain risk: 1.5-2.5 mm"
+    }
+  ]
+}

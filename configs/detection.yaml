@@ -1,0 +1,32 @@
+onset_first: '05-11'
+onset_last: '08-31'
+wet_mm: 2.5
+wet_fraction: 0.60
+min_grid_coverage: 0.70
+activity_first: '06-01'
+activity_last: '09-30'
+active_z: 1.0
+break_z: -1.0
+spell_days: 3
+withdrawal_first: '09-15'
+withdrawal_overrides:
+  karnataka: '10-02'
+  kerala: '10-02'
+  india: '10-02'
+withdrawal_mm: 2.5
+withdrawal_days: 5
+climatology_radius_days: 7
+core_box: [65.0, 18.0, 88.0, 28.0]
+full_criteria:
+  enabled: false
+  wind_top_hpa_max: 600
+  u850_knots_min: 15
+  olr_w_m2_max: 200
+classifier:
+  seed: 42
+  trees: 80
+  max_depth: 10
+  min_leaf: 3
+  min_prior_years: 3
+  watch_probability: 0.70
+  disagreement_probability: 0.60

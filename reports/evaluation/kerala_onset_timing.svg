@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="432pt" height="252pt" viewBox="0 0 432 252" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-07T22:34:41.288835</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 252 
+L 432 252 
+L 432 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 41.995162 219.999057 
+L 428.99976 219.999057 
+L 428.99976 17.206552 
+L 41.995162 17.206552 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 59.58628 59.943816 
+L 114.09397 59.943816 
+L 114.09397 210.781216 
+L 59.58628 210.781216 
+z
+" clip-path="url(#paf4ea01cbe)" style="fill: #136f59"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 158.691171 59.943816 
+L 213.198861 59.943816 
+L 213.198861 26.424394 
+L 158.691171 26.424394 
+z
+" clip-path="url(#paf4ea01cbe)" style="fill: #995323"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 257.796061 59.943816 
+L 312.303751 59.943816 
+L 312.303751 168.881938 
+L 257.796061 168.881938 
+z
+" clip-path="url(#paf4ea01cbe)" style="fill: #136f59"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 356.900952 59.943816 
+L 411.408642 59.943816 
+L 411.408642 85.083382 
+L 356.900952 85.083382 
+z
+" clip-path="url(#paf4ea01cbe)" style="fill: #136f59"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <defs>
+       <path id="mf71f235859" d="M 0 0 
+L 0 3.5 
+" style="stroke: #000000; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#mf71f235859" x="86.840125" y="219.999057" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle" x="86.840125" y="233.836948" transform="rotate(-0 86.840125 233.836948)">2022</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2">
+      <g>
+       <use xlink:href="#mf71f235859" x="185.945016" y="219.999057" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle" x="185.945016" y="233.836948" transform="rotate(-0 185.945016 233.836948)">2023</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3">
+      <g>
+       <use xlink:href="#mf71f235859" x="285.049906" y="219.999057" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle" x="285.049906" y="233.836948" transform="rotate(-0 285.049906 233.836948)">2024</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#mf71f235859" x="384.154797" y="219.999057" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle" x="384.154797" y="233.836948" transform="rotate(-0 384.154797 233.836948)">2025</text>
+     </g>
+    </g>
+    <g id="text_5">
+     <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle" x="235.497461" y="246.837651" transform="rotate(-0 235.497461 246.837651)">Held-out year</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_5">
+      <path d="M 41.995162 185.641649 
+L 428.99976 185.641649 
+" clip-path="url(#paf4ea01cbe)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.2; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_6">
+      <defs>
+       <path id="mdf8d42337c" d="M 0 0 
+L -3.5 0 
+" style="stroke: #000000; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#mdf8d42337c" x="41.995162" y="185.641649" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_6">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: end" x="34.995162" y="189.060594" transform="rotate(-0 34.995162 189.060594)">−15</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_7">
+      <path d="M 41.995162 143.742371 
+L 428.99976 143.742371 
+" clip-path="url(#paf4ea01cbe)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.2; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_8">
+      <g>
+       <use xlink:href="#mdf8d42337c" x="41.995162" y="143.742371" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_7">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: end" x="34.995162" y="147.161317" transform="rotate(-0 34.995162 147.161317)">−10</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_9">
+      <path d="M 41.995162 101.843094 
+L 428.99976 101.843094 
+" clip-path="url(#paf4ea01cbe)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.2; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_10">
+      <g>
+       <use xlink:href="#mdf8d42337c" x="41.995162" y="101.843094" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_8">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: end" x="34.995162" y="105.262039" transform="rotate(-0 34.995162 105.262039)">−5</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_11">
+      <path d="M 41.995162 59.943816 
+L 428.99976 59.943816 
+" clip-path="url(#paf4ea01cbe)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.2; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_12">
+      <g>
+       <use xlink:href="#mdf8d42337c" x="41.995162" y="59.943816" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_9">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: end" x="34.995162" y="63.362761" transform="rotate(-0 34.995162 63.362761)">0</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_13">
+      <path d="M 41.995162 18.044538 
+L 428.99976 18.044538 
+" clip-path="url(#paf4ea01cbe)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.2; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_14">
+      <g>
+       <use xlink:href="#mdf8d42337c" x="41.995162" y="18.044538" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_10">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: end" x="34.995162" y="21.463483" transform="rotate(-0 34.995162 21.463483)">5</text>
+     </g>
+    </g>
+    <g id="text_11">
+     <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle" x="9.838834" y="118.602805" transform="rotate(-90 9.838834 118.602805)">Detected minus IMD date (days)</text>
+    </g>
+   </g>
+   <g id="line2d_15">
+    <path d="M 41.995162 59.943816 
+L 428.99976 59.943816 
+" clip-path="url(#paf4ea01cbe)" style="fill: none; stroke: #404040; stroke-width: 0.9; stroke-linecap: square"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 41.995162 219.999057 
+L 41.995162 17.206553 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 41.995162 219.999057 
+L 428.99976 219.999057 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 10.8px; font-family: 'DejaVu Sans'; text-anchor: middle" x="235.497461" y="11.206552" transform="rotate(-0 235.497461 11.206552)">Kerala onset timing against official IMD dates</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="paf4ea01cbe">
+   <rect x="41.995162" y="17.206552" width="387.004598" height="202.792504"/>
+  </clipPath>
+ </defs>
+</svg>

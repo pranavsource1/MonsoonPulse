@@ -1,0 +1,33 @@
+{
+  "url": "http://127.0.0.1:4180/",
+  "scores": [
+    {
+      "profile": "Mobile",
+      "version": "13.7.0",
+      "audited_at": "2026-12-06T23:38:06.425Z",
+      "scores": {
+        "performance": 91,
+        "accessibility": 100,
+        "best-practices": 96,
+        "seo": 91
+      },
+      "lcp_ms": 2049,
+      "cls": 0,
+      "failed_accessibility_audits": []
+    },
+    {
+      "profile": "Desktop",
+      "version": "13.7.0",
+      "audited_at": "2026-12-06T23:38:16.614Z",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 96,
+        "seo": 91
+      },
+      "lcp_ms": 210,
+      "cls": 0.011,
+      "failed_accessibility_audits": []
+    }
+  ]
+}
