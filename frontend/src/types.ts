@@ -69,6 +69,7 @@ export type RunResult = {
   notices: string[];
   forecasts: ForecastDay[];
   phase: PhaseResult | null;
+  observations?: { district_id: string; date: string; rainfall_mm: number; high_c: number | null; low_c: number | null }[];
   advisory: Advisory | null;
   assessment: { checks: Check[]; confidence: number | null; components: Record<string, number | null> };
 };

@@ -115,12 +115,16 @@ def load_catalog(boundaries: Path, names: Path, settings: Boundaries) -> Catalog
     return Catalog([districts[key] for key in sorted(districts)], unmatched, applied, state_aliases)
 
 
-def neighbors(districts: list[District]) -> dict[str, list[str]]:
+def neighbors(
+    districts: list[District], *, for_districts: set[str] | None = None
+) -> dict[str, list[str]]:
     """Require a shared edge; a single corner or a coastline gap does not count."""
     geometries = [district.geometry for district in districts]
     tree = STRtree(geometries)
     result = {}
     for district, polygon in zip(districts, geometries, strict=True):
+        if for_districts is not None and district.id not in for_districts:
+            continue
         result[district.id] = sorted(
             districts[index].id
             for index in tree.query(polygon, predicate="intersects")

@@ -52,12 +52,13 @@ class AuditStore:
                 (snapshot.region, snapshot.issue_date.isoformat(), snapshot.model_dump_json()),
             )
 
-    def snapshot(self, region: str, latest: date) -> Snapshot | None:
+    def snapshot(self, region: str, latest: date, *, live_only: bool = False) -> Snapshot | None:
         with self.engine.connect() as connection:
             row = connection.exec_driver_sql(
                 "SELECT payload FROM weather_snapshots WHERE region=? AND issue_date<=? "
+                "AND (NOT ? OR json_extract(payload, '$.historical')=0) "
                 "ORDER BY issue_date DESC LIMIT 1",
-                (region, latest.isoformat()),
+                (region, latest.isoformat(), live_only),
             ).fetchone()
         return Snapshot.model_validate_json(row[0]) if row else None
 

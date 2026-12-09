@@ -17,6 +17,7 @@ class RAGSettings(ConfigModel):
     max_chunk_chars: int = Field(ge=100, le=1600)
     top_k: int = Field(ge=1, le=25)
     min_similarity: float = Field(ge=0, le=1)
+    min_keyword_similarity: float = Field(default=0.16, gt=0, le=1)
     max_recommendations: int = Field(ge=1, le=5)
 
 

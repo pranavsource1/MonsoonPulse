@@ -28,6 +28,7 @@ class Outcome(StrEnum):
 
 class WeatherRequest(ConfigModel):
     region: str | None = Field(default=None, max_length=120)
+    context_region: str | None = Field(default=None, max_length=120)
     issue_date: date | None = None
     intent: Intent | None = None
     query: str = Field(default="", max_length=1000)
@@ -114,6 +115,14 @@ class TraceEvent(ConfigModel):
     details: dict[str, Any]
 
 
+class DailyObservation(ConfigModel):
+    district_id: str
+    date: date
+    rainfall_mm: float = Field(ge=0, allow_inf_nan=False)
+    high_c: float | None = None
+    low_c: float | None = None
+
+
 class RunResult(ConfigModel):
     run_id: str
     created_at: datetime
@@ -128,6 +137,7 @@ class RunResult(ConfigModel):
     advisory: Advisory | None
     forecasts: list[ForecastDay]
     phase: PhaseResult | None
+    observations: list[DailyObservation] = Field(default_factory=list)
     assessment: Assessment
 
 

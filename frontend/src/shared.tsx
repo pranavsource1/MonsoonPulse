@@ -52,6 +52,7 @@ export function FreshnessNote({ result }: { result: RunResult }) {
   return (
     <div className={'freshness freshness-' + tone}>
       <span className="badge">{status === 'current' && result.historical ? 'Historical replay' : label(status)}</span>
+      {result.source === 'OPEN_METEO_PROVISIONAL' && <span>Open-Meteo</span>}
       {result.source_issue_date && <span>Issued {day(result.source_issue_date, true)}</span>}
       {result.data_freshness.observed_at && <span>Observed {observedAt(result.data_freshness.observed_at)}</span>}
     </div>
@@ -59,10 +60,13 @@ export function FreshnessNote({ result }: { result: RunResult }) {
 }
 
 export function GraphFallback({ result }: { result: RunResult }) {
+  const failure = result.assessment.checks.find((check) => check.severity === 'error');
+  const title = failure?.name === 'request_unresolved' ? 'Chat guidance' :
+    failure?.name === 'weather_unavailable' ? 'Weather data unavailable' : 'Verifier fallback';
   return (
     <div className="notice notice-warning">
       <AlertCircle size={19} aria-hidden="true" />
-      <div><strong>Verifier fallback</strong><p>{result.notices[0] || 'Forecast confidence is low. Check the latest official IMD bulletin.'}</p></div>
+      <div><strong>{title}</strong><p>{failure?.reason || result.notices[0] || 'Forecast confidence is low. Check the latest official IMD bulletin.'}</p></div>
     </div>
   );
 }
@@ -83,6 +87,7 @@ function CitationChip({ citation }: { citation: Citation }) {
       <summary><Link2 size={15} aria-hidden="true" />{citation.title}<ChevronDown size={15} aria-hidden="true" /></summary>
       <div>
         <p>{citation.publisher} · {citation.section}{citation.page != null && ' · Page ' + citation.page}</p>
+        <p className="chunk-id">Passage {citation.chunk_id}</p>
         {href && <a href={href} target="_blank" rel="noreferrer">Open source <ExternalLink size={13} aria-hidden="true" /></a>}
       </div>
     </details>

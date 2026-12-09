@@ -25,7 +25,13 @@ from monsoon.rag.contracts import (
 )
 from monsoon.rag.guards import numbers_grounded
 from monsoon.rag.ingest import load_chunks
-from monsoon.rag.retrieve import LocalEncoder, RetrievalError, build_index, load_index
+from monsoon.rag.retrieve import (
+    LocalEncoder,
+    RetrievalError,
+    build_index,
+    load_index,
+    open_guidance_store,
+)
 from monsoon.rag.settings import load_rag_settings
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -154,6 +160,19 @@ def test_faiss_stable_chunk_ids_scope_relevance_and_stale_index(settings, corpus
     (settings.root / "orchard.md").write_text("Original source changed.", encoding="utf-8")
     with pytest.raises(RetrievalError, match="Sources changed"):
         load_index(settings, FixtureEncoder())
+
+
+def test_offline_keyword_fallback_only_cites_scoped_reviewed_passages(settings, corpus, evidence):
+    settings.index.unlink()
+    store = open_guidance_store(settings, FixtureEncoder())
+    query = AdvisoryRequest(region="kerala/wayanad", persona=Persona.FARMER, query=QUESTION)
+    result = compose(query, evidence, store, settings)
+    assert result.advisory.recommendations[0].text == PASSAGE
+    assert [c.doc_id for c in result.advisory.citations] == ["orchard"]
+    assert any("keyword search" in c for c in result.advisory.caveats)
+    for change in ({"query": "unrelated galaxies"}, {"persona": Persona.MUNICIPAL_OFFICER}):
+        unsupported = compose(query.model_copy(update=change), evidence, store, settings)
+        assert not unsupported.advisory.recommendations
 
 
 def test_template_file_cannot_be_indexed_as_verified(settings):

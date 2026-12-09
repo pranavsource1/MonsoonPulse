@@ -128,11 +128,11 @@ export async function readChatStream(
 
 export async function chat(
   message: string, issue: string | undefined, persona: Persona,
-  onToken: (text: string) => void, signal: AbortSignal,
+  onToken: (text: string) => void, signal: AbortSignal, contextRegion?: string,
 ) {
   const response = await request('/chat', {
     method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'text/event-stream' },
-    body: JSON.stringify({ message, issue_date: issue, persona }), signal,
+    body: JSON.stringify({ message, issue_date: issue, persona, context_region: contextRegion }), signal,
   });
   if (!response.body || !response.headers.get('Content-Type')?.startsWith('text/event-stream')) {
     throw new ApiError('The weather API did not open a chat stream.', 0);

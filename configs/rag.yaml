@@ -6,4 +6,5 @@ model_revision: c9745ed1d9f207416be6d2e6f8de32d1f16199bf
 max_chunk_chars: 800
 top_k: 5
 min_similarity: 0.35
+min_keyword_similarity: 0.16
 max_recommendations: 3

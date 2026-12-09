@@ -13,7 +13,7 @@ from monsoon.agents.verifier import assess
 from monsoon.llm.providers import ProviderError, from_environment
 from monsoon.rag.advisory import compose
 from monsoon.rag.contracts import AdvisoryRequest, Persona, ToolEvidence
-from monsoon.rag.retrieve import LocalEncoder, RetrievalError, build_index, load_index
+from monsoon.rag.retrieve import LocalEncoder, RetrievalError, build_index, open_guidance_store
 from monsoon.rag.settings import load_rag_settings
 
 
@@ -50,7 +50,7 @@ def cli(command: str, argv: list[str]) -> None:
             evidence = ToolEvidence.model_validate_json(text)
         caveats = []
         try:
-            store = load_index(settings, LocalEncoder(settings))
+            store = open_guidance_store(settings, LocalEncoder(settings))
         except (OSError, ValueError, RetrievalError):
             store = None
             caveats.append("Knowledge-base index unavailable. Build it from registered sources.")

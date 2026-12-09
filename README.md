@@ -8,6 +8,8 @@ An end-to-end, verifier-gated agentic AI framework for southwest monsoon phase d
 
 ## 5-Minute Quickstart
 
+For a prepared workspace, start `python -m monsoon serve` from the project environment and `npm.cmd run dev` from `frontend` in a second terminal. Open the dashboard and select **Live** for the latest completed day in India. **Historical demo** opens the August IMD replay. [Open Monsoon Atlas](http://127.0.0.1:5173/) · [Four-minute demo](docs/demo.md)
+
 Use Python 3.12 (and Node.js 22.19+ for the frontend). On Windows PowerShell from the repository root:
 
 ```powershell
@@ -110,7 +112,7 @@ Full tables and publication figures are in [reports/evaluation/results.md](repor
 2. **Low Skill at Long Leads:** Forecast skill (`R²` and heavy-rain POD) decays sharply by lead days 5–7 when predicting solely from past gridded rainfall and temperature.
 3. **Rainfall-Only Mode:** Default onset detection lacks 850/200 hPa wind and OLR criteria, causing pre-monsoon showers to trigger early onset (`9.50` days MAE in Kerala).
 4. **Label Circularity:** Non-onset phase labels for the ML classifier are derived from the rule engine, bounding what the classifier adds beyond rules.
-5. **Knowledge-Base Coverage:** The repository ships `TEMPLATE_` guidance files until verified public agromet/disaster documents are added ([knowledge_base/README.md](knowledge_base/README.md)).
+5. **Knowledge-base coverage.** The registered passages cover farm weather, flood preparedness and reservoir operations. Responses depend on the district, audience and available evidence. [Source register](knowledge_base/sources.yaml)
 6. **Not an Official Forecast:** Intended strictly as an academic decision-support prototype.
 
 ---

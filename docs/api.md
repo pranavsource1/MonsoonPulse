@@ -42,7 +42,7 @@ HTTP failures return `error.code`, `error.message`, `error.request_id` and `erro
 
 ## Chat events
 
-Send a JSON body with `message` and optional `region`, `issue_date` and `persona`. Read the `text/event-stream` response from the POST with a streaming client. The graph finishes verification before the first event.
+Send a JSON body with `message` and optional `region`, `context_region`, `issue_date` and `persona`. Use `context_region` for the selected dashboard district or the previous reply's region. An explicitly named place in the question takes precedence over this conversational default. The POST streams verified text followed by the structured result.
 
 1. Each `token` event contains JSON with a `text` fragment. Append the fragments in arrival order.
 2. The `result` event contains the complete graph result. Render recommendations with their citation metadata by matching each recommendation's `citations` entries to `advisory.citations[].chunk_id`. Use `run_id` to request the audit trace. A fallback includes its notices and verifier assessment.
@@ -53,7 +53,7 @@ Copy `.env.example` to `.env` to change API host, port, CORS origins, rate limit
 
 The API keeps recent verified status and forecast responses in memory for 60 seconds by default. It can also reuse a verified state forecast from SQLite for a district view when all seven district leads are present and the saved run matches the loaded model registry. The run link opens the original audited response. A last verified snapshot preserves its source date and is labeled stale. Current alert rankings exclude stale results. Check `scopes` for freshness, eligibility and trace links. The alert threshold comes from the Verifier configuration. These are prototype alerts. Follow official IMD warnings.
 
-To precompute archived state forecasts for the examples, run `python -m monsoon schedule --once --date 2021-08-01` in the project environment. `MONSOON_API_SCHEDULE=true` enables the daily refresh for a single server process. You can also run the [scheduler](agents.md) as a separate process. Provisional weather is disabled by default in `configs/agents.yaml`. The supplied knowledge base has templates, so the advisory may return verified weather facts with `no_verified_guidance` and an empty recommendations list.
+To precompute archived state forecasts, run `python -m monsoon schedule --once --date 2021-08-01` in the project environment. `MONSOON_API_SCHEDULE=true` enables daily refresh for a single server process. Live weather uses Open-Meteo by default. With provisional input, `observations` carries each district's issue-day rainfall and available temperatures. A gridded phase is returned when the corresponding IMD evidence exists. [Scheduler](agents.md)
 
 ## Measure latency
 

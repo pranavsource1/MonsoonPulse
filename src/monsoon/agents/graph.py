@@ -18,6 +18,7 @@ from monsoon.agents.state import (
     AgentState,
     AuditRecord,
     Check,
+    DailyObservation,
     DistrictInfo,
     Failure,
     Intent,
@@ -178,24 +179,27 @@ class WeatherGraph:
             snapshot = self.source.fetch(plan, now)
             _valid_snapshot(plan, snapshot)
         except (WeatherUnavailable, OSError, ValueError) as error:
-            cached = self.audit_store.snapshot(plan.region, plan.issue_date)
+            cached = self.audit_store.snapshot(
+                plan.region, plan.issue_date, live_only=not plan.explicit_date
+            )
             if plan.explicit_date and cached and cached.issue_date != plan.issue_date:
                 cached = None
-            if not plan.explicit_date:
-                # An archive may have arrived since the most recent successful cache write.
-                try:
-                    archived = self.source.archived(plan, now, earlier=True)
-                except (WeatherUnavailable, OSError, ValueError):
-                    archived = None
-                if archived is not None and (
-                    cached is None or archived.issue_date > cached.issue_date
-                ):
-                    cached = archived
-                    _valid_snapshot(plan, cached)
-                    self.audit_store.save_snapshot(cached)
+            if not plan.explicit_date and "/" in plan.region:
+                parent = self.audit_store.snapshot(
+                    plan.region.split("/")[0], plan.issue_date, live_only=True
+                )
+                if parent and (cached is None or parent.issue_date > cached.issue_date):
+                    rows = [row for row in parent.rows if row.district_id in plan.districts]
+                    if any(row.date == parent.issue_date for row in rows):
+                        cached = parent.model_copy(update={"region": plan.region, "rows": rows})
             if cached is None:
                 raise WeatherUnavailable(
-                    "No weather source or last good snapshot covers this request."
+                    "Weather data is unavailable for the requested day. "
+                    + (
+                        "Choose a date covered by the IMD archive."
+                        if plan.explicit_date
+                        else "Retry Live or switch to Historical demo for an archived forecast."
+                    )
                 ) from error
             snapshot = cached.model_copy(
                 update={
@@ -258,7 +262,12 @@ class WeatherGraph:
         if not _allowed(state, "detection") or state.snapshot is None:
             return {}
         phase = state.snapshot.phase
-        if phase is None and state.plan and state.plan.intent == Intent.STATUS:
+        if (
+            phase is None
+            and state.plan
+            and state.plan.intent == Intent.STATUS
+            and state.snapshot.source != "OPEN_METEO_PROVISIONAL"
+        ):
             return _failure(
                 state,
                 "detection",
@@ -374,13 +383,13 @@ class WeatherGraph:
             state.failure,
         )
         if state.plan and state.snapshot:
-            if state.evidence.phase is None and state.plan.intent != Intent.STATUS:
+            if state.evidence.phase is None and state.failure is None:
                 assessment.checks.append(
                     Check(
                         name="phase_coverage",
                         passed=False,
                         severity="warning",
-                        reason="A dated gridded monsoon phase is unavailable for this forecast.",
+                        reason="IMD gridded rainfall is unavailable for this issue date.",
                     )
                 )
         if state.evidence.forecast is not None:
@@ -461,6 +470,22 @@ class WeatherGraph:
                 state.evidence.forecast.values if state.evidence.forecast and not fallback else []
             ),
             phase=state.evidence.phase.value if state.evidence.phase and not fallback else None,
+            observations=(
+                [
+                    DailyObservation(
+                        district_id=row.district_id,
+                        date=row.date,
+                        rainfall_mm=rain,
+                        high_c=row.features.get("tmax_c"),
+                        low_c=row.features.get("tmin_c"),
+                    )
+                    for row in snapshot.rows
+                    if row.date == snapshot.issue_date
+                    and (rain := row.features.get("rain_observed_mm")) is not None
+                ]
+                if snapshot and snapshot.source == "OPEN_METEO_PROVISIONAL" and not fallback
+                else []
+            ),
             assessment=state.assessment,
         )
 

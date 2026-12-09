@@ -4,7 +4,7 @@ import type { FormEvent, KeyboardEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { chat } from './api';
 import { AuditDrawer } from './AuditDrawer';
-import { day, personas } from './format';
+import { day, label, personas } from './format';
 import { AdvisoryContent, Failure, FreshnessNote, GraphFallback, Loading } from './shared';
 import type { Persona, RunResult } from './types';
 
@@ -28,9 +28,11 @@ function dashboardLink(result: RunResult) {
   return '/?' + query;
 }
 
-export default function Chat({ issue }: { issue?: string }) {
+export default function Chat({ issue, defaultRegion }: { issue?: string; defaultRegion: string }) {
   const [message, setMessage] = useState('');
   const [persona, setPersona] = useState<Persona>('farmer');
+  const [region, setRegion] = useState(defaultRegion);
+  const location = region.split('/').reverse().map(label).join(', ');
   const [turns, setTurns] = useState<Turn[]>([]);
   const [active, setActive] = useState(false);
   const [announcement, setAnnouncement] = useState('');
@@ -63,9 +65,11 @@ export default function Chat({ issue }: { issue?: string }) {
       const result = await chat(question, suppliedDate ? undefined : issue, persona, (fragment) => {
         text += fragment;
         patch({ text });
-      }, controller.signal);
+      }, controller.signal, region);
+      if (result.region && result.outcome !== 'FALLBACK') setRegion(result.region);
       patch({ result });
-      setAnnouncement(result.outcome === 'FALLBACK' ? 'The verifier returned a fallback.' : 'Verified reply ready.');
+      setAnnouncement(result.assessment.checks.some((item) => item.name === 'request_unresolved')
+        ? 'Chat guidance ready.' : result.outcome === 'FALLBACK' ? 'The verifier returned a fallback.' : 'Verified reply ready.');
     } catch (error) {
       if (controller.signal.aborted) {
         patch({ cancelled: true, text: '' });
@@ -101,7 +105,7 @@ export default function Chat({ issue }: { issue?: string }) {
               <div className="chat-empty">
                 <span className="welcome-icon"><CloudRain size={31} aria-hidden="true" /></span>
                 <h2>What’s the weather outlook?</h2>
-                <p>Include a state or district in your question.</p>
+                <p>Ask about {location}, or name another district.</p>
                 <div className="prompt-list">
                   {prompts.map((prompt) => (
                     <button type="button" className="prompt-button" key={prompt} onClick={() => {
@@ -125,7 +129,7 @@ export default function Chat({ issue }: { issue?: string }) {
                       turn.text && <p className="answer-text">{turn.text}</p>
                     )}
                     {turn.result && <>
-                      <FreshnessNote result={turn.result} />
+                      {turn.result.requested_issue_date && <FreshnessNote result={turn.result} />}
                       {turn.result.advisory && <AdvisoryContent advisory={turn.result.advisory} showHeadline={false} />}
                       <div className="answer-actions">
                         {turn.result.region && <Link className="text-button" to={dashboardLink(turn.result)}>Open dashboard <ArrowRight size={15} aria-hidden="true" /></Link>}
@@ -165,7 +169,7 @@ export default function Chat({ issue }: { issue?: string }) {
           <div className="card-icon"><MessageSquareText size={20} aria-hidden="true" /></div>
           <h2>How to ask</h2>
           <ul>
-            <li>Name one state or district so the weather request can be resolved.</li>
+            <li>Your chat location is <strong>{location}</strong>. Name another district to switch.</li>
             <li>Add an issue date in YYYY-MM-DD format to request a specific archived day.</li>
             <li>Open a reply’s verifier trace to see the evidence, checks, and any fallback.</li>
           </ul>

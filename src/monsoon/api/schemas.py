@@ -37,6 +37,7 @@ class AdvisoryInput(ConfigModel):
 class ChatInput(ConfigModel):
     message: str = Field(min_length=1, max_length=1000, pattern=r"\S")
     region: str | None = Field(default=None, max_length=120)
+    context_region: str | None = Field(default=None, max_length=120)
     issue_date: date | None = None
     persona: Persona = Persona.FARMER
 

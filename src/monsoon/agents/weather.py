@@ -5,6 +5,7 @@ import json
 from datetime import date, datetime, time, timedelta
 from functools import cached_property
 from pathlib import Path
+from threading import Lock
 from typing import Protocol
 from zoneinfo import ZoneInfo
 
@@ -98,6 +99,9 @@ class ArchiveWeather:
         self.data = load_config(settings.data_config, Path.cwd())
         self.manifest = read_manifest(data_run, "manifest.json")
         self.zone = ZoneInfo(settings.timezone)
+        self._feed_lock = Lock()
+        self._feed_date: date | None = None
+        self._points: dict[str, tuple[pd.DataFrame, str]] = {}
 
     @cached_property
     def districts(self) -> list[DistrictInfo]:
@@ -130,7 +134,7 @@ class ArchiveWeather:
 
     @cached_property
     def _neighbors(self) -> dict[str, list[str]]:
-        return neighbors(list(self._geo.values()))
+        return neighbors(list(self._geo.values()), for_districts={d.id for d in self.districts})
 
     @cached_property
     def _hashes(self) -> dict[str, str]:
@@ -163,6 +167,10 @@ class ArchiveWeather:
         return None
 
     def archived(self, plan: Plan, now: datetime, *, earlier: bool = False) -> Snapshot:
+        if not earlier and not (
+            self.manifest["years"][0] <= plan.issue_date.year <= self.manifest["years"][1]
+        ):
+            raise WeatherUnavailable("The IMD archive does not cover this year.")
         table = self._features
         scope = table.loc[table["district_id"].isin(plan.districts)]
         candidate = scope.loc[scope["date"].le(pd.Timestamp(plan.issue_date)), "date"].max()
@@ -193,40 +201,54 @@ class ArchiveWeather:
         )
 
     def fetch(self, plan: Plan, now: datetime) -> Snapshot:
-        if plan.explicit_date:
-            try:
-                return self.archived(plan, now)
-            except WeatherUnavailable:
-                if plan.issue_date != now.astimezone(self.zone).date() - timedelta(days=1):
-                    raise
+        try:
+            exact = self.archived(plan, now)
+        except WeatherUnavailable:
+            if plan.issue_date != now.astimezone(self.zone).date() - timedelta(days=1):
+                raise
+        else:
+            if plan.explicit_date:
+                return exact
+            return exact.model_copy(
+                update={
+                    "historical": False,
+                    "notes": ["IMD gridded data for the latest completed day."],
+                }
+            )
         if not self.settings.open_meteo.enabled:
             raise WeatherUnavailable("Provisional Open-Meteo data is disabled.")
         return self._provisional(plan, now)
 
     def _provisional(self, plan: Plan, now: datetime) -> Snapshot:
-        # Include nearby points for the spatial feature without counting them as forecasts.
         requested = set(plan.districts)
-        points = sorted(
-            requested
-            | {other for district in requested for other in self._neighbors.get(district, [])}
-        )
-        start = plan.issue_date - timedelta(days=self.settings.open_meteo.past_days - 1)
-        pieces, fingerprints = [], []
-        for offset in range(0, len(points), 45):
-            batch = points[offset : offset + 45]
-            districts = [self._geo[key] for key in batch]
-            frames, digest = fetch_open_meteo(districts, start, plan.issue_date, self.settings)
-            pieces.extend(frames)
-            fingerprints.append(digest)
+        # Concurrent cards share validated point histories for the completed local day.
+        with self._feed_lock:
+            if self._feed_date != plan.issue_date:
+                self._points.clear()
+                self._feed_date = plan.issue_date
+            points = requested | {
+                other for district in requested for other in self._neighbors.get(district, [])
+            }
+            missing = sorted(points.difference(self._points))
+            start = plan.issue_date - timedelta(days=self.settings.open_meteo.past_days - 1)
+            for offset in range(0, len(missing), 45):
+                batch = missing[offset : offset + 45]
+                frames, digest = fetch_open_meteo(
+                    [self._geo[key] for key in batch], start, plan.issue_date, self.settings
+                )
+                for key, frame in zip(batch, frames, strict=True):
+                    if pd.notna(frame["rain"].iloc[-1]):
+                        self._points[key] = (frame, digest)
+            if not requested.issubset(self._points):
+                raise WeatherUnavailable("The provisional issue day has missing district rainfall.")
+            pieces = [self._points[key][0] for key in sorted(points) if key in self._points]
+            fingerprints = sorted({self._points[key][1] for key in points if key in self._points})
         frame = build_issue_features(
             pd.concat(pieces, ignore_index=True), self.data.quality, self._neighbors
         )
         frame = frame.loc[frame["district_id"].isin(requested)].copy()
         frame["region"] = frame["state"].map(region_key)
         frame["phase"] = "unknown"
-        newest = frame.loc[frame["date"].eq(pd.Timestamp(plan.issue_date))]
-        if set(newest.loc[newest["rain_observed_mm"].notna(), "district_id"]) != requested:
-            raise WeatherUnavailable("The provisional issue day has missing district rainfall.")
         return Snapshot(
             region=plan.region,
             issue_date=plan.issue_date,
@@ -238,8 +260,8 @@ class ArchiveWeather:
             hashes={"open_meteo": hashlib.sha256("|".join(fingerprints).encode()).hexdigest()},
             rows=_rows(frame),
             notes=[
-                "Open-Meteo point estimates bridge the IMD archive. "
-                "District grid phase is unavailable."
+                "Open-Meteo supplies a provisional daily estimate at one point per district. "
+                "A monsoon phase assessment requires the dated IMD rainfall grid."
             ],
         )
 

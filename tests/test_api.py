@@ -145,6 +145,7 @@ def test_alerts_rank_the_first_three_leads_and_filter_state(api):
 
 def test_stale_forecasts_are_labeled_and_excluded_from_current_alerts(api):
     app, service, source, _ = api()
+    service.agent_settings.open_meteo.enabled = False
     old = ISSUE - timedelta(days=4)
     prior = service.runtime.run(
         WeatherRequest(region="Kerala", issue_date=old, intent=Intent.FORECAST)

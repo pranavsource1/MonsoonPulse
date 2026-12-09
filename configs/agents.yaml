@@ -11,7 +11,7 @@ schedule_hour: 6
 schedule_minute: 0
 history_days: 35
 open_meteo:
-  enabled: false
+  enabled: true
   url: https://api.open-meteo.com/v1/forecast
   timeout_seconds: 8
   past_days: 35

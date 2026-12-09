@@ -1,6 +1,6 @@
 # Register public guidance
 
-The included files marked `TEMPLATE_` contain only format notes. They are excluded from ingestion. The advisory reports that verified guidance is unavailable until you register real sources.
+The source register lists the excerpts eligible for retrieval and their applicable regions and audiences. Files marked `TEMPLATE_` are format examples and are excluded from ingestion. [Source register](sources.yaml)
 
 ## Publications to gather
 

@@ -27,7 +27,7 @@ Open [Monsoon Atlas](http://127.0.0.1:5173/). Vite proxies weather requests to t
 
 ## Historical demo
 
-Demo mode starts on the archived issue date by default. The banner names that date. The map loads the simplified Census 2011 boundaries shipped with the frontend, and the fonts are served locally. If the local API becomes unreachable, demo mode can reuse a previously loaded replay in that browser. The dashboard labels each saved response. Chat and new audit lookups require the local backend.
+New sessions start in **Live**. The mode selector remembers a user's choice. Select **Historical demo** for the dated IMD replay, or **Live** to leave any dated dashboard link. Chat uses the selected district and then follows the region of the last successful reply. Changing modes starts a fresh conversation. During an internet outage the local servers can replay the IMD archive and search the registered guidance. If the API also becomes unavailable, the browser can show previously saved dashboard replays. New chats and audit lookups require the API.
 
 To regenerate the map layers after changing boundary inputs, run the following from the repository root.
 
@@ -48,5 +48,7 @@ npm.cmd run test:browser
 ~~~
 
 The browser checks start the built Vite preview and a separate local API on ports 4173 and 8766. They use an installed Google Chrome and the existing trained and archived data. They exercise the real pilot workflows on desktop and a phone-sized viewport and check them with axe.
+
+Set `$env:MONSOON_E2E_LIVE='1'` before running the browser checks to include the current Open-Meteo feed, a switch from an archived link, and a follow-up question for the selected district.
 
 For Lighthouse, start the API on port 8000 and serve the production build with `npm.cmd run preview`. Run `npm.cmd run lighthouse` from the frontend. The script writes [a Markdown summary](../reports/frontend/lighthouse.md) and the scores in JSON.

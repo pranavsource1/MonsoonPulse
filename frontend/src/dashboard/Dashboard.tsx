@@ -1,5 +1,6 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { CalendarDays, ChevronDown, CloudRain, MapPin, RefreshCw } from 'lucide-react';
+import { useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { api } from '../api';
 import { Empty, Failure, Saved } from '../shared';
@@ -18,9 +19,27 @@ const preferredDistrict = (state: StateGroup | undefined) => state && (
   state.districts[0]?.id
 );
 
-export function Dashboard({ demo, issue }: { demo: boolean; issue?: string }) {
+export function Dashboard({ demo, issue, onDistrict }: { demo: boolean; issue?: string; onDistrict: (id: string) => void }) {
   const [params, setParams] = useSearchParams();
   const queryClient = useQueryClient();
+  useEffect(() => {
+    if (issue) return;
+    const formatter = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' });
+    let localDay = formatter.format(new Date());
+    function checkDay() {
+      const today = formatter.format(new Date());
+      if (today !== localDay) {
+        localDay = today;
+        void queryClient.invalidateQueries({ queryKey: ['dashboard'] });
+      }
+    }
+    const timer = window.setInterval(checkDay, 60_000);
+    window.addEventListener('focus', checkDay);
+    return () => {
+      window.clearInterval(timer);
+      window.removeEventListener('focus', checkDay);
+    };
+  }, [issue, queryClient]);
   const regions = useQuery({
     queryKey: ['dashboard', 'regions', demo],
     queryFn: ({ signal }) => api.regions(demo, signal),
@@ -30,6 +49,9 @@ export function Dashboard({ demo, issue }: { demo: boolean; issue?: string }) {
     states.find((item) => item.id === 'karnataka') || states[0];
   const district = state?.districts.find((item) => item.id === params.get('district')) ||
     state?.districts.find((item) => item.id === preferredDistrict(state));
+  useEffect(() => {
+    if (district) onDistrict(district.id);
+  }, [district, onDistrict]);
 
   function select(stateId: string, districtId: string | undefined) {
     const next = new URLSearchParams({ state: stateId });

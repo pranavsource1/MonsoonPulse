@@ -6,6 +6,7 @@ from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+import pandas as pd
 import pytest
 from shapely.geometry import box
 
@@ -34,7 +35,7 @@ from monsoon.agents.verifier import (
     check_sowing,
     check_width,
 )
-from monsoon.agents.weather import WeatherUnavailable, fetch_open_meteo
+from monsoon.agents.weather import ArchiveWeather, WeatherUnavailable, fetch_open_meteo
 from monsoon.data.aggregation import District
 from monsoon.detection.rules import Mode, Phase, PhaseResult
 from monsoon.prediction.runtime import ForecastDay
@@ -230,6 +231,41 @@ def test_route_english_and_reject_ambiguous_scope():
         )
 
 
+def test_chat_context_spelling_and_specific_district_aliases():
+    districts = [
+        *DISTRICTS,
+        DistrictInfo(id="karnataka/bengaluru-urban", name="Bengaluru Urban", state="Karnataka"),
+        DistrictInfo(id="karnataka/bengaluru-rural", name="Bengaluru Rural", state="Karnataka"),
+    ]
+    aliases = {
+        "Bengaluru": "karnataka/bengaluru-urban",
+        "Bangalore": "karnataka/bengaluru-urban",
+        "Bangalore Rural": "karnataka/bengaluru-rural",
+    }
+
+    def route(question):
+        request = WeatherRequest(query=question, context_region="kerala/wayanad")
+        return parse_query(request, districts, aliases, NOW, ZONE)
+
+    for city in ("bengaluru", "bengalruru", "benaglurur"):
+        assert route(city + " weather").region == "karnataka/bengaluru-urban"
+    assert route("Rain in Bangalore Rural?").region == "karnataka/bengaluru-rural"
+    assert route("How will be the weather?").region == "kerala/wayanad"
+    assert route("How can I protect my maize crop?").intent == Intent.ADVISORY
+    assert route("Any guidance for rice?").region == "kerala/wayanad"
+    assert route("What about tomorrow?").region == "kerala/wayanad"
+    for question in (
+        "Weather in Mumbai?",
+        "Mumbai weather?",
+        "What about Mumbai tomorrow?",
+        "Compare Mysuru and Wayanad",
+    ):
+        with pytest.raises(RouteError, match="one supported"):
+            route(question)
+    with pytest.raises(RouteError, match="Hello"):
+        route("hi")
+
+
 class FakeSource:
     def __init__(self, stage):
         self.stage = stage
@@ -408,6 +444,93 @@ def test_schedule_with_verified_forecast_cache(tmp_path, verifier, rag):
     assert all(audit.forecast(result.region, ISSUE).run_id == result.run_id for result in results)
 
 
+def test_live_outage_cannot_use_a_replay_and_retains_prior_live_data(tmp_path, verifier, rag):
+    graph, source, audit, _, _ = build_graph(tmp_path, verifier, rag)
+    plan = parse_query(WeatherRequest(region="Kerala"), DISTRICTS, {}, NOW, ZONE)
+    replay = source.fetch(plan, NOW).model_copy(update={"historical": True})
+    audit.save_snapshot(replay)
+    source.fail = True
+    missing = graph.run(WeatherRequest(region="Wayanad", intent=Intent.FORECAST))
+    assert missing.outcome == Outcome.FALLBACK and not missing.forecasts
+    audit.save_snapshot(replay.model_copy(update={"historical": False}))
+    cached = graph.run(WeatherRequest(region="Wayanad", intent=Intent.FORECAST))
+    assert cached.data_freshness.status == "stale" and len(cached.forecasts) == 7
+    assert {row.district_id for row in cached.forecasts} == {"kerala/wayanad"}
+
+
+def test_provisional_status_uses_actual_issue_day_observations(tmp_path, verifier, rag):
+    graph, source, _, _, _ = build_graph(tmp_path, verifier, rag)
+    original_fetch = source.fetch
+
+    def fetch(plan, now):
+        return original_fetch(plan, now).model_copy(
+            update={"source": "OPEN_METEO_PROVISIONAL", "phase": None, "freshness": "provisional"}
+        )
+
+    source.fetch = fetch
+    status = graph.run(WeatherRequest(region="Wayanad", intent=Intent.STATUS))
+    assert status.outcome == Outcome.CAVEATS and status.phase is None
+    assert status.observations[0].rainfall_mm == 8 and status.observations[0].date == ISSUE
+    assert any(
+        check.name == "phase_coverage" and not check.passed for check in status.assessment.checks
+    )
+
+
+def test_fetch_prefers_a_same_day_imd_grid_even_for_live(tmp_path, verifier, rag):
+    graph, source, _, _, _ = build_graph(tmp_path, verifier, rag)
+    plan = parse_query(WeatherRequest(region="Kerala"), DISTRICTS, {}, NOW, ZONE)
+    archive = ArchiveWeather.__new__(ArchiveWeather)
+    saved = source.fetch(plan, NOW).model_copy(update={"source": "IMD_ARCHIVE", "historical": True})
+    archive.archived = lambda *_: saved
+    assert not archive.fetch(plan, NOW).historical
+    assert archive.fetch(plan.model_copy(update={"explicit_date": True}), NOW).historical
+
+
+def test_live_points_are_shared_across_cards_and_roll_to_the_new_day(tmp_path, monkeypatch):
+    settings = load_agent_settings(ROOT / "configs/agents.yaml")
+    (tmp_path / "manifest.json").write_text('{"years":[2000,2020]}')
+    source = ArchiveWeather(settings, tmp_path, tmp_path)
+    a, b = "kerala/wayanad", "kerala/kannur"
+    source._geo = {
+        key: District(key, "Kerala", key.split("/")[1], box(75, 10, 76, 11)) for key in (a, b)
+    }
+    source._neighbors = {a: [b], b: [a]}
+    calls = []
+
+    def feed(districts, start, end, config):
+        calls.append((end, {item.id for item in districts}))
+        dates = pd.date_range(start, end)
+        frames = [
+            pd.DataFrame(
+                {
+                    "date": dates,
+                    "district_id": item.id,
+                    "district": item.name,
+                    "state": item.state,
+                    "rain": 5.0,
+                    "tmax": 30.0,
+                    "tmin": 20.0,
+                }
+            )
+            for item in districts
+        ]
+        return frames, "fixture"
+
+    monkeypatch.setattr("monsoon.agents.weather.fetch_open_meteo", feed)
+    plan = parse_query(WeatherRequest(region="Wayanad"), DISTRICTS, {}, NOW, ZONE)
+    first = source.fetch(plan, NOW)
+    assert first.source == "OPEN_METEO_PROVISIONAL" and first.rows[-1].date == ISSUE
+    assert first.rows[-1].features["neighbor_rain_mean_mm"] == 5.0
+    both = source.fetch(plan.model_copy(update={"region": "kerala", "districts": [a, b]}), NOW)
+    assert {row.district_id for row in both.rows} == {a, b}
+    assert calls == [(ISSUE, {a, b})]
+    next_issue = ISSUE + timedelta(days=1)
+    newer = source.fetch(
+        plan.model_copy(update={"issue_date": next_issue}), NOW + timedelta(days=1)
+    )
+    assert newer.rows[-1].date == next_issue and calls[-1] == (next_issue, {a, b})
+
+
 def test_open_meteo_validates_units_and_keeps_only_requested_dates(monkeypatch):
     settings = load_agent_settings(ROOT / "configs/agents.yaml")
     district = District("kerala/test", "Kerala", "Test", box(75, 10, 76, 11))
@@ -456,7 +579,7 @@ def test_advisory_preview_does_not_bypass_verifier(tmp_path, monkeypatch, capsys
     monkeypatch.chdir(ROOT)
     monkeypatch.setenv("MONSOON_LLM_PROVIDER", "template")
     monkeypatch.setattr(
-        "monsoon.rag.cli.load_index",
+        "monsoon.rag.cli.open_guidance_store",
         lambda *args: FixtureStore("Sow the field now."),
     )
     bundle = tmp_path / "evidence.json"

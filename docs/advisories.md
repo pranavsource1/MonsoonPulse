@@ -7,7 +7,7 @@ Run the preview from the repository root using the project environment:
 .\.venv\Scripts\python.exe -m monsoon advisory --persona farmer --region kerala/wayanad
 ```
 
-The [source checklist](../knowledge_base/README.md) documents how to register real guidance. With the supplied templates, the command returns **No verified guidance available** and an empty recommendation list. If a populated collection has no sufficiently relevant, eligible excerpt for the request, the command reports **Insufficient grounded guidance**.
+The registered collection covers agrometeorology, crop practices, flood preparedness and reservoir operations. Retrieval uses MiniLM and FAISS when the local embedding model and current index are available. A missing model or index switches retrieval to local keyword search over the same registered passages. Both paths apply region, persona, relevance, number and citation checks. A request with no eligible passage returns **Insufficient grounded guidance**. [Registering sources](../knowledge_base/README.md)
 
 The advisory command accepts `--query` for local retrieval and `--evidence` pointing to a JSON file or `-` for standard input. Evidence is the trusted boundary for tool calls. It contains optional `forecast`, `phase`, and `data_freshness` objects:
 

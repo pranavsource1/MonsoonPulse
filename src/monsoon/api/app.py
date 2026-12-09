@@ -4,7 +4,7 @@ import json
 import logging
 from collections.abc import AsyncIterator, Awaitable, Callable, Iterator, Mapping
 from contextlib import asynccontextmanager
-from datetime import date
+from datetime import date, timedelta
 from threading import Lock
 from time import monotonic, perf_counter
 from typing import Annotated
@@ -89,8 +89,11 @@ def _service(request: Request) -> WeatherService:
     return service
 
 
-def _chat_text(result: RunResult) -> str:
+def _chat_text(result: RunResult, question: str = "") -> str:
     if result.outcome == Outcome.FALLBACK:
+        for check in result.assessment.checks:
+            if check.name in {"request_unresolved", "weather_unavailable", "phase_unavailable"}:
+                return check.reason
         return "Forecast confidence is low. Check the latest official IMD bulletin."
     parts = []
     if result.data_freshness.status == "stale":
@@ -103,23 +106,59 @@ def _chat_text(result: RunResult) -> str:
         # The final event sends each recommendation with its citation references.
         parts.append(result.advisory.headline.rstrip(".") + ".")
     if result.forecasts:
-        districts = {item.district_id for item in result.forecasts}
-        day = result.forecasts[0]
+        question = question.casefold()
+        rows = result.forecasts
+        issue = result.requested_issue_date or rows[0].issue_date
+        day_offset = 2 if "tomorrow" in question and not result.historical else 1
+        target = issue + timedelta(days=day_offset)
+        days = [row for row in rows if row.valid_date == target]
+        if not days:
+            parts.append(f"The saved forecast does not cover {target}.")
+            return " ".join(parts)
+        districts = {item.district_id for item in days}
+        day = max(days, key=lambda row: row.heavy_probability)
+        place = day.district_id.split("/")[-1].replace("-", " ").title()
         if len(districts) == 1:
             parts.append(
-                f"For {day.valid_date}, the median rainfall forecast is {day.median_mm:.1f} mm "
+                f"In {place} on {day.valid_date}, the median rainfall forecast is "
+                f"{day.median_mm:.1f} mm "
                 f"and the heavy-rain probability is {100 * day.heavy_probability:.1f}%."
             )
         else:
-            parts.append("The verified forecast covers districts in the requested state.")
+            parts.append(
+                f"On {day.valid_date}, {place} has the highest district heavy-rain probability "
+                f"in the requested state ({100 * day.heavy_probability:.1f}%)."
+            )
+        if "week" in question or "seven" in question or "7 day" in question:
+            peak = max(rows, key=lambda row: row.heavy_probability)
+            place = peak.district_id.split("/")[-1].replace("-", " ").title()
+            parts.append(
+                f"Across the forecast week, the highest daily heavy-rain probability is "
+                f"{100 * peak.heavy_probability:.1f}% in {place} on {peak.valid_date}."
+            )
     elif result.phase is not None:
         phase = result.phase
         parts.append(f"Monsoon phase on {phase.date}: {phase.phase.value.replace('_', ' ')}.")
+    elif result.observations:
+        parts.append("The IMD rainfall grid needed to assess the monsoon phase is unavailable.")
+    if result.observations and (not result.forecasts or "temperature" in question.casefold()):
+        if len(result.observations) == 1:
+            obs = result.observations[0]
+            place = obs.district_id.split("/")[-1].replace("-", " ").title()
+            parts.append(f"Estimated rainfall in {place} on {obs.date} was {obs.rainfall_mm:g} mm.")
+            if obs.low_c is not None and obs.high_c is not None:
+                parts.append(
+                    f"Estimated temperatures ranged from {obs.low_c:g} to {obs.high_c:g} °C."
+                )
+        else:
+            parts.append(
+                f"Open-Meteo district estimates are available for {result.source_issue_date}."
+            )
     return " ".join(parts) or "No weather evidence is available."
 
 
-def _events(result: RunResult) -> Iterator[str]:
-    narrative = _chat_text(result)
+def _events(result: RunResult, question: str = "") -> Iterator[str]:
+    narrative = _chat_text(result, question)
     for start in range(0, len(narrative), 40):
         data = json.dumps({"text": narrative[start : start + 40]}, ensure_ascii=False)
         yield f"event: token\ndata: {data}\n\n"
@@ -336,11 +375,14 @@ def create_app(
                 region=body.region,
                 issue_date=body.issue_date,
                 query=body.message,
+                context_region=body.context_region,
                 persona=body.persona,
             ),
         )
         return StreamingResponse(
-            _events(result), media_type="text/event-stream", headers={"X-Accel-Buffering": "no"}
+            _events(result, body.message),
+            media_type="text/event-stream",
+            headers={"X-Accel-Buffering": "no", "Cache-Control": "no-store"},
         )
 
     @router.get("/runs/{run_id}")

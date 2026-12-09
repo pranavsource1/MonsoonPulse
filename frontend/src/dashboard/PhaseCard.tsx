@@ -12,6 +12,7 @@ export function PhaseCard({ district, state, issue }: { district: District; stat
   });
   const result = status.data?.data;
   const phase = result?.phase;
+  const observed = result?.observations?.find((row) => row.district_id === district.id);
 
   return (
     <section className="card phase-card" aria-label="Monsoon status">
@@ -21,7 +22,17 @@ export function PhaseCard({ district, state, issue }: { district: District; stat
       {status.data?.saved && <Saved />}
       {result && <FreshnessNote result={result} />}
       {result?.outcome === 'FALLBACK' && <GraphFallback result={result} />}
-      {result && result.outcome !== 'FALLBACK' && !phase && <Empty>No gridded phase is available for this date.</Empty>}
+      {result && result.outcome !== 'FALLBACK' && !phase && (
+        <div>
+          {observed && <div className="phase-highlight">
+            <p>{district.name} · Daily rainfall estimate</p>
+            <strong className="phase-name">{fixed(observed.rainfall_mm)} mm</strong>
+            {observed.low_c != null && observed.high_c != null &&
+              <span>Daily temperature {fixed(observed.low_c)}–{fixed(observed.high_c)} °C</span>}
+          </div>}
+          <p className="inline-note">The IMD rainfall grid needed to assess the southwest monsoon phase is unavailable for this date.</p>
+        </div>
+      )}
       {phase && (
         <>
           <div className="phase-highlight">

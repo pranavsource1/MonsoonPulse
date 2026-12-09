@@ -3,10 +3,12 @@
 import re
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from threading import Lock
 from typing import TYPE_CHECKING, Protocol
 
 import faiss
 import numpy as np
+from sklearn.feature_extraction.text import TfidfVectorizer
 
 from monsoon.data.aggregation import name_key
 from monsoon.rag.contracts import Chunk, Persona, RetrievedChunk
@@ -33,29 +35,34 @@ class LocalEncoder:
         self.settings = settings
         self.download = download
         self._model: SentenceTransformer | None = None
+        self._lock = Lock()
 
     @property
     def identity(self) -> str:
         return f"{self.settings.model_id}@{self.settings.model_revision}"
 
     def encode(self, texts: list[str]) -> np.ndarray:
+        with self._lock:
+            try:
+                return self._encode(texts)
+            except (ImportError, OSError, RuntimeError, ValueError) as exc:
+                raise RetrievalError(
+                    "Local embeddings unavailable. Run python -m monsoon kb download-model."
+                ) from exc
+
+    def _encode(self, texts: list[str]) -> np.ndarray:
         if self._model is None:
             from sentence_transformers import SentenceTransformer
 
-            try:
-                self._model = SentenceTransformer(
-                    self.settings.model_id,
-                    revision=self.settings.model_revision,
-                    cache_folder=str(self.settings.cache),
-                    local_files_only=not self.download,
-                    trust_remote_code=False,
-                    model_kwargs={"use_safetensors": True},
-                    device="cpu",
-                )
-            except (OSError, ValueError, RuntimeError) as exc:
-                raise RetrievalError(
-                    "Embedding model unavailable. Run python -m monsoon kb download-model."
-                ) from exc
+            self._model = SentenceTransformer(
+                self.settings.model_id,
+                revision=self.settings.model_revision,
+                cache_folder=str(self.settings.cache),
+                local_files_only=not self.download,
+                trust_remote_code=False,
+                model_kwargs={"use_safetensors": True},
+                device="cpu",
+            )
         return np.asarray(self._model.encode(texts, show_progress_bar=False), dtype=np.float32)
 
 
@@ -81,11 +88,11 @@ def _applies(chunk: Chunk, persona: Persona, region: str) -> bool:
 
 
 class VectorStore:
-    def __init__(self, chunks: list[Chunk], vectors: np.ndarray, encoder: Encoder) -> None:
+    def __init__(self, chunks: list[Chunk], vectors: np.ndarray | None, encoder: Encoder) -> None:
         self.chunks = chunks
         self.encoder = encoder
         self.index = None
-        if chunks:
+        if chunks and vectors is not None:
             normalized = _normalize(vectors, len(chunks))
             index = faiss.IndexFlatIP(normalized.shape[1])
             index.add(normalized)
@@ -99,6 +106,8 @@ class VectorStore:
         self, query: str, persona: Persona, region: str, *, top_k: int, minimum: float
     ) -> list[RetrievedChunk]:
         if self.index is None:
+            if self.chunks:
+                raise RetrievalError("The semantic index is unavailable.")
             return []
         applicable = {i for i, chunk in enumerate(self.chunks) if _applies(chunk, persona, region)}
         if not applicable:
@@ -114,6 +123,28 @@ class VectorStore:
         ]
         matches.sort(key=lambda item: (-item.similarity, item.chunk.citation.chunk_id))
         return matches[:top_k]
+
+    def keyword_search(
+        self, query: str, persona: Persona, region: str, *, top_k: int, minimum: float
+    ) -> list[RetrievedChunk]:
+        eligible = [chunk for chunk in self.chunks if _applies(chunk, persona, region)]
+        if not eligible:
+            return []
+        texts = [" ".join([c.citation.section, *c.topics, c.text]) for c in eligible]
+        vectorizer = TfidfVectorizer(stop_words="english", sublinear_tf=True)
+        try:
+            matrix = vectorizer.fit_transform(texts)
+        except ValueError:  # No indexable words.
+            return []
+        scores = (matrix @ vectorizer.transform([query]).T).toarray().ravel()
+        matches = [
+            RetrievedChunk(chunk=chunk, similarity=min(1.0, float(score)))
+            for chunk, score in zip(eligible, scores, strict=True)
+            if score > 0 and score >= minimum
+        ]
+        return sorted(matches, key=lambda item: (-item.similarity, item.chunk.citation.chunk_id))[
+            :top_k
+        ]
 
 
 def build_index(settings: RAGSettings, encoder: Encoder) -> int:
@@ -155,3 +186,11 @@ def load_index(settings: RAGSettings, encoder: Encoder) -> VectorStore:
             "Knowledge-base index unavailable. Run python -m monsoon kb build."
         ) from exc
     return VectorStore(chunks, vectors, encoder)
+
+
+def open_guidance_store(settings: RAGSettings, encoder: Encoder) -> VectorStore:
+    try:
+        return load_index(settings, encoder)
+    except RetrievalError:
+        # Re-read the reviewed register. A stale vector file must never supply old passages.
+        return VectorStore(load_chunks(settings.root, settings.max_chunk_chars), None, encoder)

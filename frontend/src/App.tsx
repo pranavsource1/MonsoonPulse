@@ -12,7 +12,7 @@ import { Loading } from './shared';
 const Chat = lazy(() => import('./Chat'));
 const EvaluationPage = lazy(() => import('./Evaluation'));
 const Methodology = lazy(() => import('./Methodology'));
-const demoDefault = import.meta.env.VITE_DEMO_MODE !== 'false';
+const demoDefault = import.meta.env.VITE_DEMO_MODE === 'true';
 
 function readPreference(key: string) {
   try {
@@ -47,6 +47,7 @@ export function App() {
     return saved == null ? window.matchMedia('(prefers-color-scheme: dark)').matches : saved === 'dark';
   });
   const [toast, setToast] = useState('');
+  const [district, setDistrict] = useState('karnataka/mysuru');
   const { pathname } = useLocation();
   const [params, setParams] = useSearchParams();
   const explicitIssue = pathname === '/' ? validDate(params.get('issue')) : undefined;
@@ -68,15 +69,15 @@ export function App() {
     return () => window.clearTimeout(timer);
   }, [toast]);
 
-  function toggleDemo() {
-    writePreference('demo', String(!demo));
-    setDemo(!demo);
+  function chooseMode(historical: boolean) {
+    writePreference('demo', String(historical));
+    setDemo(historical);
     if (explicitIssue) {
       const next = new URLSearchParams(params);
       next.delete('issue');
       setParams(next, { replace: true, preventScrollReset: true });
     }
-    setToast(demo ? 'Current-data mode enabled.' : 'Historical demo enabled.');
+    setToast(historical ? 'Historical demo enabled.' : 'Live weather enabled.');
   }
 
   return (
@@ -106,9 +107,10 @@ export function App() {
           <header className="topbar">
             <span className="top-location"><MapPin size={17} aria-hidden="true" />{india}</span>
             <div className="top-actions">
-              <button type="button" className="demo-toggle" aria-pressed={demo} onClick={toggleDemo}>
-                <History size={16} aria-hidden="true" /> Demo mode<span className="switch" aria-hidden="true" />
-              </button>
+              <div className="mode-picker" role="group" aria-label="Weather data mode">
+                <button type="button" aria-pressed={!displayedIssue} onClick={() => chooseMode(false)}>Live</button>
+                <button type="button" aria-pressed={!!displayedIssue} onClick={() => chooseMode(true)}>Historical demo</button>
+              </div>
               <button type="button" className="icon-button" aria-label={dark ? 'Use light theme' : 'Use dark theme'} onClick={() => setDark(!dark)}>
                 {dark ? <Sun size={19} aria-hidden="true" /> : <Moon size={19} aria-hidden="true" />}
               </button>
@@ -119,13 +121,13 @@ export function App() {
               <div className="replay-banner">
                 <History size={18} aria-hidden="true" />
                 <span><strong>{demo ? 'Historical demo' : 'Historical replay'}</strong> <span className="replay-divider" aria-hidden="true">·</span> Issue date {day(displayedIssue, true)}</span>
-                <span className="replay-note">Archived IMD data</span>
+                {!explicitIssue && <span className="replay-note">Archived IMD data</span>}
               </div>
             )}
             <Suspense fallback={<Loading label="Loading page" />}>
               <Routes>
-                <Route path="/" element={<Dashboard demo={demo || !!explicitIssue} issue={displayedIssue} />} />
-                <Route path="/chat" element={<Chat issue={issue} />} />
+                <Route path="/" element={<Dashboard demo={!!displayedIssue} issue={displayedIssue} onDistrict={setDistrict} />} />
+                <Route path="/chat" element={<Chat key={issue || 'live'} issue={issue} defaultRegion={district} />} />
                 <Route path="/evaluation" element={<EvaluationPage demo={demo} />} />
                 <Route path="/methodology" element={<Methodology />} />
                 <Route path="*" element={<div className="page-heading"><h1>Page unavailable</h1><Link to="/">Open the dashboard</Link></div>} />

@@ -56,7 +56,7 @@ export default function Methodology() {
               <li>Rainfall-only phase estimates use gridded proxies. Full criteria require wind and radiation inputs.</li>
               <li>Seasonal confidence and coverage depend on the saved validation scope. A historical replay uses the trained registry as it exists today.</li>
               <li>Census 2011 map boundaries differ from current administrative boundaries.</li>
-              <li>The supplied knowledge base contains templates. Recommendations require reviewed guidance.</li>
+              <li>Guidance comes from the registered agricultural, flood preparedness and reservoir references. Each recommendation links to its source passage.</li>
             </ul>
           </section>
         </div>

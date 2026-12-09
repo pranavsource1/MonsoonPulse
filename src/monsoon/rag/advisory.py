@@ -256,7 +256,14 @@ def compose(
                 minimum=settings.min_similarity,
             )
         except RetrievalError:
-            caveats.append("Knowledge-base retrieval is unavailable.")
+            matches = store.keyword_search(
+                query,
+                request.persona,
+                request.region,
+                top_k=settings.top_k,
+                minimum=settings.min_keyword_similarity,
+            )
+            caveats.append("Used local keyword search over the registered guidance sources.")
     options = _options(matches, facts, dates)
     headlines = HEADLINES[request.persona]
     attempts: list[str]

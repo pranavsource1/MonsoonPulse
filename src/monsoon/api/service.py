@@ -115,10 +115,12 @@ class WeatherService:
             record = self.runtime.audit_store.forecast(key, plan.issue_date)
             if record is None or record.source_issue_date is None:
                 continue
+            if not plan.explicit_date and record.historical:
+                continue
             exact = record.source_issue_date == plan.issue_date
             if not exact and (plan.explicit_date or self.agent_settings.open_meteo.enabled):
                 continue
-            if plan.intent == Intent.STATUS and record.phase is None:
+            if plan.intent == Intent.STATUS and record.phase is None and not record.observations:
                 continue
             if not self._registered(record):
                 continue
@@ -137,6 +139,7 @@ class WeatherService:
                 "region": plan.region,
                 "requested_issue_date": plan.issue_date,
                 "advisory": None,
+                "observations": [r for r in result.observations if r.district_id in plan.districts],
                 "forecasts": [] if plan.intent == Intent.STATUS else values,
             }
         )
@@ -289,7 +292,7 @@ def build_service(settings: APISettings) -> WeatherService:
     predictor = RegisteredPredictor(agent_settings)
     info = predictor.engine.registry.meta
     registry = RegistryView.model_validate({name: info[name] for name in RegistryView.model_fields})
-    runtime = build_runtime(agent_settings, predictor=predictor)
+    runtime = build_runtime(agent_settings, predictor=predictor, warm_guidance=True)
     states = load_config(agent_settings.data_config, Path.cwd()).study.pilot_states
     phase_path = latest_artifact(agent_settings.phase_artifacts, "metrics.json")
     prediction = _read_optional(settings.prediction_reports / registry.run_id / "metrics.json")

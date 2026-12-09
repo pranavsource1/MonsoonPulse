@@ -17,7 +17,7 @@ from monsoon.prediction.data import region_key
 from monsoon.prediction.runtime import ForecastDay, PredictionEngine
 from monsoon.rag.advisory import compose
 from monsoon.rag.contracts import AdvisoryRequest, AdvisoryResult
-from monsoon.rag.retrieve import LocalEncoder, RetrievalError, load_index
+from monsoon.rag.retrieve import LocalEncoder, RetrievalError, open_guidance_store
 from monsoon.rag.settings import load_rag_settings
 
 
@@ -69,6 +69,16 @@ class GroundedDecision:
         self.settings = load_rag_settings(settings.rag_config)
         self.encoder = LocalEncoder(self.settings)
 
+    def warmup(self) -> None:
+        """Load the local embedding model before the API signals readiness."""
+        try:
+            store = open_guidance_store(self.settings, self.encoder)
+            if store.index is not None:
+                self.encoder.encode(["Rainfall guidance"])
+        except (OSError, ValueError, RetrievalError):
+            # The normal request path can still search the registered text offline.
+            return
+
     def __call__(
         self,
         request: AdvisoryRequest,
@@ -77,7 +87,7 @@ class GroundedDecision:
     ) -> AdvisoryResult:
         notes = []
         try:
-            store = load_index(self.settings, self.encoder)
+            store = open_guidance_store(self.settings, self.encoder)
         except (OSError, ValueError, RetrievalError):
             store = None
             notes.append("Knowledge index unavailable. Rebuild it from the source register.")
@@ -121,6 +131,7 @@ def build_runtime(
     data_run: Path | None = None,
     phase_run: Path | None = None,
     template_only: bool = False,
+    warm_guidance: bool = False,
 ) -> WeatherGraph:
     archive = ArchiveWeather(
         settings,
@@ -128,12 +139,15 @@ def build_runtime(
         phase_run or latest_artifact(settings.phase_artifacts, "metrics.json"),
     )
     districts = archive.districts
+    decision = GroundedDecision(settings, template_only=template_only)
+    if warm_guidance:
+        decision.warmup()
     return WeatherGraph(
         districts,
         _aliases(archive, districts),
         archive,
         predictor or RegisteredPredictor(settings),
-        GroundedDecision(settings, template_only=template_only),
+        decision,
         AuditStore(settings.database, settings.audit_jsonl),
         load_verifier_settings(settings.verifier_config),
         ZoneInfo(settings.timezone),

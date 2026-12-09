@@ -6,6 +6,7 @@ states:
   Telengana: Telangana
 districts:
   Karnataka:
+    Bengaluru: Bengaluru Urban
     Bangalore: Bengaluru Urban
     Bangalore Urban: Bengaluru Urban
     Bangalore Rural: Bengaluru Rural

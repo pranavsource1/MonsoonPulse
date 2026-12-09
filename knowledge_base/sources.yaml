@@ -118,7 +118,7 @@ sources:
     file: documents/bengaluru_ksndmc_bbmp_flood_sop.md
     status: verified
     personas: [municipal_officer, farmer, student_researcher]
-    regions: [karnataka/bengaluru_urban, karnataka/bengaluru_rural, karnataka]
+    regions: [karnataka/bengaluru-urban, karnataka/bengaluru-rural]
     topics: [urban flood, bengaluru, rajakaluve, stormwater drain, megha sandesha, varuna mitra, bbmp, ksndmc]
     guidance_sections:
       - KSNDMC rainfall telemetry and Megha Sandesha alerts
@@ -134,7 +134,7 @@ sources:
     file: documents/bengaluru_gkvk_eastern_dry_zone_agromet.md
     status: verified
     personas: [farmer, student_researcher]
-    regions: [karnataka/bengaluru_urban, karnataka/bengaluru_rural, karnataka/ramanagara, karnataka/kolar, karnataka/chikkaballapura, karnataka]
+    regions: [karnataka/bengaluru-urban, karnataka/bengaluru-rural, karnataka/ramanagara, karnataka/kolar, karnataka/chikkaballapura]
     topics: [bengaluru, eastern dry zone, ragi, maize, redgram, harvest, storage, agromet]
     guidance_sections:
       - Eastern Dry Zone weather and crop scheduling
