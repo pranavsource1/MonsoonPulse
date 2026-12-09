@@ -34,4 +34,19 @@ Default execution uses the deterministic template. Set variables in your shell t
 | Ollama | `MONSOON_LLM_PROVIDER=ollama` and `MONSOON_LLM_MODEL`. The default URL is `http://127.0.0.1:11434`. |
 | OpenAI-compatible endpoint | `MONSOON_LLM_PROVIDER=api`, `MONSOON_LLM_MODEL`, service base `MONSOON_LLM_URL` including its version prefix, and `MONSOON_LLM_API_KEY`. The endpoint needs JSON response support. |
 
-Set `MONSOON_LLM_URL` to override the Ollama base address. The API integration sends only checked excerpt and wording options. Keep API keys in environment variables. Full forecast consistency checks, confidence composition, and audit persistence belong to Phase 5.
+Set `MONSOON_LLM_URL` to override the Ollama base address. The hosted writer receives eligible passages, citation IDs, headline choices and approved rationales. A rationale can include a dated rainfall figure from the forecast tool.
+
+### Use a saved Groq key
+
+The backend reads the project-root `.env`. The Groq example in `.env.example` uses `MONSOON_LLM_PROVIDER=api`, the base URL `https://api.groq.com/openai/v1`, `MONSOON_LLM_MODEL=openai/gpt-oss-20b` and `MONSOON_LLM_API_KEY`. Keep the key on the backend. A provider override in the server's environment takes precedence over the file. Groq recommends this model for users migrating from `llama-3.1-8b-instant`. [Groq model deprecations](https://console.groq.com/docs/deprecations)
+
+If the demo backend was launched in template mode, stop that backend and run the following in PowerShell from the project root. The frontend can keep running.
+
+```powershell
+$env:MONSOON_LLM_PROVIDER = 'api'
+.\.venv\Scripts\python.exe -m monsoon serve
+```
+
+In **Weather chat**, ask **“How should a farmer in Wayanad protect maize from heavy rain?”** An advisory with an eligible passage calls the writer. Ordinary rainfall and phase questions use the local weather tools.
+
+Open **View verifier trace → Decision** and inspect `tool_result`. An `approved` entry in `provider_attempts` together with `used_template: false` confirms the hosted draft was used. An HTTP status such as `provider_http_401` or `provider_http_429` identifies a rejected credential or a rate limit. The app can still answer with the cited local template.

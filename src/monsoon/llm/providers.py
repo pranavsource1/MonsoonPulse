@@ -11,6 +11,10 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 class ProviderError(RuntimeError):
     """A configured language model could not return a draft."""
 
+    def __init__(self, message: str, *, code: str = "provider_unavailable") -> None:
+        super().__init__(message)
+        self.code = code
+
 
 class Provider(Protocol):
     def generate(self, prompt: str) -> str: ...
@@ -51,7 +55,11 @@ class ChatProvider:
                 allow_redirects=False,
             )
             if not 200 <= response.status_code < 300:
-                raise ProviderError("Language model returned an unsuccessful response")
+                # Upstream error bodies can echo request content. Keep only the HTTP status.
+                raise ProviderError(
+                    f"Language model returned HTTP {response.status_code}.",
+                    code=f"provider_http_{response.status_code}",
+                )
             data = response.json()
             text = (
                 data["message"]["content"]

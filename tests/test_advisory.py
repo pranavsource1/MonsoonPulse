@@ -293,6 +293,20 @@ def test_provider_timeout_and_empty_sources_are_safe(settings, corpus, evidence)
     assert len(provider.prompts) == 1
 
 
+def test_http_rejection_records_status_and_retains_cited_template(
+    settings, corpus, evidence, monkeypatch
+):
+    class Rejected:
+        status_code = 401
+
+    monkeypatch.setattr("monsoon.llm.providers.requests.post", lambda *args, **kwargs: Rejected())
+    request = AdvisoryRequest(persona=Persona.FARMER, region="kerala/wayanad", query=QUESTION)
+    provider = ChatProvider("api", "https://example.invalid/v1", "fixture", "test-only")
+    result = compose(request, evidence, corpus, settings, provider)
+    assert result.provider_attempts == ["provider_http_401"]
+    assert result.used_template and result.advisory.citations
+
+
 def test_persona_responses_use_provided_evidence(settings, corpus, evidence):
     def response(persona):
         request = AdvisoryRequest(persona=persona, region="kerala")

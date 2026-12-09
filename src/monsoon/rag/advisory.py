@@ -211,8 +211,8 @@ def _draft(
     for _ in range(2):
         try:
             response = provider.generate(json.dumps(payload, ensure_ascii=False))
-        except ProviderError:
-            attempts.append("provider_unavailable")
+        except ProviderError as error:
+            attempts.append(error.code)
             break
         try:
             draft = Draft.model_validate_json(response)
