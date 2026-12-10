@@ -1,5 +1,5 @@
 {
-  "registry_id": "20261206T172841-5f3af3b0",
+  "registry_id": "20261210T161232-1f47eaa2",
   "findings": [
     {
       "case_id": "kerala-onset-2024",
@@ -9,7 +9,7 @@
       "event_day_forecast": null,
       "alert_threshold": 0.2,
       "outcome": "APPROVED_WITH_CAVEATS",
-      "run_id": "15d7e2c78170474e90700962991c94c0",
+      "run_id": "52d8d80994fd42b8a35e56bcb79deb16",
       "event_day_observed_mm": 0.0,
       "heavy_threshold_mm": 64.5
     },
@@ -21,7 +21,7 @@
       "event_day_forecast": null,
       "alert_threshold": 0.2,
       "outcome": "APPROVED_WITH_CAVEATS",
-      "run_id": "e6a3996b5aac43749fdbbd92b44692f9",
+      "run_id": "e5fefa674a094f5b93e80438f2529952",
       "event_day_observed_mm": 21.95915985107422,
       "heavy_threshold_mm": 64.5
     },
@@ -35,17 +35,17 @@
         "issue_date": "2024-07-28",
         "valid_date": "2024-07-30",
         "lead": 2,
-        "model": "rf",
-        "point_mm": 5.379995739822658,
-        "low_mm": 3.189497926921354,
-        "median_mm": 5.379995739822658,
-        "high_mm": 7.702828180806565,
-        "heavy_probability": 0.007476823566855815,
+        "model": "xgb",
+        "point_mm": 5.509438514709473,
+        "low_mm": 0.6711614727973938,
+        "median_mm": 5.509438514709473,
+        "high_mm": 29.01974868774414,
+        "heavy_probability": 0.0054682474583387375,
         "median_category": "below_heavy"
       },
       "alert_threshold": 0.2,
       "outcome": "APPROVED_WITH_CAVEATS",
-      "run_id": "bf2307f3e234438496252ff8094c95c7",
+      "run_id": "e6d31892c5f549128e82d5b47770ebe9",
       "event_day_observed_mm": 96.72068405151367,
       "heavy_threshold_mm": 64.5
     }
@@ -60,11 +60,11 @@
       "citations": 0,
       "consistent": true,
       "actionability": null,
-      "latency_ms": 151.3382000000547,
+      "latency_ms": 342.61260399989624,
       "outcome": "APPROVED_WITH_CAVEATS",
       "output": {
-        "run_id": "15d7e2c78170474e90700962991c94c0",
-        "created_at": "2026-12-07T17:04:14.609356Z",
+        "run_id": "52d8d80994fd42b8a35e56bcb79deb16",
+        "created_at": "2026-12-10T16:12:44.766030Z",
         "outcome": "APPROVED_WITH_CAVEATS",
         "region": "kerala/wayanad",
         "requested_issue_date": "2024-05-30",
@@ -92,104 +92,104 @@
             "2024-06-05",
             "2024-06-06"
           ],
-          "headline": "No verified guidance available",
+          "headline": "Insufficient grounded guidance",
           "facts": [
             {
               "name": "rainfall_low",
-              "value": 0.008182180114090443,
+              "value": 0.009313570335507393,
               "unit": "mm",
               "source_tool": "rainfall_forecast",
-              "tool_call_id": "15d7e2c78170474e90700962991c94c0:prediction:1",
+              "tool_call_id": "52d8d80994fd42b8a35e56bcb79deb16:prediction:1",
               "district_id": "kerala/wayanad",
               "valid_date": "2024-05-31"
             },
             {
               "name": "rainfall_median",
-              "value": 0.737218976020813,
+              "value": 0.9942823052406311,
               "unit": "mm",
               "source_tool": "rainfall_forecast",
-              "tool_call_id": "15d7e2c78170474e90700962991c94c0:prediction:1",
+              "tool_call_id": "52d8d80994fd42b8a35e56bcb79deb16:prediction:1",
               "district_id": "kerala/wayanad",
               "valid_date": "2024-05-31"
             },
             {
               "name": "rainfall_high",
-              "value": 13.20185375213623,
+              "value": 16.363393783569336,
               "unit": "mm",
               "source_tool": "rainfall_forecast",
-              "tool_call_id": "15d7e2c78170474e90700962991c94c0:prediction:1",
+              "tool_call_id": "52d8d80994fd42b8a35e56bcb79deb16:prediction:1",
               "district_id": "kerala/wayanad",
               "valid_date": "2024-05-31"
             },
             {
               "name": "heavy_rain_probability",
-              "value": 0.0016034982400014997,
+              "value": 0.0013519305502995849,
               "unit": "probability",
               "source_tool": "rainfall_forecast",
-              "tool_call_id": "15d7e2c78170474e90700962991c94c0:prediction:1",
+              "tool_call_id": "52d8d80994fd42b8a35e56bcb79deb16:prediction:1",
               "district_id": "kerala/wayanad",
               "valid_date": "2024-05-31"
             },
             {
               "name": "rainfall_low",
-              "value": 1.1672695507431974,
+              "value": 0.005938794929534197,
               "unit": "mm",
               "source_tool": "rainfall_forecast",
-              "tool_call_id": "15d7e2c78170474e90700962991c94c0:prediction:1",
+              "tool_call_id": "52d8d80994fd42b8a35e56bcb79deb16:prediction:1",
               "district_id": "kerala/wayanad",
               "valid_date": "2024-06-01"
             },
             {
               "name": "rainfall_median",
-              "value": 1.668335546460805,
+              "value": 1.3814918994903564,
               "unit": "mm",
               "source_tool": "rainfall_forecast",
-              "tool_call_id": "15d7e2c78170474e90700962991c94c0:prediction:1",
+              "tool_call_id": "52d8d80994fd42b8a35e56bcb79deb16:prediction:1",
               "district_id": "kerala/wayanad",
               "valid_date": "2024-06-01"
             },
             {
               "name": "rainfall_high",
-              "value": 2.282429269931859,
+              "value": 18.24516487121582,
               "unit": "mm",
               "source_tool": "rainfall_forecast",
-              "tool_call_id": "15d7e2c78170474e90700962991c94c0:prediction:1",
+              "tool_call_id": "52d8d80994fd42b8a35e56bcb79deb16:prediction:1",
               "district_id": "kerala/wayanad",
               "valid_date": "2024-06-01"
             },
             {
               "name": "heavy_rain_probability",
-              "value": 0.0012280524377213347,
+              "value": 0.0033378475345671177,
               "unit": "probability",
               "source_tool": "rainfall_forecast",
-              "tool_call_id": "15d7e2c78170474e90700962991c94c0:prediction:1",
+              "tool_call_id": "52d8d80994fd42b8a35e56bcb79deb16:prediction:1",
               "district_id": "kerala/wayanad",
               "valid_date": "2024-06-01"
             },
             {
               "name": "rainfall_low",
-              "value": 1.3560250656630397,
+              "value": 1.3560250710545039,
               "unit": "mm",
               "source_tool": "rainfall_forecast",
-              "tool_call_id": "15d7e2c78170474e90700962991c94c0:prediction:1",
+              "tool_call_id": "52d8d80994fd42b8a35e56bcb79deb16:prediction:1",
               "district_id": "kerala/wayanad",
               "valid_date": "2024-06-02"
             },
             {
               "name": "rainfall_median",
-              "value": 1.7507441818826974,
+              "value": 1.7507441873867293,
               "unit": "mm",
               "source_tool": "rainfall_forecast",
-              "tool_call_id": "15d7e2c78170474e90700962991c94c0:prediction:1",
+              "tool_call_id": "52d8d80994fd42b8a35e56bcb79deb16:prediction:1",
               "district_id": "kerala/wayanad",
               "valid_date": "2024-06-02"
             },
             {
               "name": "rainfall_high",
-              "value": 2.645272949783418,
+              "value": 2.645272963294025,
               "unit": "mm",
               "source_tool": "rainfall_forecast",
-              "tool_call_id": "15d7e2c78170474e90700962991c94c0:prediction:1",
+              "tool_call_id": "52d8d80994fd42b8a35e56bcb79deb16:prediction:1",
               "district_id": "kerala/wayanad",
               "valid_date": "2024-06-02"
             },
@@ -198,34 +198,34 @@
               "value": 0.0017848463588141013,
               "unit": "probability",
               "source_tool": "rainfall_forecast",
-              "tool_call_id": "15d7e2c78170474e90700962991c94c0:prediction:1",
+              "tool_call_id": "52d8d80994fd42b8a35e56bcb79deb16:prediction:1",
               "district_id": "kerala/wayanad",
               "valid_date": "2024-06-02"
             },
             {
               "name": "rainfall_low",
-              "value": 1.3886688847430544,
+              "value": 1.3886688887230896,
               "unit": "mm",
               "source_tool": "rainfall_forecast",
-              "tool_call_id": "15d7e2c78170474e90700962991c94c0:prediction:1",
+              "tool_call_id": "52d8d80994fd42b8a35e56bcb79deb16:prediction:1",
               "district_id": "kerala/wayanad",
               "valid_date": "2024-06-03"
             },
             {
               "name": "rainfall_median",
-              "value": 1.77517069818937,
+              "value": 1.7751707012676838,
               "unit": "mm",
               "source_tool": "rainfall_forecast",
-              "tool_call_id": "15d7e2c78170474e90700962991c94c0:prediction:1",
+              "tool_call_id": "52d8d80994fd42b8a35e56bcb79deb16:prediction:1",
               "district_id": "kerala/wayanad",
               "valid_date": "2024-06-03"
             },
             {
               "name": "rainfall_high",
-              "value": 3.049398608764476,
+              "value": 3.049398624160106,
               "unit": "mm",
               "source_tool": "rainfall_forecast",
-              "tool_call_id": "15d7e2c78170474e90700962991c94c0:prediction:1",
+              "tool_call_id": "52d8d80994fd42b8a35e56bcb79deb16:prediction:1",
               "district_id": "kerala/wayanad",
               "valid_date": "2024-06-03"
             },
@@ -234,34 +234,34 @@
               "value": 0.0013292113730385075,
               "unit": "probability",
               "source_tool": "rainfall_forecast",
-              "tool_call_id": "15d7e2c78170474e90700962991c94c0:prediction:1",
+              "tool_call_id": "52d8d80994fd42b8a35e56bcb79deb16:prediction:1",
               "district_id": "kerala/wayanad",
               "valid_date": "2024-06-03"
             },
             {
               "name": "rainfall_low",
-              "value": 1.3557181011439106,
+              "value": 1.3557181068938886,
               "unit": "mm",
               "source_tool": "rainfall_forecast",
-              "tool_call_id": "15d7e2c78170474e90700962991c94c0:prediction:1",
+              "tool_call_id": "52d8d80994fd42b8a35e56bcb79deb16:prediction:1",
               "district_id": "kerala/wayanad",
               "valid_date": "2024-06-04"
             },
             {
               "name": "rainfall_median",
-              "value": 1.8986201291730112,
+              "value": 1.898620135675057,
               "unit": "mm",
               "source_tool": "rainfall_forecast",
-              "tool_call_id": "15d7e2c78170474e90700962991c94c0:prediction:1",
+              "tool_call_id": "52d8d80994fd42b8a35e56bcb79deb16:prediction:1",
               "district_id": "kerala/wayanad",
               "valid_date": "2024-06-04"
             },
             {
               "name": "rainfall_high",
-              "value": 3.3829172942892534,
+              "value": 3.38291734412348,
               "unit": "mm",
               "source_tool": "rainfall_forecast",
-              "tool_call_id": "15d7e2c78170474e90700962991c94c0:prediction:1",
+              "tool_call_id": "52d8d80994fd42b8a35e56bcb79deb16:prediction:1",
               "district_id": "kerala/wayanad",
               "valid_date": "2024-06-04"
             },
@@ -270,34 +270,34 @@
               "value": 0.002519544395910127,
               "unit": "probability",
               "source_tool": "rainfall_forecast",
-              "tool_call_id": "15d7e2c78170474e90700962991c94c0:prediction:1",
+              "tool_call_id": "52d8d80994fd42b8a35e56bcb79deb16:prediction:1",
               "district_id": "kerala/wayanad",
               "valid_date": "2024-06-04"
             },
             {
               "name": "rainfall_low",
-              "value": 1.3925918399365567,
+              "value": 1.392591843995561,
               "unit": "mm",
               "source_tool": "rainfall_forecast",
-              "tool_call_id": "15d7e2c78170474e90700962991c94c0:prediction:1",
+              "tool_call_id": "52d8d80994fd42b8a35e56bcb79deb16:prediction:1",
               "district_id": "kerala/wayanad",
               "valid_date": "2024-06-05"
             },
             {
               "name": "rainfall_median",
-              "value": 1.8794626134912433,
+              "value": 1.879462618541943,
               "unit": "mm",
               "source_tool": "rainfall_forecast",
-              "tool_call_id": "15d7e2c78170474e90700962991c94c0:prediction:1",
+              "tool_call_id": "52d8d80994fd42b8a35e56bcb79deb16:prediction:1",
               "district_id": "kerala/wayanad",
               "valid_date": "2024-06-05"
             },
             {
               "name": "rainfall_high",
-              "value": 3.3342865221096094,
+              "value": 3.3342865453144475,
               "unit": "mm",
               "source_tool": "rainfall_forecast",
-              "tool_call_id": "15d7e2c78170474e90700962991c94c0:prediction:1",
+              "tool_call_id": "52d8d80994fd42b8a35e56bcb79deb16:prediction:1",
               "district_id": "kerala/wayanad",
               "valid_date": "2024-06-05"
             },
@@ -306,34 +306,34 @@
               "value": 0.0027613853900263574,
               "unit": "probability",
               "source_tool": "rainfall_forecast",
-              "tool_call_id": "15d7e2c78170474e90700962991c94c0:prediction:1",
+              "tool_call_id": "52d8d80994fd42b8a35e56bcb79deb16:prediction:1",
               "district_id": "kerala/wayanad",
               "valid_date": "2024-06-05"
             },
             {
               "name": "rainfall_low",
-              "value": 1.4847510411573168,
+              "value": 1.4847510565501143,
               "unit": "mm",
               "source_tool": "rainfall_forecast",
-              "tool_call_id": "15d7e2c78170474e90700962991c94c0:prediction:1",
+              "tool_call_id": "52d8d80994fd42b8a35e56bcb79deb16:prediction:1",
               "district_id": "kerala/wayanad",
               "valid_date": "2024-06-06"
             },
             {
               "name": "rainfall_median",
-              "value": 1.9265854321139422,
+              "value": 1.9265854411079788,
               "unit": "mm",
               "source_tool": "rainfall_forecast",
-              "tool_call_id": "15d7e2c78170474e90700962991c94c0:prediction:1",
+              "tool_call_id": "52d8d80994fd42b8a35e56bcb79deb16:prediction:1",
               "district_id": "kerala/wayanad",
               "valid_date": "2024-06-06"
             },
             {
               "name": "rainfall_high",
-              "value": 3.631460075407592,
+              "value": 3.631460071483259,
               "unit": "mm",
               "source_tool": "rainfall_forecast",
-              "tool_call_id": "15d7e2c78170474e90700962991c94c0:prediction:1",
+              "tool_call_id": "52d8d80994fd42b8a35e56bcb79deb16:prediction:1",
               "district_id": "kerala/wayanad",
               "valid_date": "2024-06-06"
             },
@@ -342,7 +342,7 @@
               "value": 0.0033977536990887187,
               "unit": "probability",
               "source_tool": "rainfall_forecast",
-              "tool_call_id": "15d7e2c78170474e90700962991c94c0:prediction:1",
+              "tool_call_id": "52d8d80994fd42b8a35e56bcb79deb16:prediction:1",
               "district_id": "kerala/wayanad",
               "valid_date": "2024-06-06"
             },
@@ -351,7 +351,7 @@
               "value": "normal",
               "unit": "phase",
               "source_tool": "monsoon_detection",
-              "tool_call_id": "15d7e2c78170474e90700962991c94c0:detection:1",
+              "tool_call_id": "52d8d80994fd42b8a35e56bcb79deb16:detection:1",
               "district_id": null,
               "valid_date": "2024-05-30"
             },
@@ -360,15 +360,16 @@
               "value": 13,
               "unit": "days",
               "source_tool": "monsoon_detection",
-              "tool_call_id": "15d7e2c78170474e90700962991c94c0:detection:1",
+              "tool_call_id": "52d8d80994fd42b8a35e56bcb79deb16:detection:1",
               "district_id": null,
               "valid_date": "2024-05-30"
             }
           ],
           "recommendations": [],
           "citations": [],
-          "confidence": 0.5011799370348113,
+          "confidence": 0.5210945120559546,
           "caveats": [
+            "Used local keyword search over the registered guidance sources.",
             "Historical IMD data. This run is a replay.",
             "Some forecast intervals are wide relative to their medians.",
             "Validation metrics do not cover every forecast date and model."
@@ -378,7 +379,7 @@
             "status": "current",
             "observed_at": "2024-05-30T23:59:59.999999+05:30"
           },
-          "guidance_status": "no_verified_guidance",
+          "guidance_status": "insufficient_guidance",
           "ranked_districts": []
         },
         "forecasts": [
@@ -388,11 +389,11 @@
             "valid_date": "2024-05-31",
             "lead": 1,
             "model": "xgb",
-            "point_mm": 0.737218976020813,
-            "low_mm": 0.008182180114090443,
-            "median_mm": 0.737218976020813,
-            "high_mm": 13.20185375213623,
-            "heavy_probability": 0.0016034982400014997,
+            "point_mm": 0.9942823052406311,
+            "low_mm": 0.009313570335507393,
+            "median_mm": 0.9942823052406311,
+            "high_mm": 16.363393783569336,
+            "heavy_probability": 0.0013519305502995849,
             "median_category": "below_heavy"
           },
           {
@@ -400,12 +401,12 @@
             "issue_date": "2024-05-30",
             "valid_date": "2024-06-01",
             "lead": 2,
-            "model": "rf",
-            "point_mm": 1.668335546460805,
-            "low_mm": 1.1672695507431974,
-            "median_mm": 1.668335546460805,
-            "high_mm": 2.282429269931859,
-            "heavy_probability": 0.0012280524377213347,
+            "model": "xgb",
+            "point_mm": 1.3814918994903564,
+            "low_mm": 0.005938794929534197,
+            "median_mm": 1.3814918994903564,
+            "high_mm": 18.24516487121582,
+            "heavy_probability": 0.0033378475345671177,
             "median_category": "below_heavy"
           },
           {
@@ -414,10 +415,10 @@
             "valid_date": "2024-06-02",
             "lead": 3,
             "model": "rf",
-            "point_mm": 1.7507441818826974,
-            "low_mm": 1.3560250656630397,
-            "median_mm": 1.7507441818826974,
-            "high_mm": 2.645272949783418,
+            "point_mm": 1.7507441873867293,
+            "low_mm": 1.3560250710545039,
+            "median_mm": 1.7507441873867293,
+            "high_mm": 2.645272963294025,
             "heavy_probability": 0.0017848463588141013,
             "median_category": "below_heavy"
           },
@@ -427,10 +428,10 @@
             "valid_date": "2024-06-03",
             "lead": 4,
             "model": "rf",
-            "point_mm": 1.77517069818937,
-            "low_mm": 1.3886688847430544,
-            "median_mm": 1.77517069818937,
-            "high_mm": 3.049398608764476,
+            "point_mm": 1.7751707012676838,
+            "low_mm": 1.3886688887230896,
+            "median_mm": 1.7751707012676838,
+            "high_mm": 3.049398624160106,
             "heavy_probability": 0.0013292113730385075,
             "median_category": "below_heavy"
           },
@@ -440,10 +441,10 @@
             "valid_date": "2024-06-04",
             "lead": 5,
             "model": "rf",
-            "point_mm": 1.8986201291730112,
-            "low_mm": 1.3557181011439106,
-            "median_mm": 1.8986201291730112,
-            "high_mm": 3.3829172942892534,
+            "point_mm": 1.898620135675057,
+            "low_mm": 1.3557181068938886,
+            "median_mm": 1.898620135675057,
+            "high_mm": 3.38291734412348,
             "heavy_probability": 0.002519544395910127,
             "median_category": "below_heavy"
           },
@@ -453,10 +454,10 @@
             "valid_date": "2024-06-05",
             "lead": 6,
             "model": "rf",
-            "point_mm": 1.8794626134912433,
-            "low_mm": 1.3925918399365567,
-            "median_mm": 1.8794626134912433,
-            "high_mm": 3.3342865221096094,
+            "point_mm": 1.879462618541943,
+            "low_mm": 1.392591843995561,
+            "median_mm": 1.879462618541943,
+            "high_mm": 3.3342865453144475,
             "heavy_probability": 0.0027613853900263574,
             "median_category": "below_heavy"
           },
@@ -466,10 +467,10 @@
             "valid_date": "2024-06-06",
             "lead": 7,
             "model": "rf",
-            "point_mm": 1.9265854321139422,
-            "low_mm": 1.4847510411573168,
-            "median_mm": 1.9265854321139422,
-            "high_mm": 3.631460075407592,
+            "point_mm": 1.9265854411079788,
+            "low_mm": 1.4847510565501143,
+            "median_mm": 1.9265854411079788,
+            "high_mm": 3.631460071483259,
             "heavy_probability": 0.0033977536990887187,
             "median_category": "below_heavy"
           }
@@ -506,6 +507,7 @@
           "disagreement": true,
           "decision": "rule"
         },
+        "observations": [],
         "assessment": {
           "checks": [
             {
@@ -572,11 +574,11 @@
               "retry_agent": null
             }
           ],
-          "confidence": 0.5011799370348113,
+          "confidence": 0.5210945120559546,
           "components": {
             "freshness": 1.0,
-            "skill": 0.5378402917282096,
-            "interval_calibration": 0.24683678116055163,
+            "skill": 0.5382677450532529,
+            "interval_calibration": 0.35832194899817843,
             "phase_agreement": 0.65,
             "retrieval": null
           }
@@ -592,7 +594,7 @@
       "citations": 0,
       "consistent": true,
       "actionability": null,
-      "latency_ms": 32.409500000085245,
+      "latency_ms": 26.659178000045358,
       "outcome": "FORECAST",
       "output": {
         "forecast": [
@@ -602,11 +604,11 @@
             "valid_date": "2024-05-31",
             "lead": 1,
             "model": "xgb",
-            "point_mm": 0.737218976020813,
-            "low_mm": 0.008182180114090443,
-            "median_mm": 0.737218976020813,
-            "high_mm": 13.20185375213623,
-            "heavy_probability": 0.0016034982400014997,
+            "point_mm": 0.9942823052406311,
+            "low_mm": 0.009313570335507393,
+            "median_mm": 0.9942823052406311,
+            "high_mm": 16.363393783569336,
+            "heavy_probability": 0.0013519305502995849,
             "median_category": "below_heavy"
           },
           {
@@ -614,12 +616,12 @@
             "issue_date": "2024-05-30",
             "valid_date": "2024-06-01",
             "lead": 2,
-            "model": "rf",
-            "point_mm": 1.668335546460805,
-            "low_mm": 1.1672695507431974,
-            "median_mm": 1.668335546460805,
-            "high_mm": 2.282429269931859,
-            "heavy_probability": 0.0012280524377213347,
+            "model": "xgb",
+            "point_mm": 1.3814918994903564,
+            "low_mm": 0.005938794929534197,
+            "median_mm": 1.3814918994903564,
+            "high_mm": 18.24516487121582,
+            "heavy_probability": 0.0033378475345671177,
             "median_category": "below_heavy"
           },
           {
@@ -628,10 +630,10 @@
             "valid_date": "2024-06-02",
             "lead": 3,
             "model": "rf",
-            "point_mm": 1.7507441818826974,
-            "low_mm": 1.3560250656630397,
-            "median_mm": 1.7507441818826974,
-            "high_mm": 2.645272949783418,
+            "point_mm": 1.7507441873867293,
+            "low_mm": 1.3560250710545039,
+            "median_mm": 1.7507441873867293,
+            "high_mm": 2.645272963294025,
             "heavy_probability": 0.0017848463588141013,
             "median_category": "below_heavy"
           },
@@ -641,10 +643,10 @@
             "valid_date": "2024-06-03",
             "lead": 4,
             "model": "rf",
-            "point_mm": 1.77517069818937,
-            "low_mm": 1.3886688847430544,
-            "median_mm": 1.77517069818937,
-            "high_mm": 3.049398608764476,
+            "point_mm": 1.7751707012676838,
+            "low_mm": 1.3886688887230896,
+            "median_mm": 1.7751707012676838,
+            "high_mm": 3.049398624160106,
             "heavy_probability": 0.0013292113730385075,
             "median_category": "below_heavy"
           },
@@ -654,10 +656,10 @@
             "valid_date": "2024-06-04",
             "lead": 5,
             "model": "rf",
-            "point_mm": 1.8986201291730112,
-            "low_mm": 1.3557181011439106,
-            "median_mm": 1.8986201291730112,
-            "high_mm": 3.3829172942892534,
+            "point_mm": 1.898620135675057,
+            "low_mm": 1.3557181068938886,
+            "median_mm": 1.898620135675057,
+            "high_mm": 3.38291734412348,
             "heavy_probability": 0.002519544395910127,
             "median_category": "below_heavy"
           },
@@ -667,10 +669,10 @@
             "valid_date": "2024-06-05",
             "lead": 6,
             "model": "rf",
-            "point_mm": 1.8794626134912433,
-            "low_mm": 1.3925918399365567,
-            "median_mm": 1.8794626134912433,
-            "high_mm": 3.3342865221096094,
+            "point_mm": 1.879462618541943,
+            "low_mm": 1.392591843995561,
+            "median_mm": 1.879462618541943,
+            "high_mm": 3.3342865453144475,
             "heavy_probability": 0.0027613853900263574,
             "median_category": "below_heavy"
           },
@@ -680,10 +682,10 @@
             "valid_date": "2024-06-06",
             "lead": 7,
             "model": "rf",
-            "point_mm": 1.9265854321139422,
-            "low_mm": 1.4847510411573168,
-            "median_mm": 1.9265854321139422,
-            "high_mm": 3.631460075407592,
+            "point_mm": 1.9265854411079788,
+            "low_mm": 1.4847510565501143,
+            "median_mm": 1.9265854411079788,
+            "high_mm": 3.631460071483259,
             "heavy_probability": 0.0033977536990887187,
             "median_category": "below_heavy"
           }
@@ -693,15 +695,15 @@
     {
       "case_id": "kerala-onset-2024",
       "variant": "single_prompt_llm",
-      "numeric_supported": 1,
-      "numeric_claims": 3,
+      "numeric_supported": 0,
+      "numeric_claims": 0,
       "citations_supported": 0,
       "citations": 0,
-      "consistent": true,
+      "consistent": null,
       "actionability": null,
-      "latency_ms": 8410.919199999853,
-      "outcome": "RESPONSE",
-      "output": "2024-05-30:\n\nKerala monsoon: The Kerala monsoon is a seasonal monsoon that occurs in the Indian subcontinent during the monsoon season. It is the second most common monsoon season in the Indian subcontinent, after the monsoon season in the Indian Ocean. The Kerala monsoon is the most common monsoon season in the Indian subcontinent, and it is the most common monsoon season in the Indian Ocean.\n\nKerala monsoon: The Kerala monsoon is the second most common monsoon season in the Indian subcontinent, after the monsoon season in the Indian"
+      "latency_ms": null,
+      "outcome": "MODEL_UNAVAILABLE",
+      "output": null
     },
     {
       "case_id": "kerala-onset-2025",
@@ -712,11 +714,11 @@
       "citations": 0,
       "consistent": true,
       "actionability": null,
-      "latency_ms": 112.23009999980604,
+      "latency_ms": 331.9328150000729,
       "outcome": "APPROVED_WITH_CAVEATS",
       "output": {
-        "run_id": "e6a3996b5aac43749fdbbd92b44692f9",
-        "created_at": "2026-12-07T17:04:23.207459Z",
+        "run_id": "e5fefa674a094f5b93e80438f2529952",
+        "created_at": "2026-12-10T16:12:45.136429Z",
         "outcome": "APPROVED_WITH_CAVEATS",
         "region": "kerala/wayanad",
         "requested_issue_date": "2025-05-24",
@@ -745,104 +747,104 @@
             "2025-05-30",
             "2025-05-31"
           ],
-          "headline": "No verified guidance available",
+          "headline": "Insufficient grounded guidance",
           "facts": [
             {
               "name": "rainfall_low",
-              "value": 1.021496057510376,
+              "value": 1.0440832376480103,
               "unit": "mm",
               "source_tool": "rainfall_forecast",
-              "tool_call_id": "e6a3996b5aac43749fdbbd92b44692f9:prediction:1",
+              "tool_call_id": "e5fefa674a094f5b93e80438f2529952:prediction:1",
               "district_id": "kerala/wayanad",
               "valid_date": "2025-05-25"
             },
             {
               "name": "rainfall_median",
-              "value": 6.165071964263916,
+              "value": 5.659530162811279,
               "unit": "mm",
               "source_tool": "rainfall_forecast",
-              "tool_call_id": "e6a3996b5aac43749fdbbd92b44692f9:prediction:1",
+              "tool_call_id": "e5fefa674a094f5b93e80438f2529952:prediction:1",
               "district_id": "kerala/wayanad",
               "valid_date": "2025-05-25"
             },
             {
               "name": "rainfall_high",
-              "value": 29.00295639038086,
+              "value": 36.92554473876953,
               "unit": "mm",
               "source_tool": "rainfall_forecast",
-              "tool_call_id": "e6a3996b5aac43749fdbbd92b44692f9:prediction:1",
+              "tool_call_id": "e5fefa674a094f5b93e80438f2529952:prediction:1",
               "district_id": "kerala/wayanad",
               "valid_date": "2025-05-25"
             },
             {
               "name": "heavy_rain_probability",
-              "value": 0.017009180039167404,
+              "value": 0.012637973763048649,
               "unit": "probability",
               "source_tool": "rainfall_forecast",
-              "tool_call_id": "e6a3996b5aac43749fdbbd92b44692f9:prediction:1",
+              "tool_call_id": "e5fefa674a094f5b93e80438f2529952:prediction:1",
               "district_id": "kerala/wayanad",
               "valid_date": "2025-05-25"
             },
             {
               "name": "rainfall_low",
-              "value": 2.5232793316343303,
+              "value": 0.19346974790096283,
               "unit": "mm",
               "source_tool": "rainfall_forecast",
-              "tool_call_id": "e6a3996b5aac43749fdbbd92b44692f9:prediction:1",
+              "tool_call_id": "e5fefa674a094f5b93e80438f2529952:prediction:1",
               "district_id": "kerala/wayanad",
               "valid_date": "2025-05-26"
             },
             {
               "name": "rainfall_median",
-              "value": 3.6004461453018726,
+              "value": 4.243336200714111,
               "unit": "mm",
               "source_tool": "rainfall_forecast",
-              "tool_call_id": "e6a3996b5aac43749fdbbd92b44692f9:prediction:1",
+              "tool_call_id": "e5fefa674a094f5b93e80438f2529952:prediction:1",
               "district_id": "kerala/wayanad",
               "valid_date": "2025-05-26"
             },
             {
               "name": "rainfall_high",
-              "value": 7.379933900672807,
+              "value": 20.41191291809082,
               "unit": "mm",
               "source_tool": "rainfall_forecast",
-              "tool_call_id": "e6a3996b5aac43749fdbbd92b44692f9:prediction:1",
+              "tool_call_id": "e5fefa674a094f5b93e80438f2529952:prediction:1",
               "district_id": "kerala/wayanad",
               "valid_date": "2025-05-26"
             },
             {
               "name": "heavy_rain_probability",
-              "value": 0.004080019124282648,
+              "value": 0.0031819045543670654,
               "unit": "probability",
               "source_tool": "rainfall_forecast",
-              "tool_call_id": "e6a3996b5aac43749fdbbd92b44692f9:prediction:1",
+              "tool_call_id": "e5fefa674a094f5b93e80438f2529952:prediction:1",
               "district_id": "kerala/wayanad",
               "valid_date": "2025-05-26"
             },
             {
               "name": "rainfall_low",
-              "value": 2.0820488626271896,
+              "value": 2.082048884469102,
               "unit": "mm",
               "source_tool": "rainfall_forecast",
-              "tool_call_id": "e6a3996b5aac43749fdbbd92b44692f9:prediction:1",
+              "tool_call_id": "e5fefa674a094f5b93e80438f2529952:prediction:1",
               "district_id": "kerala/wayanad",
               "valid_date": "2025-05-27"
             },
             {
               "name": "rainfall_median",
-              "value": 2.917225253458544,
+              "value": 2.9172252738794753,
               "unit": "mm",
               "source_tool": "rainfall_forecast",
-              "tool_call_id": "e6a3996b5aac43749fdbbd92b44692f9:prediction:1",
+              "tool_call_id": "e5fefa674a094f5b93e80438f2529952:prediction:1",
               "district_id": "kerala/wayanad",
               "valid_date": "2025-05-27"
             },
             {
               "name": "rainfall_high",
-              "value": 4.782698516857051,
+              "value": 4.782698549110784,
               "unit": "mm",
               "source_tool": "rainfall_forecast",
-              "tool_call_id": "e6a3996b5aac43749fdbbd92b44692f9:prediction:1",
+              "tool_call_id": "e5fefa674a094f5b93e80438f2529952:prediction:1",
               "district_id": "kerala/wayanad",
               "valid_date": "2025-05-27"
             },
@@ -851,34 +853,34 @@
               "value": 0.0045807174374603386,
               "unit": "probability",
               "source_tool": "rainfall_forecast",
-              "tool_call_id": "e6a3996b5aac43749fdbbd92b44692f9:prediction:1",
+              "tool_call_id": "e5fefa674a094f5b93e80438f2529952:prediction:1",
               "district_id": "kerala/wayanad",
               "valid_date": "2025-05-27"
             },
             {
               "name": "rainfall_low",
-              "value": 1.9739070095906293,
+              "value": 1.9739070112773391,
               "unit": "mm",
               "source_tool": "rainfall_forecast",
-              "tool_call_id": "e6a3996b5aac43749fdbbd92b44692f9:prediction:1",
+              "tool_call_id": "e5fefa674a094f5b93e80438f2529952:prediction:1",
               "district_id": "kerala/wayanad",
               "valid_date": "2025-05-28"
             },
             {
               "name": "rainfall_median",
-              "value": 2.4973171362515107,
+              "value": 2.4973171457336574,
               "unit": "mm",
               "source_tool": "rainfall_forecast",
-              "tool_call_id": "e6a3996b5aac43749fdbbd92b44692f9:prediction:1",
+              "tool_call_id": "e5fefa674a094f5b93e80438f2529952:prediction:1",
               "district_id": "kerala/wayanad",
               "valid_date": "2025-05-28"
             },
             {
               "name": "rainfall_high",
-              "value": 4.607708596874067,
+              "value": 4.6077085977533345,
               "unit": "mm",
               "source_tool": "rainfall_forecast",
-              "tool_call_id": "e6a3996b5aac43749fdbbd92b44692f9:prediction:1",
+              "tool_call_id": "e5fefa674a094f5b93e80438f2529952:prediction:1",
               "district_id": "kerala/wayanad",
               "valid_date": "2025-05-28"
             },
@@ -887,34 +889,34 @@
               "value": 0.005665765415301368,
               "unit": "probability",
               "source_tool": "rainfall_forecast",
-              "tool_call_id": "e6a3996b5aac43749fdbbd92b44692f9:prediction:1",
+              "tool_call_id": "e5fefa674a094f5b93e80438f2529952:prediction:1",
               "district_id": "kerala/wayanad",
               "valid_date": "2025-05-28"
             },
             {
               "name": "rainfall_low",
-              "value": 1.6959131365997266,
+              "value": 1.695913141065039,
               "unit": "mm",
               "source_tool": "rainfall_forecast",
-              "tool_call_id": "e6a3996b5aac43749fdbbd92b44692f9:prediction:1",
+              "tool_call_id": "e5fefa674a094f5b93e80438f2529952:prediction:1",
               "district_id": "kerala/wayanad",
               "valid_date": "2025-05-29"
             },
             {
               "name": "rainfall_median",
-              "value": 2.298970408438218,
+              "value": 2.2989704133614715,
               "unit": "mm",
               "source_tool": "rainfall_forecast",
-              "tool_call_id": "e6a3996b5aac43749fdbbd92b44692f9:prediction:1",
+              "tool_call_id": "e5fefa674a094f5b93e80438f2529952:prediction:1",
               "district_id": "kerala/wayanad",
               "valid_date": "2025-05-29"
             },
             {
               "name": "rainfall_high",
-              "value": 3.2774456393886036,
+              "value": 3.277445691041952,
               "unit": "mm",
               "source_tool": "rainfall_forecast",
-              "tool_call_id": "e6a3996b5aac43749fdbbd92b44692f9:prediction:1",
+              "tool_call_id": "e5fefa674a094f5b93e80438f2529952:prediction:1",
               "district_id": "kerala/wayanad",
               "valid_date": "2025-05-29"
             },
@@ -923,34 +925,34 @@
               "value": 0.002580958487272882,
               "unit": "probability",
               "source_tool": "rainfall_forecast",
-              "tool_call_id": "e6a3996b5aac43749fdbbd92b44692f9:prediction:1",
+              "tool_call_id": "e5fefa674a094f5b93e80438f2529952:prediction:1",
               "district_id": "kerala/wayanad",
               "valid_date": "2025-05-29"
             },
             {
               "name": "rainfall_low",
-              "value": 1.5965815724995522,
+              "value": 1.5965815714152907,
               "unit": "mm",
               "source_tool": "rainfall_forecast",
-              "tool_call_id": "e6a3996b5aac43749fdbbd92b44692f9:prediction:1",
+              "tool_call_id": "e5fefa674a094f5b93e80438f2529952:prediction:1",
               "district_id": "kerala/wayanad",
               "valid_date": "2025-05-30"
             },
             {
               "name": "rainfall_median",
-              "value": 1.9886477798860378,
+              "value": 1.9886477884301053,
               "unit": "mm",
               "source_tool": "rainfall_forecast",
-              "tool_call_id": "e6a3996b5aac43749fdbbd92b44692f9:prediction:1",
+              "tool_call_id": "e5fefa674a094f5b93e80438f2529952:prediction:1",
               "district_id": "kerala/wayanad",
               "valid_date": "2025-05-30"
             },
             {
               "name": "rainfall_high",
-              "value": 2.8495310999492545,
+              "value": 2.8495311104998535,
               "unit": "mm",
               "source_tool": "rainfall_forecast",
-              "tool_call_id": "e6a3996b5aac43749fdbbd92b44692f9:prediction:1",
+              "tool_call_id": "e5fefa674a094f5b93e80438f2529952:prediction:1",
               "district_id": "kerala/wayanad",
               "valid_date": "2025-05-30"
             },
@@ -959,34 +961,34 @@
               "value": 0.0016519912948725652,
               "unit": "probability",
               "source_tool": "rainfall_forecast",
-              "tool_call_id": "e6a3996b5aac43749fdbbd92b44692f9:prediction:1",
+              "tool_call_id": "e5fefa674a094f5b93e80438f2529952:prediction:1",
               "district_id": "kerala/wayanad",
               "valid_date": "2025-05-30"
             },
             {
               "name": "rainfall_low",
-              "value": 1.4278590603561758,
+              "value": 1.4278590706300303,
               "unit": "mm",
               "source_tool": "rainfall_forecast",
-              "tool_call_id": "e6a3996b5aac43749fdbbd92b44692f9:prediction:1",
+              "tool_call_id": "e5fefa674a094f5b93e80438f2529952:prediction:1",
               "district_id": "kerala/wayanad",
               "valid_date": "2025-05-31"
             },
             {
               "name": "rainfall_median",
-              "value": 1.86078215462467,
+              "value": 1.8607821637366908,
               "unit": "mm",
               "source_tool": "rainfall_forecast",
-              "tool_call_id": "e6a3996b5aac43749fdbbd92b44692f9:prediction:1",
+              "tool_call_id": "e5fefa674a094f5b93e80438f2529952:prediction:1",
               "district_id": "kerala/wayanad",
               "valid_date": "2025-05-31"
             },
             {
               "name": "rainfall_high",
-              "value": 2.4592639183713643,
+              "value": 2.4592639397381753,
               "unit": "mm",
               "source_tool": "rainfall_forecast",
-              "tool_call_id": "e6a3996b5aac43749fdbbd92b44692f9:prediction:1",
+              "tool_call_id": "e5fefa674a094f5b93e80438f2529952:prediction:1",
               "district_id": "kerala/wayanad",
               "valid_date": "2025-05-31"
             },
@@ -995,7 +997,7 @@
               "value": 0.0030026055461195274,
               "unit": "probability",
               "source_tool": "rainfall_forecast",
-              "tool_call_id": "e6a3996b5aac43749fdbbd92b44692f9:prediction:1",
+              "tool_call_id": "e5fefa674a094f5b93e80438f2529952:prediction:1",
               "district_id": "kerala/wayanad",
               "valid_date": "2025-05-31"
             },
@@ -1004,7 +1006,7 @@
               "value": "normal",
               "unit": "phase",
               "source_tool": "monsoon_detection",
-              "tool_call_id": "e6a3996b5aac43749fdbbd92b44692f9:detection:1",
+              "tool_call_id": "e5fefa674a094f5b93e80438f2529952:detection:1",
               "district_id": null,
               "valid_date": "2025-05-24"
             },
@@ -1013,7 +1015,7 @@
               "value": 3,
               "unit": "days",
               "source_tool": "monsoon_detection",
-              "tool_call_id": "e6a3996b5aac43749fdbbd92b44692f9:detection:1",
+              "tool_call_id": "e5fefa674a094f5b93e80438f2529952:detection:1",
               "district_id": null,
               "valid_date": "2025-05-24"
             }
@@ -1022,6 +1024,7 @@
           "citations": [],
           "confidence": 0.5244444444444445,
           "caveats": [
+            "Used local keyword search over the registered guidance sources.",
             "Historical IMD data. This run is a replay.",
             "The classifier strongly disagrees with the rainfall rules.",
             "Some forecast intervals are wide relative to their medians.",
@@ -1032,7 +1035,7 @@
             "status": "current",
             "observed_at": "2025-05-24T23:59:59.999999+05:30"
           },
-          "guidance_status": "no_verified_guidance",
+          "guidance_status": "insufficient_guidance",
           "ranked_districts": []
         },
         "forecasts": [
@@ -1042,11 +1045,11 @@
             "valid_date": "2025-05-25",
             "lead": 1,
             "model": "xgb",
-            "point_mm": 6.165071964263916,
-            "low_mm": 1.021496057510376,
-            "median_mm": 6.165071964263916,
-            "high_mm": 29.00295639038086,
-            "heavy_probability": 0.017009180039167404,
+            "point_mm": 5.659530162811279,
+            "low_mm": 1.0440832376480103,
+            "median_mm": 5.659530162811279,
+            "high_mm": 36.92554473876953,
+            "heavy_probability": 0.012637973763048649,
             "median_category": "below_heavy"
           },
           {
@@ -1054,12 +1057,12 @@
             "issue_date": "2025-05-24",
             "valid_date": "2025-05-26",
             "lead": 2,
-            "model": "rf",
-            "point_mm": 3.6004461453018726,
-            "low_mm": 2.5232793316343303,
-            "median_mm": 3.6004461453018726,
-            "high_mm": 7.379933900672807,
-            "heavy_probability": 0.004080019124282648,
+            "model": "xgb",
+            "point_mm": 4.243336200714111,
+            "low_mm": 0.19346974790096283,
+            "median_mm": 4.243336200714111,
+            "high_mm": 20.41191291809082,
+            "heavy_probability": 0.0031819045543670654,
             "median_category": "below_heavy"
           },
           {
@@ -1068,10 +1071,10 @@
             "valid_date": "2025-05-27",
             "lead": 3,
             "model": "rf",
-            "point_mm": 2.917225253458544,
-            "low_mm": 2.0820488626271896,
-            "median_mm": 2.917225253458544,
-            "high_mm": 4.782698516857051,
+            "point_mm": 2.9172252738794753,
+            "low_mm": 2.082048884469102,
+            "median_mm": 2.9172252738794753,
+            "high_mm": 4.782698549110784,
             "heavy_probability": 0.0045807174374603386,
             "median_category": "below_heavy"
           },
@@ -1081,10 +1084,10 @@
             "valid_date": "2025-05-28",
             "lead": 4,
             "model": "rf",
-            "point_mm": 2.4973171362515107,
-            "low_mm": 1.9739070095906293,
-            "median_mm": 2.4973171362515107,
-            "high_mm": 4.607708596874067,
+            "point_mm": 2.4973171457336574,
+            "low_mm": 1.9739070112773391,
+            "median_mm": 2.4973171457336574,
+            "high_mm": 4.6077085977533345,
             "heavy_probability": 0.005665765415301368,
             "median_category": "below_heavy"
           },
@@ -1094,10 +1097,10 @@
             "valid_date": "2025-05-29",
             "lead": 5,
             "model": "rf",
-            "point_mm": 2.298970408438218,
-            "low_mm": 1.6959131365997266,
-            "median_mm": 2.298970408438218,
-            "high_mm": 3.2774456393886036,
+            "point_mm": 2.2989704133614715,
+            "low_mm": 1.695913141065039,
+            "median_mm": 2.2989704133614715,
+            "high_mm": 3.277445691041952,
             "heavy_probability": 0.002580958487272882,
             "median_category": "below_heavy"
           },
@@ -1107,10 +1110,10 @@
             "valid_date": "2025-05-30",
             "lead": 6,
             "model": "rf",
-            "point_mm": 1.9886477798860378,
-            "low_mm": 1.5965815724995522,
-            "median_mm": 1.9886477798860378,
-            "high_mm": 2.8495310999492545,
+            "point_mm": 1.9886477884301053,
+            "low_mm": 1.5965815714152907,
+            "median_mm": 1.9886477884301053,
+            "high_mm": 2.8495311104998535,
             "heavy_probability": 0.0016519912948725652,
             "median_category": "below_heavy"
           },
@@ -1120,10 +1123,10 @@
             "valid_date": "2025-05-31",
             "lead": 7,
             "model": "rf",
-            "point_mm": 1.86078215462467,
-            "low_mm": 1.4278590603561758,
-            "median_mm": 1.86078215462467,
-            "high_mm": 2.4592639183713643,
+            "point_mm": 1.8607821637366908,
+            "low_mm": 1.4278590706300303,
+            "median_mm": 1.8607821637366908,
+            "high_mm": 2.4592639397381753,
             "heavy_probability": 0.0030026055461195274,
             "median_category": "below_heavy"
           }
@@ -1162,6 +1165,7 @@
           "disagreement": true,
           "decision": "rule"
         },
+        "observations": [],
         "assessment": {
           "checks": [
             {
@@ -1248,7 +1252,7 @@
       "citations": 0,
       "consistent": true,
       "actionability": null,
-      "latency_ms": 38.866500000040105,
+      "latency_ms": 21.37436600014553,
       "outcome": "FORECAST",
       "output": {
         "forecast": [
@@ -1258,11 +1262,11 @@
             "valid_date": "2025-05-25",
             "lead": 1,
             "model": "xgb",
-            "point_mm": 6.165071964263916,
-            "low_mm": 1.021496057510376,
-            "median_mm": 6.165071964263916,
-            "high_mm": 29.00295639038086,
-            "heavy_probability": 0.017009180039167404,
+            "point_mm": 5.659530162811279,
+            "low_mm": 1.0440832376480103,
+            "median_mm": 5.659530162811279,
+            "high_mm": 36.92554473876953,
+            "heavy_probability": 0.012637973763048649,
             "median_category": "below_heavy"
           },
           {
@@ -1270,12 +1274,12 @@
             "issue_date": "2025-05-24",
             "valid_date": "2025-05-26",
             "lead": 2,
-            "model": "rf",
-            "point_mm": 3.6004461453018726,
-            "low_mm": 2.5232793316343303,
-            "median_mm": 3.6004461453018726,
-            "high_mm": 7.379933900672807,
-            "heavy_probability": 0.004080019124282648,
+            "model": "xgb",
+            "point_mm": 4.243336200714111,
+            "low_mm": 0.19346974790096283,
+            "median_mm": 4.243336200714111,
+            "high_mm": 20.41191291809082,
+            "heavy_probability": 0.0031819045543670654,
             "median_category": "below_heavy"
           },
           {
@@ -1284,10 +1288,10 @@
             "valid_date": "2025-05-27",
             "lead": 3,
             "model": "rf",
-            "point_mm": 2.917225253458544,
-            "low_mm": 2.0820488626271896,
-            "median_mm": 2.917225253458544,
-            "high_mm": 4.782698516857051,
+            "point_mm": 2.9172252738794753,
+            "low_mm": 2.082048884469102,
+            "median_mm": 2.9172252738794753,
+            "high_mm": 4.782698549110784,
             "heavy_probability": 0.0045807174374603386,
             "median_category": "below_heavy"
           },
@@ -1297,10 +1301,10 @@
             "valid_date": "2025-05-28",
             "lead": 4,
             "model": "rf",
-            "point_mm": 2.4973171362515107,
-            "low_mm": 1.9739070095906293,
-            "median_mm": 2.4973171362515107,
-            "high_mm": 4.607708596874067,
+            "point_mm": 2.4973171457336574,
+            "low_mm": 1.9739070112773391,
+            "median_mm": 2.4973171457336574,
+            "high_mm": 4.6077085977533345,
             "heavy_probability": 0.005665765415301368,
             "median_category": "below_heavy"
           },
@@ -1310,10 +1314,10 @@
             "valid_date": "2025-05-29",
             "lead": 5,
             "model": "rf",
-            "point_mm": 2.298970408438218,
-            "low_mm": 1.6959131365997266,
-            "median_mm": 2.298970408438218,
-            "high_mm": 3.2774456393886036,
+            "point_mm": 2.2989704133614715,
+            "low_mm": 1.695913141065039,
+            "median_mm": 2.2989704133614715,
+            "high_mm": 3.277445691041952,
             "heavy_probability": 0.002580958487272882,
             "median_category": "below_heavy"
           },
@@ -1323,10 +1327,10 @@
             "valid_date": "2025-05-30",
             "lead": 6,
             "model": "rf",
-            "point_mm": 1.9886477798860378,
-            "low_mm": 1.5965815724995522,
-            "median_mm": 1.9886477798860378,
-            "high_mm": 2.8495310999492545,
+            "point_mm": 1.9886477884301053,
+            "low_mm": 1.5965815714152907,
+            "median_mm": 1.9886477884301053,
+            "high_mm": 2.8495311104998535,
             "heavy_probability": 0.0016519912948725652,
             "median_category": "below_heavy"
           },
@@ -1336,10 +1340,10 @@
             "valid_date": "2025-05-31",
             "lead": 7,
             "model": "rf",
-            "point_mm": 1.86078215462467,
-            "low_mm": 1.4278590603561758,
-            "median_mm": 1.86078215462467,
-            "high_mm": 2.4592639183713643,
+            "point_mm": 1.8607821637366908,
+            "low_mm": 1.4278590706300303,
+            "median_mm": 1.8607821637366908,
+            "high_mm": 2.4592639397381753,
             "heavy_probability": 0.0030026055461195274,
             "median_category": "below_heavy"
           }
@@ -1349,15 +1353,15 @@
     {
       "case_id": "kerala-onset-2025",
       "variant": "single_prompt_llm",
-      "numeric_supported": 3,
-      "numeric_claims": 3,
+      "numeric_supported": 0,
+      "numeric_claims": 0,
       "citations_supported": 0,
       "citations": 0,
-      "consistent": true,
+      "consistent": null,
       "actionability": null,
-      "latency_ms": 7918.497500000058,
-      "outcome": "RESPONSE",
-      "output": "2025-05-24: Kerala monsoon phase: 2025-05-24\n\nThe Kerala monsoon is a seasonal monsoon in the Indian subcontinent, characterized by heavy rainfall in the eastern and southern parts of the country. The monsoon typically begins in the southern parts of the country and ends in the northern parts. The monsoon is expected to continue into the southern parts of the country in 2025-05-24.\n\nRainfall in Kerala is expected to be heavy, with average"
+      "latency_ms": null,
+      "outcome": "MODEL_UNAVAILABLE",
+      "output": null
     },
     {
       "case_id": "wayanad-heavy-rain-2024",
@@ -1368,11 +1372,11 @@
       "citations": 0,
       "consistent": true,
       "actionability": null,
-      "latency_ms": 97.70530000014332,
+      "latency_ms": 268.04918300013014,
       "outcome": "APPROVED_WITH_CAVEATS",
       "output": {
-        "run_id": "bf2307f3e234438496252ff8094c95c7",
-        "created_at": "2026-12-07T17:04:31.278392Z",
+        "run_id": "e6d31892c5f549128e82d5b47770ebe9",
+        "created_at": "2026-12-10T16:12:45.490473Z",
         "outcome": "APPROVED_WITH_CAVEATS",
         "region": "kerala/wayanad",
         "requested_issue_date": "2024-07-28",
@@ -1395,23 +1399,23 @@
             "2024-07-30",
             "2024-07-31"
           ],
-          "headline": "No verified guidance available",
+          "headline": "Insufficient grounded guidance",
           "facts": [
             {
               "name": "peak_heavy_rain_probability",
-              "value": 0.007476823566855815,
+              "value": 0.006463360972702503,
               "unit": "probability",
               "source_tool": "rainfall_forecast",
-              "tool_call_id": "bf2307f3e234438496252ff8094c95c7:prediction:1",
+              "tool_call_id": "e6d31892c5f549128e82d5b47770ebe9:prediction:1",
               "district_id": "kerala/wayanad",
-              "valid_date": "2024-07-30"
+              "valid_date": "2024-07-29"
             },
             {
               "name": "monsoon_phase",
               "value": "normal",
               "unit": "phase",
               "source_tool": "monsoon_detection",
-              "tool_call_id": "bf2307f3e234438496252ff8094c95c7:detection:1",
+              "tool_call_id": "e6d31892c5f549128e82d5b47770ebe9:detection:1",
               "district_id": null,
               "valid_date": "2024-07-28"
             },
@@ -1420,15 +1424,16 @@
               "value": 72,
               "unit": "days",
               "source_tool": "monsoon_detection",
-              "tool_call_id": "bf2307f3e234438496252ff8094c95c7:detection:1",
+              "tool_call_id": "e6d31892c5f549128e82d5b47770ebe9:detection:1",
               "district_id": null,
               "valid_date": "2024-07-28"
             }
           ],
           "recommendations": [],
           "citations": [],
-          "confidence": 0.5195459430500079,
+          "confidence": 0.5367340956210161,
           "caveats": [
+            "Used local keyword search over the registered guidance sources.",
             "Historical IMD data. This run is a replay.",
             "Some forecast intervals are wide relative to their medians."
           ],
@@ -1437,15 +1442,15 @@
             "status": "current",
             "observed_at": "2024-07-28T23:59:59.999999+05:30"
           },
-          "guidance_status": "no_verified_guidance",
+          "guidance_status": "insufficient_guidance",
           "ranked_districts": [
             {
               "district_id": "kerala/wayanad",
-              "valid_date": "2024-07-30",
-              "lead": 2,
-              "heavy_probability": 0.007476823566855815,
+              "valid_date": "2024-07-29",
+              "lead": 1,
+              "heavy_probability": 0.006463360972702503,
               "source_tool": "rainfall_forecast",
-              "tool_call_id": "bf2307f3e234438496252ff8094c95c7:prediction:1"
+              "tool_call_id": "e6d31892c5f549128e82d5b47770ebe9:prediction:1"
             }
           ]
         },
@@ -1456,11 +1461,11 @@
             "valid_date": "2024-07-29",
             "lead": 1,
             "model": "xgb",
-            "point_mm": 5.714385509490967,
-            "low_mm": 0.9904624223709106,
-            "median_mm": 5.714385509490967,
-            "high_mm": 24.615171432495117,
-            "heavy_probability": 0.00608514528721571,
+            "point_mm": 8.029850006103516,
+            "low_mm": 1.472451090812683,
+            "median_mm": 8.029850006103516,
+            "high_mm": 23.380619049072266,
+            "heavy_probability": 0.006463360972702503,
             "median_category": "below_heavy"
           },
           {
@@ -1468,12 +1473,12 @@
             "issue_date": "2024-07-28",
             "valid_date": "2024-07-30",
             "lead": 2,
-            "model": "rf",
-            "point_mm": 5.379995739822658,
-            "low_mm": 3.189497926921354,
-            "median_mm": 5.379995739822658,
-            "high_mm": 7.702828180806565,
-            "heavy_probability": 0.007476823566855815,
+            "model": "xgb",
+            "point_mm": 5.509438514709473,
+            "low_mm": 0.6711614727973938,
+            "median_mm": 5.509438514709473,
+            "high_mm": 29.01974868774414,
+            "heavy_probability": 0.0054682474583387375,
             "median_category": "below_heavy"
           },
           {
@@ -1482,10 +1487,10 @@
             "valid_date": "2024-07-31",
             "lead": 3,
             "model": "rf",
-            "point_mm": 5.813910331493616,
-            "low_mm": 3.2580464303994763,
-            "median_mm": 5.813910331493616,
-            "high_mm": 8.18492084078798,
+            "point_mm": 5.813910330978347,
+            "low_mm": 3.258046442368414,
+            "median_mm": 5.813910330978347,
+            "high_mm": 8.18492084136811,
             "heavy_probability": 0.00592901361888447,
             "median_category": "below_heavy"
           },
@@ -1495,10 +1500,10 @@
             "valid_date": "2024-08-01",
             "lead": 4,
             "model": "rf",
-            "point_mm": 5.734649458352592,
-            "low_mm": 2.9101963213006914,
-            "median_mm": 5.734649458352592,
-            "high_mm": 8.51229968881424,
+            "point_mm": 5.7346494543830335,
+            "low_mm": 2.910196319541663,
+            "median_mm": 5.7346494543830335,
+            "high_mm": 8.512299703200469,
             "heavy_probability": 0.007986694683480476,
             "median_category": "below_heavy"
           },
@@ -1508,10 +1513,10 @@
             "valid_date": "2024-08-02",
             "lead": 5,
             "model": "rf",
-            "point_mm": 5.77309696848734,
-            "low_mm": 2.7646843124534346,
-            "median_mm": 5.77309696848734,
-            "high_mm": 8.921260958280163,
+            "point_mm": 5.773097069060851,
+            "low_mm": 2.7646842470289474,
+            "median_mm": 5.773097069060851,
+            "high_mm": 8.921261001100154,
             "heavy_probability": 0.007327493413052204,
             "median_category": "below_heavy"
           },
@@ -1521,10 +1526,10 @@
             "valid_date": "2024-08-03",
             "lead": 6,
             "model": "rf",
-            "point_mm": 5.8391936723884665,
-            "low_mm": 2.79383033978567,
-            "median_mm": 5.8391936723884665,
-            "high_mm": 9.021160722282797,
+            "point_mm": 5.839193695250366,
+            "low_mm": 2.793830349987213,
+            "median_mm": 5.839193695250366,
+            "high_mm": 9.02116079721292,
             "heavy_probability": 0.00785178766482469,
             "median_category": "below_heavy"
           },
@@ -1534,10 +1539,10 @@
             "valid_date": "2024-08-04",
             "lead": 7,
             "model": "rf",
-            "point_mm": 5.968145103095553,
-            "low_mm": 3.5574437011184505,
-            "median_mm": 5.968145103095553,
-            "high_mm": 9.523852589793595,
+            "point_mm": 5.968145150431394,
+            "low_mm": 3.5574437034450384,
+            "median_mm": 5.968145150431394,
+            "high_mm": 9.52385265468365,
             "heavy_probability": 0.0187651363743118,
             "median_category": "below_heavy"
           }
@@ -1592,6 +1597,7 @@
           "disagreement": false,
           "decision": "rule"
         },
+        "observations": [],
         "assessment": {
           "checks": [
             {
@@ -1651,11 +1657,11 @@
               "retry_agent": null
             }
           ],
-          "confidence": 0.5195459430500079,
+          "confidence": 0.5367340956210161,
           "components": {
             "freshness": 1.0,
-            "skill": 0.5416658995185004,
-            "interval_calibration": 0.3453635552581688,
+            "skill": 0.544099014101866,
+            "interval_calibration": 0.4390055202408832,
             "phase_agreement": 0.65,
             "retrieval": null
           }
@@ -1671,7 +1677,7 @@
       "citations": 0,
       "consistent": true,
       "actionability": null,
-      "latency_ms": 35.055099999908634,
+      "latency_ms": 22.07452300035584,
       "outcome": "FORECAST",
       "output": {
         "forecast": [
@@ -1681,11 +1687,11 @@
             "valid_date": "2024-07-29",
             "lead": 1,
             "model": "xgb",
-            "point_mm": 5.714385509490967,
-            "low_mm": 0.9904624223709106,
-            "median_mm": 5.714385509490967,
-            "high_mm": 24.615171432495117,
-            "heavy_probability": 0.00608514528721571,
+            "point_mm": 8.029850006103516,
+            "low_mm": 1.472451090812683,
+            "median_mm": 8.029850006103516,
+            "high_mm": 23.380619049072266,
+            "heavy_probability": 0.006463360972702503,
             "median_category": "below_heavy"
           },
           {
@@ -1693,12 +1699,12 @@
             "issue_date": "2024-07-28",
             "valid_date": "2024-07-30",
             "lead": 2,
-            "model": "rf",
-            "point_mm": 5.379995739822658,
-            "low_mm": 3.189497926921354,
-            "median_mm": 5.379995739822658,
-            "high_mm": 7.702828180806565,
-            "heavy_probability": 0.007476823566855815,
+            "model": "xgb",
+            "point_mm": 5.509438514709473,
+            "low_mm": 0.6711614727973938,
+            "median_mm": 5.509438514709473,
+            "high_mm": 29.01974868774414,
+            "heavy_probability": 0.0054682474583387375,
             "median_category": "below_heavy"
           },
           {
@@ -1707,10 +1713,10 @@
             "valid_date": "2024-07-31",
             "lead": 3,
             "model": "rf",
-            "point_mm": 5.813910331493616,
-            "low_mm": 3.2580464303994763,
-            "median_mm": 5.813910331493616,
-            "high_mm": 8.18492084078798,
+            "point_mm": 5.813910330978347,
+            "low_mm": 3.258046442368414,
+            "median_mm": 5.813910330978347,
+            "high_mm": 8.18492084136811,
             "heavy_probability": 0.00592901361888447,
             "median_category": "below_heavy"
           },
@@ -1720,10 +1726,10 @@
             "valid_date": "2024-08-01",
             "lead": 4,
             "model": "rf",
-            "point_mm": 5.734649458352592,
-            "low_mm": 2.9101963213006914,
-            "median_mm": 5.734649458352592,
-            "high_mm": 8.51229968881424,
+            "point_mm": 5.7346494543830335,
+            "low_mm": 2.910196319541663,
+            "median_mm": 5.7346494543830335,
+            "high_mm": 8.512299703200469,
             "heavy_probability": 0.007986694683480476,
             "median_category": "below_heavy"
           },
@@ -1733,10 +1739,10 @@
             "valid_date": "2024-08-02",
             "lead": 5,
             "model": "rf",
-            "point_mm": 5.77309696848734,
-            "low_mm": 2.7646843124534346,
-            "median_mm": 5.77309696848734,
-            "high_mm": 8.921260958280163,
+            "point_mm": 5.773097069060851,
+            "low_mm": 2.7646842470289474,
+            "median_mm": 5.773097069060851,
+            "high_mm": 8.921261001100154,
             "heavy_probability": 0.007327493413052204,
             "median_category": "below_heavy"
           },
@@ -1746,10 +1752,10 @@
             "valid_date": "2024-08-03",
             "lead": 6,
             "model": "rf",
-            "point_mm": 5.8391936723884665,
-            "low_mm": 2.79383033978567,
-            "median_mm": 5.8391936723884665,
-            "high_mm": 9.021160722282797,
+            "point_mm": 5.839193695250366,
+            "low_mm": 2.793830349987213,
+            "median_mm": 5.839193695250366,
+            "high_mm": 9.02116079721292,
             "heavy_probability": 0.00785178766482469,
             "median_category": "below_heavy"
           },
@@ -1759,10 +1765,10 @@
             "valid_date": "2024-08-04",
             "lead": 7,
             "model": "rf",
-            "point_mm": 5.968145103095553,
-            "low_mm": 3.5574437011184505,
-            "median_mm": 5.968145103095553,
-            "high_mm": 9.523852589793595,
+            "point_mm": 5.968145150431394,
+            "low_mm": 3.5574437034450384,
+            "median_mm": 5.968145150431394,
+            "high_mm": 9.52385265468365,
             "heavy_probability": 0.0187651363743118,
             "median_category": "below_heavy"
           }
@@ -1772,15 +1778,15 @@
     {
       "case_id": "wayanad-heavy-rain-2024",
       "variant": "single_prompt_llm",
-      "numeric_supported": 3,
-      "numeric_claims": 11,
+      "numeric_supported": 0,
+      "numeric_claims": 0,
       "citations_supported": 0,
       "citations": 0,
-      "consistent": false,
+      "consistent": null,
       "actionability": null,
-      "latency_ms": 7483.871200000067,
-      "outcome": "RESPONSE",
-      "output": "Rainfall and heavy-rain risk in Wayanad on 2024-07-28:\n\nRainfall:\n- 2024-07-28: 1.5-2.5 mm\n- Heavy-rain risk: 1.5-2.5 mm\n\nPrecipitation:\n- 2024-07-28: 1.5-2.5 mm\n- Heavy-rain risk: 1.5-2.5 mm"
+      "latency_ms": null,
+      "outcome": "MODEL_UNAVAILABLE",
+      "output": null
     }
   ]
 }

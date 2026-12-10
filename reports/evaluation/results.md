@@ -1,16 +1,16 @@
 # Pilot evaluation results
 
-Forecast registry **20261206T172841-5f3af3b0**. Held-out rainfall scores cover **2022–2025** in calendar months 6, 7, 8, 9.
+Forecast registry **20261210T161232-1f47eaa2**. Held-out rainfall scores cover **2022–2025** in calendar months 6, 7, 8, 9.
 
 | State | Lead (days) | Selection | MAE (mm/day) | RMSE (mm/day) | R² | 80% interval coverage | Heavy-rain POD |
 | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: |
-| Karnataka | 1 | LSTM | 4.352 | 9.012 | 0.520 | 77.5% | 0.467 |
-| Karnataka | 7 | LSTM | 5.591 | 11.407 | 0.231 | 77.4% | 0.000 |
-| Kerala | 1 | XGBoost | 8.330 | 14.934 | 0.403 | 74.0% | 0.474 |
+| Karnataka | 1 | LSTM | 4.310 | 8.787 | 0.544 | 78.4% | 0.727 |
+| Karnataka | 7 | LSTM | 5.646 | 11.369 | 0.236 | 78.5% | 0.287 |
+| Kerala | 1 | XGBoost | 8.154 | 14.491 | 0.438 | 73.1% | 0.488 |
 | Kerala | 7 | Random forest | 11.036 | 19.137 | 0.020 | 18.9% | 0.019 |
 
 POD is probability of detection among observed heavy-rain district-days. The full table includes false-alarm ratio, critical success index, Brier score, and year-specific MAE in JSON.
-[Forecast metrics](../prediction/20261206T172841-5f3af3b0/metrics.md) · [Metric JSON](../prediction/20261206T172841-5f3af3b0/metrics.json) · [Data manifest](../../data/processed/20261206T164823-0e77f840/manifest.json)
+[Forecast metrics](../prediction/20261210T161232-1f47eaa2/metrics.md) · [Metric JSON](../prediction/20261210T161232-1f47eaa2/metrics.json) · [Data manifest](../../data/processed/20261210T160514-356e70e9/manifest.json)
 
 ## Phase detection
 
@@ -20,17 +20,12 @@ POD is probability of detection among observed heavy-rain district-days. The ful
 | Kerala | hybrid labels: verified IMD dates anchor onset; other phases are rule derived | 4 of 4 | 9.50 |
 
 Rule-derived labels share input and logic with the detector. Independently dated onset pairs provide a separate check on Kerala timing.
-[Detection results](../detection/20261206T171307-178c36c9/metrics.md) · [Onset comparison CSV](../detection/20261206T171307-178c36c9/onset_comparison.csv)
+[Detection results](../detection/20261210T160849-a5b68099/metrics.md) · [Onset comparison CSV](../detection/20261210T160849-a5b68099/onset_comparison.csv)
 
 ## Advisory ablation
 
 Compared the verified workflow, direct predictor and the tool-free language model on 3 IMD-confirmed cases.
 [Case-by-case results](../ablation/summary.md)
-
-## API latency
-
-In the saved historical benchmark, advisory was the slowest dashboard endpoint at 106.6 ms p95. Chat first-token p95 was 91.3 ms.
-[Benchmark protocol and results](../benchmark/api_latency.md)
 
 ## Figures
 

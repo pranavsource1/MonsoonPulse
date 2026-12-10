@@ -1,7 +1,7 @@
 {
-  "registry_id": "20261206T172841-5f3af3b0",
-  "baseline_model": "HuggingFaceTB/SmolLM2-135M-Instruct",
-  "baseline_revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+  "registry_id": "20261210T161232-1f47eaa2",
+  "baseline_model": null,
+  "baseline_revision": null,
   "manual_reviewer": null,
   "cases": [
     {
@@ -43,7 +43,7 @@
       "citation_validity": null,
       "internal_consistency": 1.0,
       "actionability": null,
-      "latency_ms": 112.23009999980604,
+      "latency_ms": 331.9328150000729,
       "numeric_claims": 228,
       "citations": 0,
       "consistency_cases": 3,
@@ -56,7 +56,7 @@
       "citation_validity": null,
       "internal_consistency": 1.0,
       "actionability": null,
-      "latency_ms": 35.055099999908634,
+      "latency_ms": 22.07452300035584,
       "numeric_claims": 168,
       "citations": 0,
       "consistency_cases": 3,
@@ -64,15 +64,15 @@
     },
     {
       "variant": "single_prompt_llm",
-      "n": 3,
-      "numeric_faithfulness": 0.4117647058823529,
+      "n": 0,
+      "numeric_faithfulness": null,
       "citation_validity": null,
-      "internal_consistency": 0.6666666666666666,
+      "internal_consistency": null,
       "actionability": null,
-      "latency_ms": 7918.497500000058,
-      "numeric_claims": 17,
+      "latency_ms": null,
+      "numeric_claims": 0,
       "citations": 0,
-      "consistency_cases": 3,
+      "consistency_cases": 0,
       "actionability_cases": 0
     }
   ]
