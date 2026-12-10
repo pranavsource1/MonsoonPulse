@@ -2,6 +2,34 @@ import type { RunResult } from '../types';
 
 export type WeatherMood = 'clear' | 'cloudy' | 'rain' | 'storm';
 export type TimeOfDay = 'day' | 'twilight' | 'night';
+export type AppSection = 'dashboard' | 'chat' | 'evaluation' | 'methodology';
+
+export type SectionAtmosphere = {
+  sunX: number;
+  sunY: number;
+  moonX: number;
+  moonY: number;
+  cloudOffsetX: number;
+  cloudOffsetY: number;
+};
+
+const SECTION_ATMOSPHERE: Record<AppSection, SectionAtmosphere> = {
+  dashboard: { sunX: 0.44, sunY: 0.28, moonX: 0.40, moonY: 0.27, cloudOffsetX: -0.22, cloudOffsetY: 0.0 },
+  chat: { sunX: 0.10, sunY: 0.32, moonX: 0.08, moonY: 0.30, cloudOffsetX: 0.16, cloudOffsetY: 0.04 },
+  evaluation: { sunX: -0.24, sunY: 0.27, moonX: -0.22, moonY: 0.26, cloudOffsetX: 0.52, cloudOffsetY: -0.02 },
+  methodology: { sunX: -0.50, sunY: 0.23, moonX: -0.46, moonY: 0.22, cloudOffsetX: 0.86, cloudOffsetY: 0.03 },
+};
+
+export function sectionFromPath(pathname: string): AppSection {
+  if (pathname.startsWith('/chat')) return 'chat';
+  if (pathname.startsWith('/evaluation')) return 'evaluation';
+  if (pathname.startsWith('/methodology')) return 'methodology';
+  return 'dashboard';
+}
+
+export function getSectionAtmosphere(section: AppSection): SectionAtmosphere {
+  return SECTION_ATMOSPHERE[section];
+}
 
 export type WeatherScene = {
   mood: WeatherMood;

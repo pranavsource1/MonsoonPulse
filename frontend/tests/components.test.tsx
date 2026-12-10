@@ -77,3 +77,44 @@ it('switches the dashboard from its default pilot district to another state', as
   expect(screen.getByRole('combobox', { name: 'District' })).toHaveValue('kerala/wayanad');
   expect(location.search).toContain('state=kerala');
 });
+
+it('navigates between all sections via the floating dock and updates atmospheric section state', async () => {
+  const user = userEvent.setup();
+  vi.stubGlobal('fetch', vi.fn(async (url) => {
+    const path = String(url);
+    let payload: unknown = replay;
+    if (path.endsWith('/regions')) {
+      payload = {
+        states: [{ id: 'karnataka', name: 'Karnataka', districts: [{ id: 'karnataka/mysuru', name: 'Mysuru', state: 'Karnataka' }] }],
+      };
+    } else if (path.includes('/alerts?')) {
+      payload = { requested_issue_date: '2021-08-01', historical: true, alert_threshold: 0.2, districts: [], notices: [], scopes: [] };
+    } else if (path.endsWith('/evaluation')) {
+      payload = { prediction: null, detection: null, latency: null, ablation: null };
+    } else if (path.endsWith('.geojson')) {
+      payload = { type: 'FeatureCollection', features: [] };
+    }
+    return new Response(JSON.stringify(payload));
+  }));
+  const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  render(<QueryClientProvider client={queryClient}><BrowserRouter><App /></BrowserRouter></QueryClientProvider>);
+
+  const nav = screen.getByRole('navigation', { name: 'Main navigation' });
+  expect(document.documentElement.dataset.section).toBe('dashboard');
+
+  await user.click(within(nav).getByRole('link', { name: 'Weather Chat' }));
+  expect(await screen.findByRole('heading', { name: 'Weather chat' })).toBeVisible();
+  expect(document.documentElement.dataset.section).toBe('chat');
+
+  await user.click(within(nav).getByRole('link', { name: 'Model Evaluation' }));
+  expect(await screen.findByRole('heading', { name: 'Model evaluation' })).toBeVisible();
+  expect(document.documentElement.dataset.section).toBe('evaluation');
+
+  await user.click(within(nav).getByRole('link', { name: 'Methodology' }));
+  expect(await screen.findByRole('heading', { name: 'Methodology' })).toBeVisible();
+  expect(document.documentElement.dataset.section).toBe('methodology');
+
+  await user.click(within(nav).getByRole('link', { name: 'Dashboard' }));
+  expect(await screen.findByRole('heading', { name: 'Weather dashboard' })).toBeVisible();
+  expect(document.documentElement.dataset.section).toBe('dashboard');
+});

@@ -3,7 +3,7 @@ import {
   ArrowUpRight, BookOpen, ChartNoAxesCombined, CircleHelp, Cloud, CloudLightning, CloudRain,
   History, LayoutDashboard, MapPin, MessageSquareText, Moon, Sun, Sunset,
 } from 'lucide-react';
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link, NavLink, Route, Routes, useLocation, useSearchParams } from 'react-router-dom';
 import { api, replayDate } from './api';
 import { day, india, validDate } from './format';
@@ -11,7 +11,7 @@ import { Dashboard } from './dashboard/Dashboard';
 import { Loading } from './shared';
 import { WeatherBackground } from './weather/WeatherBackground';
 import {
-  deriveWeatherScene, getTimeOfDay, timeOfDayLabel,
+  deriveWeatherScene, getTimeOfDay, sectionFromPath, timeOfDayLabel,
   type TimeOfDay, type WeatherMood, type WeatherScene,
 } from './weather/weatherScene';
 
@@ -37,8 +37,8 @@ function writePreference(key: string, value: string) {
 
 const navigation = [
   { to: '/', name: 'Dashboard', icon: LayoutDashboard },
-  { to: '/chat', name: 'Weather chat', icon: MessageSquareText },
-  { to: '/evaluation', name: 'Model evaluation', icon: ChartNoAxesCombined },
+  { to: '/chat', name: 'Weather Chat', icon: MessageSquareText },
+  { to: '/evaluation', name: 'Model Evaluation', icon: ChartNoAxesCombined },
   { to: '/methodology', name: 'Methodology', icon: BookOpen },
 ];
 export const imd = 'https://mausam.imd.gov.in/';
@@ -72,7 +72,7 @@ export function App() {
   });
   const [dark, setDark] = useState(() => {
     const saved = readPreference('theme');
-    return saved == null ? window.matchMedia('(prefers-color-scheme: dark)').matches : saved === 'dark';
+    return saved == null ? true : saved === 'dark';
   });
   const [toast, setToast] = useState('');
   const [district, setDistrict] = useState('karnataka/mysuru');
@@ -84,7 +84,48 @@ export function App() {
   const explicitIssue = pathname === '/' ? validDate(params.get('issue')) : undefined;
   const issue = demo ? replayDate : undefined;
   const displayedIssue = explicitIssue || issue;
+  const activeIndex = Math.max(0, navigation.findIndex((item) => item.to === pathname));
   const section = navigation.find((item) => item.to === pathname)?.name;
+  const activeSection = sectionFromPath(pathname);
+
+  const prevIndexRef = useRef(activeIndex);
+  const direction = activeIndex === prevIndexRef.current ? 'none' : activeIndex > prevIndexRef.current ? 'forward' : 'backward';
+  useEffect(() => {
+    prevIndexRef.current = activeIndex;
+  }, [activeIndex]);
+
+  const navRef = useRef<HTMLElement | null>(null);
+  const [indicator, setIndicator] = useState({ left: 0, width: 0, ready: false });
+
+  const syncIndicator = useCallback(() => {
+    const nav = navRef.current;
+    if (!nav) return;
+    const active = nav.querySelector<HTMLElement>('a[aria-current="page"]');
+    if (!active) {
+      setIndicator((prev) => (prev.ready ? { ...prev, ready: false } : prev));
+      return;
+    }
+    setIndicator({ left: active.offsetLeft, width: active.offsetWidth, ready: true });
+  }, []);
+
+  useLayoutEffect(() => {
+    syncIndicator();
+  }, [pathname, syncIndicator]);
+
+  useEffect(() => {
+    const nav = navRef.current;
+    if (!nav) return;
+    window.addEventListener('resize', syncIndicator);
+    let observer: ResizeObserver | undefined;
+    if (typeof ResizeObserver !== 'undefined') {
+      observer = new ResizeObserver(syncIndicator);
+      observer.observe(nav);
+    }
+    return () => {
+      window.removeEventListener('resize', syncIndicator);
+      observer?.disconnect();
+    };
+  }, [syncIndicator]);
 
   useEffect(() => {
     const timer = window.setInterval(() => setLiveTimeOfDay(getTimeOfDay()), 60_000);
@@ -122,8 +163,9 @@ export function App() {
     writePreference('theme', dark ? 'dark' : 'light');
   }, [dark]);
   useEffect(() => {
-    document.title = section ? section + ' | Monsoon Atlas' : 'Monsoon Atlas';
-    window.scrollTo({ top: 0 });
+    document.title = section ? section + ' | MonsoonPulse' : 'MonsoonPulse';
+    const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+    window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
   }, [pathname, section]);
   useEffect(() => {
     if (!toast) return;
@@ -144,32 +186,42 @@ export function App() {
 
   return (
     <>
-      <WeatherBackground scene={activeScene} timeOfDay={activeTimeOfDay} />
+      <WeatherBackground scene={activeScene} timeOfDay={activeTimeOfDay} section={activeSection} />
       <a href="#main" className="skip-link">Skip to content</a>
       <div className="app-shell">
-        <aside className="sidebar">
-          <Link to="/" className="brand">
-            <span className="brand-mark"><CloudRain aria-hidden="true" size={23} /></span>
-            <span>Monsoon <b>Atlas</b><small>Weather decision support</small></span>
-          </Link>
-          <nav aria-label="Main navigation" className="side-nav">
-            {navigation.map(({ to, name, icon: Icon }) => (
-              <NavLink to={to} end={to === '/'} key={to}>
-                <Icon size={19} aria-hidden="true" /><span>{name}</span>
-              </NavLink>
-            ))}
-          </nav>
-          <div className="sidebar-bottom">
-            <a href={imd} target="_blank" rel="noreferrer">
-              <CircleHelp size={17} aria-hidden="true" /><span>Official IMD warnings</span>
-              <ArrowUpRight size={14} aria-hidden="true" />
-            </a>
-          </div>
-        </aside>
-        <div className="workspace">
-          <header className="topbar">
-            <span className="top-location"><MapPin size={17} aria-hidden="true" />{india}</span>
-            <div className="top-actions">
+        <header className="macos-dock-shell">
+          <div className="macos-dock">
+            <div className="dock-brand-group">
+              <Link to="/" className="brand">
+                <span className="brand-mark"><CloudRain aria-hidden="true" size={20} /></span>
+                <span>Monsoon<b>Pulse</b><small>Weather intelligence</small></span>
+              </Link>
+              <span className="dock-location" title={india}>
+                <MapPin size={13} aria-hidden="true" />
+                <span>{india}</span>
+              </span>
+            </div>
+
+            <nav aria-label="Main navigation" className="dock-nav" ref={navRef}>
+              {indicator.ready && (
+                <span
+                  className="dock-indicator"
+                  aria-hidden="true"
+                  style={{
+                    width: `${indicator.width}px`,
+                    transform: `translate3d(${indicator.left}px, 0, 0)`,
+                  }}
+                />
+              )}
+              {navigation.map(({ to, name, icon: Icon }) => (
+                <NavLink to={to} end={to === '/'} key={to}>
+                  <Icon size={16} aria-hidden="true" />
+                  <span>{name}</span>
+                </NavLink>
+              ))}
+            </nav>
+
+            <div className="dock-actions">
               <button
                 type="button"
                 className="weather-pill"
@@ -196,11 +248,31 @@ export function App() {
                 <button type="button" aria-pressed={!displayedIssue} onClick={() => chooseMode(false)}>Live</button>
                 <button type="button" aria-pressed={!!displayedIssue} onClick={() => chooseMode(true)}>Historical demo</button>
               </div>
-              <button type="button" className="icon-button" aria-label={dark ? 'Use light theme' : 'Use dark theme'} onClick={() => setDark(!dark)}>
-                {dark ? <Sun size={19} aria-hidden="true" /> : <Moon size={19} aria-hidden="true" />}
+              <a
+                href={imd}
+                target="_blank"
+                rel="noreferrer"
+                className="imd-pill"
+                title="Official India Meteorological Department warnings"
+                aria-label="Official IMD warnings"
+              >
+                <CircleHelp size={15} aria-hidden="true" />
+                <span>IMD</span>
+                <ArrowUpRight size={13} aria-hidden="true" />
+              </a>
+              <button
+                type="button"
+                className="icon-button dock-theme-btn"
+                aria-label={dark ? 'Use light theme' : 'Use dark theme'}
+                onClick={() => setDark(!dark)}
+              >
+                {dark ? <Sun size={17} aria-hidden="true" /> : <Moon size={17} aria-hidden="true" />}
               </button>
             </div>
-          </header>
+          </div>
+        </header>
+
+        <div className="workspace">
           <main id="main" className="workspace-content" tabIndex={-1}>
             {displayedIssue && (
               <div className="replay-banner">
@@ -209,18 +281,23 @@ export function App() {
                 {!explicitIssue && <span className="replay-note">Archived IMD data</span>}
               </div>
             )}
-            <Suspense fallback={<Loading label="Loading page" />}>
-              <Routes>
-                <Route path="/" element={<Dashboard demo={!!displayedIssue} issue={displayedIssue} onDistrict={setDistrict} />} />
-                <Route path="/chat" element={<Chat key={issue || 'live'} issue={issue} defaultRegion={district} />} />
-                <Route path="/evaluation" element={<EvaluationPage demo={demo} />} />
-                <Route path="/methodology" element={<Methodology />} />
-                <Route path="*" element={<div className="page-heading"><h1>Page unavailable</h1><Link to="/">Open the dashboard</Link></div>} />
-              </Routes>
-            </Suspense>
+            <div key={pathname} className="route-stage" data-direction={direction}>
+              <Suspense fallback={<Loading label="Loading page" />}>
+                <Routes>
+                  <Route path="/" element={<Dashboard demo={!!displayedIssue} issue={displayedIssue} onDistrict={setDistrict} />} />
+                  <Route path="/chat" element={<Chat key={issue || 'live'} issue={issue} defaultRegion={district} />} />
+                  <Route path="/evaluation" element={<EvaluationPage demo={demo} />} />
+                  <Route path="/methodology" element={<Methodology />} />
+                  <Route path="*" element={<div className="page-heading"><h1>Page unavailable</h1><Link to="/">Open the dashboard</Link></div>} />
+                </Routes>
+              </Suspense>
+            </div>
             <footer className="app-footer">
               <span>Decision support prototype. Follow official IMD warnings.</span>
-              <Link to="/methodology">Data and methodology <ArrowUpRight size={14} aria-hidden="true" /></Link>
+              <div className="footer-links">
+                <a href={imd} target="_blank" rel="noreferrer">Official IMD warnings <ArrowUpRight size={14} aria-hidden="true" /></a>
+                <Link to="/methodology">Data and methodology <ArrowUpRight size={14} aria-hidden="true" /></Link>
+              </div>
             </footer>
           </main>
         </div>

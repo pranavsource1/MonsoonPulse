@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { deriveWeatherScene, getTimeOfDay } from '../src/weather/weatherScene';
+import {
+  deriveWeatherScene,
+  getSectionAtmosphere,
+  getTimeOfDay,
+  sectionFromPath,
+} from '../src/weather/weatherScene';
 import type { ForecastDay, RunResult } from '../src/types';
 
 function makeResult(overrides: Partial<ForecastDay> = {}, phase?: string, observedMm?: number): RunResult {
@@ -90,5 +95,31 @@ describe('getTimeOfDay', () => {
     expect(getTimeOfDay(new Date(2026, 5, 10, 18, 0))).toBe('twilight');
     expect(getTimeOfDay(new Date(2026, 5, 10, 22, 0))).toBe('night');
     expect(getTimeOfDay(new Date(2026, 5, 10, 3, 0))).toBe('night');
+  });
+});
+
+describe('section atmosphere parallax', () => {
+  it('maps routes to sections and moves celestial bodies opposite to clouds', () => {
+    expect(sectionFromPath('/')).toBe('dashboard');
+    expect(sectionFromPath('/chat')).toBe('chat');
+    expect(sectionFromPath('/evaluation')).toBe('evaluation');
+    expect(sectionFromPath('/methodology')).toBe('methodology');
+
+    const dash = getSectionAtmosphere('dashboard');
+    const chat = getSectionAtmosphere('chat');
+    const evalSec = getSectionAtmosphere('evaluation');
+    const method = getSectionAtmosphere('methodology');
+
+    expect(dash.sunX).toBeGreaterThan(chat.sunX);
+    expect(chat.sunX).toBeGreaterThan(evalSec.sunX);
+    expect(evalSec.sunX).toBeGreaterThan(method.sunX);
+
+    expect(dash.moonX).toBeGreaterThan(chat.moonX);
+    expect(chat.moonX).toBeGreaterThan(evalSec.moonX);
+    expect(evalSec.moonX).toBeGreaterThan(method.moonX);
+
+    expect(dash.cloudOffsetX).toBeLessThan(chat.cloudOffsetX);
+    expect(chat.cloudOffsetX).toBeLessThan(evalSec.cloudOffsetX);
+    expect(evalSec.cloudOffsetX).toBeLessThan(method.cloudOffsetX);
   });
 });

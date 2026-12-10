@@ -1,5 +1,11 @@
-import { useEffect, useRef } from 'react';
-import type { TimeOfDay, WeatherMood, WeatherScene } from './weatherScene';
+import { useEffect, useRef, useState } from 'react';
+import {
+  getSectionAtmosphere,
+  type AppSection,
+  type TimeOfDay,
+  type WeatherMood,
+  type WeatherScene,
+} from './weatherScene';
 
 type Palette = {
   skyTop: [number, number, number];
@@ -126,6 +132,9 @@ uniform float u_stars;
 uniform float u_flash;
 uniform float u_flashX;
 uniform float u_flashSeed;
+uniform vec2 u_sunPos;
+uniform vec2 u_moonPos;
+uniform vec2 u_cloudOffset;
 uniform vec3 u_skyTop;
 uniform vec3 u_skyHorizon;
 uniform vec3 u_cloudLit;
@@ -177,63 +186,69 @@ void main() {
   float horizon = clamp(v_uv.y, 0.0, 1.0);
   vec3 col = mix(u_skyHorizon, u_skyTop, pow(horizon, 0.72));
 
-  // Twinkling starfield for clear night & twilight skies
+  // Subtle atmospheric lighting tilt toward active sun / moon
+  vec2 lightAnchor = u_moon > u_sun ? u_moonPos : u_sunPos;
+  float lightScatter = exp(-length(p - lightAnchor) * 1.35);
+  col += (u_sun * vec3(0.09, 0.08, 0.04) + u_moon * vec3(0.04, 0.07, 0.14)) * lightScatter;
+
+  // Restrained twinkling starfield for nighttime & twilight skies
   if (u_stars > 0.01) {
-    float skyMask = smoothstep(0.05, 0.55, v_uv.y);
-    float s1 = starLayer(p + vec2(u_time * 0.0015, 0.0), 26.0, u_time);
-    float s2 = starLayer(p + vec2(-u_time * 0.001, 4.2), 44.0, u_time * 1.2);
-    vec3 starCol = vec3(0.88, 0.94, 1.0) * (s1 * 0.95 + s2 * 0.55);
+    float skyMask = smoothstep(0.08, 0.60, v_uv.y);
+    float s1 = starLayer(p + vec2(u_time * 0.0012, 0.0), 26.0, u_time);
+    float s2 = starLayer(p + vec2(-u_time * 0.0008, 4.2), 46.0, u_time * 1.15);
+    vec3 starCol = vec3(0.86, 0.93, 1.0) * (s1 * 0.78 + s2 * 0.42);
     col += u_stars * skyMask * starCol;
   }
 
-  // Glowing Moon for clear night sky
+  // Glowing Moon for nighttime sky (shifts smoothly on section navigation)
   if (u_moon > 0.01) {
-    vec2 moonPos = vec2(0.42, 0.28);
-    vec2 md = p - moonPos;
+    vec2 md = p - u_moonPos;
     float moonDist = length(md);
     float disc = smoothstep(0.058, 0.053, moonDist);
     // Subtle crescent shadow + lunar surface texture
     float crescentCut = smoothstep(0.052, 0.044, length(md - vec2(0.022, 0.014)));
     float maria = 0.85 + 0.15 * fbm(md * 28.0 + vec2(2.1, 5.4));
     float moonFace = clamp(disc * (1.0 - crescentCut * 0.78), 0.0, 1.0) * maria;
-    float moonHalo = exp(-moonDist * 4.8) * 0.28 + exp(-moonDist * 1.8) * 0.09;
-    col += u_moon * (vec3(0.92, 0.96, 1.0) * moonFace * 0.95 + vec3(0.55, 0.72, 0.95) * moonHalo);
+    float moonHalo = exp(-moonDist * 4.6) * 0.30 + exp(-moonDist * 1.7) * 0.11;
+    col += u_moon * (vec3(0.92, 0.96, 1.0) * moonFace * 0.96 + vec3(0.45, 0.70, 0.98) * moonHalo);
   }
 
-  // Sunshine & radial sunbeams for clear day / twilight weather
+  // Sunshine & radial sunbeams for daytime / twilight sky (shifts smoothly on section navigation)
   if (u_sun > 0.01) {
-    vec2 sunPos = vec2(0.46, 0.30);
-    vec2 sunDelta = p - sunPos;
+    vec2 sunDelta = p - u_sunPos;
     float sunDist = length(sunDelta);
     float angle = atan(sunDelta.y, sunDelta.x);
     float rays = 0.84 + 0.16 * sin(angle * 7.0 + u_time * 0.28) * cos(angle * 4.0 - u_time * 0.18);
     float core = smoothstep(0.085, 0.018, sunDist);
-    float innerHalo = exp(-sunDist * 5.2) * rays;
-    float outerGlow = exp(-sunDist * 1.9);
+    float innerHalo = exp(-sunDist * 5.0) * rays;
+    float outerGlow = exp(-sunDist * 1.75);
     col += u_sun * (
-      vec3(1.0, 0.97, 0.84) * core * 0.95 +
-      vec3(1.0, 0.93, 0.72) * innerHalo * 0.42 +
-      vec3(0.95, 0.96, 0.88) * outerGlow * 0.20
+      vec3(1.0, 0.97, 0.84) * core * 0.96 +
+      vec3(1.0, 0.92, 0.70) * innerHalo * 0.45 +
+      vec3(0.95, 0.96, 0.88) * outerGlow * 0.22
     );
   }
 
-  // 3D perspective cloud planes at three depth layers
+  // 3D perspective cloud planes at three depth layers with navigation parallax
   float elev = max(v_uv.y + 0.14, 0.08);
   vec3 ray = normalize(vec3(p.x, elev, 1.25));
 
   float threshold = mix(0.58, 0.22, u_cover);
   vec3 accum = col;
+  vec2 shadeDir = normalize(lightAnchor - vec2(0.0, 0.12) + vec2(0.001, 0.08)) * 0.11;
 
   for (int layer = 0; layer < 3; layer++) {
     float fl = float(layer);
-    float speed = (0.055 - fl * 0.013) * (1.0 + u_cover * 0.75);
+    float speed = (0.048 - fl * 0.012) * (1.0 + u_cover * 0.70);
+    float parallax = 1.0 + fl * 0.44;
     vec2 planeUv = ray.xz / max(ray.y, 0.16) * (0.52 + fl * 0.24);
-    planeUv += vec2(u_time * speed, u_time * speed * 0.32 + fl * 4.1);
+    planeUv += vec2(u_time * speed, u_time * speed * 0.30 + fl * 4.1);
+    planeUv += u_cloudOffset * parallax;
 
     float d = fbm(planeUv);
     float density = smoothstep(threshold, threshold + 0.32, d);
-    // Volumetric self-shadowing offset toward upper light source
-    float dLit = fbm(planeUv + vec2(0.08, 0.12));
+    // Volumetric self-shadowing offset toward active sun/moon
+    float dLit = fbm(planeUv + shadeDir);
     float shade = clamp((d - dLit) * 2.5 + 0.58, 0.0, 1.0);
 
     vec3 cloudCol = mix(u_cloudShadow, u_cloudLit, shade);
@@ -382,15 +397,27 @@ function lerpColor(out: [number, number, number], target: [number, number, numbe
   out[2] = lerp(out[2], target[2], t);
 }
 
-export function WeatherBackground({ scene, timeOfDay }: { scene: WeatherScene; timeOfDay: TimeOfDay }) {
+export function WeatherBackground({
+  scene,
+  timeOfDay,
+  section = 'dashboard',
+}: {
+  scene: WeatherScene;
+  timeOfDay: TimeOfDay;
+  section?: AppSection;
+}) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const targetRef = useRef({ scene, timeOfDay });
-  targetRef.current = { scene, timeOfDay };
+  const redrawRef = useRef<(() => void) | null>(null);
+  const targetRef = useRef({ scene, timeOfDay, section });
+  targetRef.current = { scene, timeOfDay, section };
+  const [webglFallback, setWebglFallback] = useState(false);
 
   useEffect(() => {
     document.documentElement.dataset.weather = scene.mood;
     document.documentElement.dataset.time = timeOfDay;
-  }, [scene.mood, timeOfDay]);
+    document.documentElement.dataset.section = section;
+    redrawRef.current?.();
+  }, [scene.mood, scene.cloudCover, scene.rainIntensity, timeOfDay, section]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -402,11 +429,17 @@ export function WeatherBackground({ scene, timeOfDay }: { scene: WeatherScene; t
     } catch {
       gl = null;
     }
-    if (!gl) return;
+    if (!gl) {
+      setWebglFallback(true);
+      return;
+    }
 
     const skyProg = createProgram(gl, SKY_VERT, SKY_FRAG);
     const rainProg = createProgram(gl, RAIN_VERT, RAIN_FRAG);
-    if (!skyProg || !rainProg) return;
+    if (!skyProg || !rainProg) {
+      setWebglFallback(true);
+      return;
+    }
 
     // Fullscreen quad for sky
     const skyVao = gl.createVertexArray();
@@ -456,6 +489,9 @@ export function WeatherBackground({ scene, timeOfDay }: { scene: WeatherScene; t
       flash: gl.getUniformLocation(skyProg, 'u_flash'),
       flashX: gl.getUniformLocation(skyProg, 'u_flashX'),
       flashSeed: gl.getUniformLocation(skyProg, 'u_flashSeed'),
+      sunPos: gl.getUniformLocation(skyProg, 'u_sunPos'),
+      moonPos: gl.getUniformLocation(skyProg, 'u_moonPos'),
+      cloudOffset: gl.getUniformLocation(skyProg, 'u_cloudOffset'),
       skyTop: gl.getUniformLocation(skyProg, 'u_skyTop'),
       skyHorizon: gl.getUniformLocation(skyProg, 'u_skyHorizon'),
       cloudLit: gl.getUniformLocation(skyProg, 'u_cloudLit'),
@@ -471,21 +507,33 @@ export function WeatherBackground({ scene, timeOfDay }: { scene: WeatherScene; t
 
     const initialTod = targetRef.current.timeOfDay;
     const initialMood = targetRef.current.scene.mood;
+    const initialSection = getSectionAtmosphere(targetRef.current.section);
     const initialPalette = TIME_PALETTES[initialTod][initialMood];
-    const current: Palette & { cover: number; sun: number; moon: number; stars: number; rain: number; flash: number; flashX: number; flashSeed: number } = {
+    const current: Palette & {
+      cover: number; sun: number; moon: number; stars: number; rain: number;
+      flash: number; flashX: number; flashSeed: number;
+      sunX: number; sunY: number; moonX: number; moonY: number;
+      cloudX: number; cloudY: number;
+    } = {
       skyTop: [...initialPalette.skyTop],
       skyHorizon: [...initialPalette.skyHorizon],
       cloudLit: [...initialPalette.cloudLit],
       cloudShadow: [...initialPalette.cloudShadow],
       rainTint: [...initialPalette.rainTint],
       cover: targetRef.current.scene.cloudCover,
-      sun: initialMood === 'clear' ? (initialTod === 'day' ? 1.0 : initialTod === 'twilight' ? 0.55 : 0) : 0,
-      moon: initialMood === 'clear' && initialTod === 'night' ? 1.0 : 0,
-      stars: initialMood === 'clear' ? (initialTod === 'night' ? 1.0 : initialTod === 'twilight' ? 0.35 : 0) : 0,
+      sun: initialMood === 'clear' ? (initialTod === 'day' ? 1.0 : initialTod === 'twilight' ? 0.55 : 0) : initialTod === 'day' ? 0.16 : 0,
+      moon: initialTod === 'night' ? (initialMood === 'clear' ? 1.0 : 0.25) : 0,
+      stars: initialTod === 'night' ? (initialMood === 'clear' ? 0.85 : 0.22) : initialMood === 'clear' && initialTod === 'twilight' ? 0.30 : 0,
       rain: targetRef.current.scene.rainIntensity,
       flash: 0,
       flashX: 0.15,
       flashSeed: 1.0,
+      sunX: initialSection.sunX,
+      sunY: initialSection.sunY,
+      moonX: initialSection.moonX,
+      moonY: initialSection.moonY,
+      cloudX: initialSection.cloudOffsetX,
+      cloudY: initialSection.cloudOffsetY,
     };
 
     const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
@@ -515,9 +563,11 @@ export function WeatherBackground({ scene, timeOfDay }: { scene: WeatherScene; t
       lastTime = now;
       const elapsed = (now - startTime) / 1000;
 
-      const { scene: targetScene, timeOfDay: tod } = targetRef.current;
+      const { scene: targetScene, timeOfDay: tod, section: activeSec } = targetRef.current;
       const palette = TIME_PALETTES[tod][targetScene.mood];
-      const blend = reducedMotion ? 1 : Math.min(1, dt * 2.2);
+      const secAtmo = getSectionAtmosphere(activeSec);
+      const blend = reducedMotion ? 1 : 1 - Math.exp(-dt * 2.8);
+      const glide = reducedMotion ? 1 : 1 - Math.exp(-dt * 2.4);
 
       lerpColor(current.skyTop, palette.skyTop, blend);
       lerpColor(current.skyHorizon, palette.skyHorizon, blend);
@@ -525,14 +575,20 @@ export function WeatherBackground({ scene, timeOfDay }: { scene: WeatherScene; t
       lerpColor(current.cloudShadow, palette.cloudShadow, blend);
       lerpColor(current.rainTint, palette.rainTint, blend);
       const isClear = targetScene.mood === 'clear';
-      const targetSun = isClear ? (tod === 'day' ? 1.0 : tod === 'twilight' ? 0.55 : 0) : 0;
-      const targetMoon = isClear && tod === 'night' ? 1.0 : 0;
-      const targetStars = isClear ? (tod === 'night' ? 1.0 : tod === 'twilight' ? 0.35 : 0) : 0;
+      const targetSun = isClear ? (tod === 'day' ? 1.0 : tod === 'twilight' ? 0.55 : 0) : (tod === 'day' ? 0.16 : 0);
+      const targetMoon = tod === 'night' ? (isClear ? 1.0 : 0.25) : 0;
+      const targetStars = tod === 'night' ? (isClear ? 0.85 : 0.22) : (isClear && tod === 'twilight' ? 0.30 : 0);
       current.cover = lerp(current.cover, targetScene.cloudCover, blend);
       current.sun = lerp(current.sun, targetSun, blend);
       current.moon = lerp(current.moon, targetMoon, blend);
       current.stars = lerp(current.stars, targetStars, blend);
       current.rain = lerp(current.rain, targetScene.rainIntensity, blend);
+      current.sunX = lerp(current.sunX, secAtmo.sunX, glide);
+      current.sunY = lerp(current.sunY, secAtmo.sunY, glide);
+      current.moonX = lerp(current.moonX, secAtmo.moonX, glide);
+      current.moonY = lerp(current.moonY, secAtmo.moonY, glide);
+      current.cloudX = lerp(current.cloudX, secAtmo.cloudOffsetX, glide);
+      current.cloudY = lerp(current.cloudY, secAtmo.cloudOffsetY, glide);
 
       if (!reducedMotion && targetScene.lightning > 0.1) {
         if (now >= nextFlashAt) {
@@ -556,6 +612,9 @@ export function WeatherBackground({ scene, timeOfDay }: { scene: WeatherScene; t
       gl.uniform1f(skyUniforms.flash, current.flash);
       gl.uniform1f(skyUniforms.flashX, current.flashX);
       gl.uniform1f(skyUniforms.flashSeed, current.flashSeed);
+      gl.uniform2f(skyUniforms.sunPos, current.sunX, current.sunY);
+      gl.uniform2f(skyUniforms.moonPos, current.moonX, current.moonY);
+      gl.uniform2f(skyUniforms.cloudOffset, current.cloudX, current.cloudY);
       gl.uniform3fv(skyUniforms.skyTop, current.skyTop);
       gl.uniform3fv(skyUniforms.skyHorizon, current.skyHorizon);
       gl.uniform3fv(skyUniforms.cloudLit, current.cloudLit);
@@ -581,9 +640,16 @@ export function WeatherBackground({ scene, timeOfDay }: { scene: WeatherScene; t
       }
     }
 
+    redrawRef.current = () => {
+      if (reducedMotion) {
+        rafId = window.requestAnimationFrame(renderFrame);
+      }
+    };
+
     rafId = window.requestAnimationFrame(renderFrame);
 
     return () => {
+      redrawRef.current = null;
       window.cancelAnimationFrame(rafId);
       window.removeEventListener('resize', resize);
       gl?.deleteBuffer(skyBuf);
@@ -597,8 +663,17 @@ export function WeatherBackground({ scene, timeOfDay }: { scene: WeatherScene; t
   }, []);
 
   return (
-    <div className={`weather-canvas-layer weather-${scene.mood} time-${timeOfDay}`} aria-hidden="true">
+    <div className={`weather-canvas-layer weather-${scene.mood} time-${timeOfDay} section-${section}`} aria-hidden="true">
       <canvas ref={canvasRef} className="weather-canvas" />
+      {webglFallback && (
+        <div className="sky-fallback">
+          <div className="sky-stars" />
+          <div className="sky-celestial" />
+          <div className="sky-cloud sky-cloud-far" />
+          <div className="sky-cloud sky-cloud-mid" />
+          <div className="sky-cloud sky-cloud-near" />
+        </div>
+      )}
     </div>
   );
 }
